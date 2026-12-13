@@ -22,12 +22,20 @@ const MAX_BYTES = 12 * 1024 * 1024; // the file itself, before base64
 const TYPES = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'];
 
 // The page checks this number: if the deployed function is older than the page, it says "update the function".
-const VERSION = 10;
+const VERSION = 11;
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
 
-const QUESTION_RULES = `- Keep each question's wording. Drop numbering like "1." or "a)" from questions and options.
+const QUESTION_RULES = `- "no": the question's number exactly as printed (e.g. "5", or "4.1" for a statement of question 4). Not in "q".
+- "q": the question's whole wording, without its own number. Drop option letters like "A)" from the options.
+- If a question lists numbered statements or items (1. … 2. … 3. …) and its options combine their numbers (e.g. "A) 2, 3"),
+  keep that numbered list inside "q", each item on its own new line (e.g. "Choose the correct variant.\n1. a jungle adventure\n2. a long journey"),
+  and keep the options exactly as printed (e.g. "2, 3").
+- If a question has its own short text to read (a letter, a notice, a message, e.g. "Read short texts 5-7"),
+  put that short text, word for word, in the question's "text", not in "q" and not in the part's text.
+- A question made of several statements to judge (e.g. "4. Decide whether the statements are true or false. 4.1 … 4.2 …"):
+  one "mc" question per statement, "no" = "4.1", "4.2", …, "q" = the statement, options ["True", "False"].
 - Multiple choice: kind "mc", the options in "opts" (2 to 6), and "ans" = the 0-based index of the right option.
 - Gap fill, one-word or short written answers: kind "short", and "acc" = every acceptable answer separated by " | " (e.g. "went | had gone").
   For a gap, keep the gap in the question as "____".
@@ -62,7 +70,9 @@ const QUESTIONS = {
   items: {
     type: 'OBJECT',
     properties: {
+      no: { type: 'STRING' },
       q: { type: 'STRING' },
+      text: { type: 'STRING' },
       kind: { type: 'STRING', enum: ['mc', 'short', 'open'] },
       opts: { type: 'ARRAY', items: { type: 'STRING' } },
       ans: { type: 'INTEGER' },
@@ -94,6 +104,15 @@ const SCHEMA_EXAM = {
           text: { type: 'STRING' },
           prompt: { type: 'STRING' },
           minWords: { type: 'INTEGER' },
+          audioLink: { type: 'STRING' },
+          pictures: {
+            type: 'ARRAY',
+            items: {
+              type: 'OBJECT',
+              properties: { img: { type: 'INTEGER' }, box: { type: 'ARRAY', items: { type: 'INTEGER' } } },
+              required: ['img', 'box'],
+            },
+          },
           questions: QUESTIONS,
         },
         required: ['type', 'title'],
@@ -112,12 +131,14 @@ const TYPE_RULES = `Part types:
 const PROMPT_OUTLINE = `You are given an English mock exam. List EVERY part of it, in order, from the first page to the last.
 ${TYPE_RULES}
 Exams usually have reading, listening, grammar/vocabulary and writing parts: look for all of them and do not skip any.
-If a reading part has several separate texts, list each text as its own part.
+If a part has several long texts, each with several questions, list each text as its own part.
+Short texts with one question each (e.g. "Read short texts 5-7") stay together in one part.
 Do not list an answer key, a mark scheme or a recording transcript as a part.
 "pages": the page numbers of the file where this part is (1 = the first page), including pages with its texts, pictures and questions.
 For each part give "type", "title" (use the exam's own name, e.g. "Part 2: Reading") and "where": a short note on how to find it
 (its heading, page number and question numbers, e.g. "page 3, heading 'Reading Part 2', questions 6-10").
-"count": how many questions or gaps a student must answer in this part (count them on the page; 0 for writing).
+"count": how many answers a student must give in this part (count them on the page; 0 for writing).
+Count every statement of a true/false question separately (e.g. "4.1-4.4" is 4).
 "title" at the top: the exam's name. "keyPages": the page numbers of the answer key, if the file has one (else an empty list).
 Do not copy any questions or texts yet.`;
 
@@ -167,9 +188,14 @@ If a question or its options are pictures (e.g. "Which picture shows the man's r
 make each option a short description of its picture (e.g. "A: a room with a bed and a guitar").
 Matching tasks (e.g. match speakers 1-5 to statements A-F): one "mc" question per item, with the letters and texts as options.
 True/False tasks: one "mc" question per statement with options "True", "False" (and "Not Given" if used).
-For a reading part, "text" must hold the whole reading text, word for word: never leave it empty.
-"text" is ONLY the reading passage itself. Never put questions, tasks, options or instructions into "text":
+For a reading part with one passage, "text" must hold the whole passage, word for word: never leave it empty.
+If the part is short texts that each belong to one question, leave the part's "text" empty and give each question its own "text".
+The part's "text" is ONLY the reading passage itself. Never put questions, tasks, options or instructions into "text":
 every question about the text (multiple choice, true/false, gaps, matching, open questions) goes into "questions", one per item.
+${pagesOnly ? `"pictures": only for a writing task that uses pictures (e.g. "Look at the pictures and make up a story"):
+where each picture is, in order: "img" = which of the given images it is on (1 = the first image),
+"box" = [ymin, xmin, ymax, xmax] on a 0-1000 scale of that image. Include the picture's number label if it has one. Else an empty list.
+` : ''}"audioLink": for a listening part, the web address of its recording if the exam prints one (e.g. "www.example.az/audio/unit1.mp3"), else "".
 Questions:
 ${QUESTION_RULES}${pageText ? `
 
@@ -265,17 +291,18 @@ const clip = (value: unknown, max: number) => String(value ?? '').trim().slice(0
 // Never trust the model's output shape: tidy it into what the editor expects.
 function tidyQuestions(list: unknown, max: number, open = true) {
   return (Array.isArray(list) ? list : []).slice(0, max).flatMap((item: any) => {
-    const q = clip(item?.q, 1000);
+    const q = clip(item?.q, 1500);
     if (!q) return [];
+    const extra = { ...(clip(item?.no, 12) ? { no: clip(item?.no, 12).replace(/[.)]+$/, '') } : {}), ...(clip(item?.text, 5000) ? { ctx: clip(item?.text, 5000) } : {}) };
     const guess = item?.guessed !== false;
     const opts = (Array.isArray(item?.opts) ? item.opts : []).map((o: unknown) => clip(o, 300)).filter(Boolean).slice(0, 6);
     if (item?.kind === 'mc' && opts.length >= 2) {
       const valid = Number.isInteger(item?.ans) && item.ans >= 0 && item.ans < opts.length;
-      return [{ q, kind: 'mc', opts, ans: valid ? item.ans : 0, acc: '', guess: guess || !valid }];
+      return [{ q, kind: 'mc', opts, ans: valid ? item.ans : 0, acc: '', guess: guess || !valid, ...extra }];
     }
     const acc = clip(item?.acc, item?.kind === 'open' ? 1500 : 500);
-    if (item?.kind === 'open' && open) return [{ q, kind: 'open', opts: ['', ''], ans: 0, acc, guess: false }];
-    return [{ q, kind: 'short', opts: ['', ''], ans: 0, acc, guess: guess || !acc }];
+    if (item?.kind === 'open' && open) return [{ q, kind: 'open', opts: ['', ''], ans: 0, acc, guess: false, ...extra }];
+    return [{ q, kind: 'short', opts: ['', ''], ans: 0, acc, guess: guess || !acc, ...extra }];
   });
 }
 
@@ -284,6 +311,15 @@ function tidyQuiz(raw: any) {
 }
 
 const TYPES_PART = ['reading', 'listening', 'quiz', 'writing'];
+
+// "www.site.az/a.mp3" -> "https://www.site.az/a.mp3"; anything that does not look like a web address -> ""
+function tidyLink(v: unknown) {
+  let u = clip(v, 300).replace(/\s+/g, '');
+  if (!u) return '';
+  if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+  u = u.replace(/^http:\/\//i, 'https://');
+  try { const x = new URL(u); return x.hostname.includes('.') ? x.href : ''; } catch { return ''; }
+}
 
 function tidyPart(part: any, i: number, fallbackType = 'quiz') {
   const type = TYPES_PART.includes(part?.type) ? part.type : fallbackType;
@@ -295,6 +331,13 @@ function tidyPart(part: any, i: number, fallbackType = 'quiz') {
     prompt: type === 'writing' ? clip(part?.prompt, 5000) : '',
     minWords: type === 'writing' && Number.isInteger(part?.minWords) && part.minWords > 0 ? Math.min(part.minWords, 2000) : 0,
     questions: type === 'writing' ? [] : tidyQuestions(part?.questions, 80),
+    audioLink: type === 'listening' ? tidyLink(part?.audioLink) : '',
+    pictures: type === 'writing' ? (Array.isArray(part?.pictures) ? part.pictures : []).slice(0, 8).flatMap((x: any) => {
+      const b = Array.isArray(x?.box) ? x.box.map(Number) : [];
+      if (!Number.isInteger(x?.img) || x.img < 1 || b.length !== 4 || b.some((n: number) => !Number.isFinite(n) || n < 0 || n > 1000)) return [];
+      if (b[2] - b[0] < 20 || b[3] - b[1] < 20) return [];
+      return [{ img: x.img, box: b.map((n: number) => Math.round(n)) }];
+    }) : [],
   };
 }
 
