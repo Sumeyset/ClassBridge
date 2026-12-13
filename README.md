@@ -44,7 +44,7 @@ On Gemini's free tier Google may use what you send to improve its services, so d
 
 On the **Materials** page, press **Upload HTML activities** and pick one or more `.html` files (up to 5 MB each). Each file becomes its own material, visible to your classes straight away (open it to change the title, classes or file).
 
-Students do the activity inside ClassBridge and press **Finish and send**. You see the result on the **Results** page:
+Students do the activity inside ClassBridge (the **Full screen** button gives it the whole screen) and press **Finish and send my result**. You see the result on the **Results** page:
 
 - **Exact score and answers**: when you ask the AI to make the quiz, add the sentence shown in the HTML activity editor (there is a **Copy** button). The quiz then sends its score and every answer when the student finishes.
 - **Without that sentence**: ClassBridge reads the score the quiz shows at the end (like "Score: 7/10"), the answers the student picked, and saves what the student saw on the last screen, so you can check it yourself.
