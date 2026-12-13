@@ -19,8 +19,8 @@ A class website for English lessons. The teacher makes classes, adds quizzes, re
 Two buttons use AI to read a PDF or a photo (up to 12 MB):
 
 - **Make from PDF**, inside a new quiz: fills in the questions from a worksheet.
-- **Upload mock exam**, on the Materials page: makes **one online exam**. Every page of the PDF becomes a picture (in your browser, free, no AI), and each part (reading, listening, grammar, writing) shows its own pages, with numbered answer boxes next to them. The AI does not copy the exam: it only finds the parts, their pages and the answer key, and fills in the correct answer for each box. The exam arrives as a hidden draft and opens for you to check.
-- Inside an exam, each part has **Find the answers with AI** (it looks at that part's pages and the answer key pages) and **Add answer boxes** (for example questions 9 to 16 with A–D, in one click). You can also change which pages a part shows and which pages are the answer key. Answer key pages are never shown to students.
+- **Upload mock exam**, on the Materials page: makes **one online exam**. The AI first lists every part (reading, listening, grammar, writing) and how many questions each has. Then it reads each part from just its own pages and copies every question **as text, with its options**, plus the correct answer (from the answer key if the PDF has one). If a part comes back with fewer questions than it should, the page asks the AI again, and still-short parts are named so you can add what is missing. Nothing from the PDF is shown to students as a picture. The exam arrives as a hidden draft and opens for you to check.
+- Inside an exam, you can edit every question, add or delete questions and parts, and add the recordings for listening parts.
 
 You always check before students see anything. Answers the AI had to guess (because the file had no answer key) are marked in red. A listening part needs its recording added by you.
 

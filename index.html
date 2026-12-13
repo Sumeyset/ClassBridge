@@ -143,14 +143,14 @@ howTitle:'How students join',how1:'Send students the link to this website and th
 exportTitle:'Copy results',exportBtn:'Copy results as a table',copied:'Copied. Paste into Excel or Google Sheets.',copyFail:'Copying is not allowed here.',
 studentsLabel:'students',tasksLabel:'tasks',toGrade:'writing tasks to grade',
 fromPdf:'Make from PDF',fromPdfHint:'Pick a PDF or a photo of your questions. AI fills in the quiz below, then you check it and save.',choosePdf:'Choose PDF or photo',pdfReading:'Reading your file… this can take up to a minute.',pdfDone:'Added {n} questions. Check them, then press Save.',pdfGuessed:'Answers guessed by the AI: {g} (marked in red). Please check them.',pdfNone:'No questions were found in that file.',pdfBig:'That file is too big. The limit is 12 MB. Try splitting it into smaller PDFs.',pdfType:'Please choose a PDF, PNG, JPG or WebP file.',pdfBusy:'The AI is busy right now. Please try again in a minute.',pdfSetup:'The PDF reader is not set up yet. See “Quiz from PDF” in the setup guide.',pdfFail:'Could not read that file. Try again, or try a clearer copy.',aiGuess:'AI guessed the answer: check it',
-examBtn:'Upload mock exam',examHint:'Every page of the exam becomes a picture that students see, with answer boxes next to it. AI only finds the parts and the correct answers. It arrives as a hidden draft for you to check.',examReading:'Reading the exam… a long exam can take up to two minutes.',examDone:'The online exam is ready as a hidden draft. Each part shows its pages from the PDF. Check the answers in every part, add the recordings for listening parts, tick “Visible to students” and save.',examNone:'No exam parts were found in that file.',examAudio:'Add the recording here.',
+examBtn:'Upload mock exam',examHint:'AI reads every part of the exam, part by part, and copies each question with its options as text, plus the correct answers. It arrives as a hidden draft for you to check.',examReading:'Reading the exam… a long exam can take up to two minutes.',examDone:'The online exam is ready as a hidden draft. Check the questions and answers in every part, add the recordings for listening parts, tick “Visible to students” and save.',examNone:'No exam parts were found in that file.',examAudio:'Add the recording here.',
 exam:'Exam',part:'Part {n}',partType:'Part type',grammar:'Grammar / vocabulary',addPart:'Add part',rmPart:'Delete part',partTitle:'Part title',timeLimit:'Time limit in minutes (0 = no limit)',
 rePdf:'Read the exam PDF with AI',rePdfHint:'Pick the exam PDF or a photo. AI reads it and fills in the parts below. You check it, then save.',replaceQ:'Replace all parts of this exam with what the AI reads from the file?',yesReplace:'Yes, replace',needPrompt:'Every writing part needs a writing task.',
 examIntro:'{p} parts · {q} questions',examTimeNote:'You have {m} minutes. The timer starts when you press Start and keeps running if you close the page.',startExam:'Start the exam',timeLeft:'Time left',timeUp:'Time is up. Your answers were sent.',emptyLeft:'{n} answers are still empty. Submit anyway?',yesSubmit:'Yes, submit',
 pdfReach:'Could not reach the PDF reader. Check that the quiz-from-pdf function is deployed in Supabase and that “Verify JWT” is turned off for it.',pdfAuth:'The PDF reader refused the request. In Supabase open Edge Functions → quiz-from-pdf → Details, turn off “Verify JWT” and save.',pdfKey:'Google refused the Gemini API key. Check GEMINI_API_KEY in Supabase → Edge Functions → Secrets.',pdfSlow:'The AI took too long. Split the PDF into smaller files and try again.',pdfLong:'The exam is too long to read in one go. Split the PDF into two files and upload each one.',pdfBlocked:'The AI stopped part-way. It sometimes refuses to copy long published texts. Try again, or split the PDF.',
 classes:'Classes',cls:'Class',allClasses:'All classes',className:'Class name',newClass:'New class',editClass:'Edit class',saveClass:'Save class',classHelp:'Each class has its own code. Students type the code of their class once, and only see the materials you give that class.',
 noClasses:'No classes yet. Add your first class under Class settings.',needClassName:'Please give the class a name.',codeUsed:'Another class already uses this code.',delClass:'Delete class',delClassQ:'Delete this class? Its students and all their answers are deleted. Your materials stay.',
-forClasses:'Classes that get this material',needClass:'Choose at least one class.',noClass:'No class',inClass:'Class: {c}',changeClass:'Join another class',nStudents:'{n} students',examOutline:'Finding all the parts of the exam…',fnOld:'The AI function in Supabase is an older version than this page, so it cannot do this. In Supabase open Edge Functions → quiz-from-pdf → Code, replace all the code with the newest supabase/functions/quiz-from-pdf/index.ts from GitHub, and press Deploy.',examPages:'Turning page {i} of {n} into a picture…',examSaving:'Saving the pages…',pagesFail:'The pages could not be saved as pictures, so students will not see them. Run setup.sql again in Supabase, then try again.',
+forClasses:'Classes that get this material',needClass:'Choose at least one class.',noClass:'No class',inClass:'Class: {c}',changeClass:'Join another class',nStudents:'{n} students',examOutline:'Finding all the parts of the exam…',examShort:'Some questions may be missing in: {p} (found / expected). Compare those parts with the PDF and add what is missing.',fnOld:'The AI function in Supabase is an older version than this page, so it cannot do this. In Supabase open Edge Functions → quiz-from-pdf → Code, replace all the code with the newest supabase/functions/quiz-from-pdf/index.ts from GitHub, and press Deploy.',examPages:'Turning page {i} of {n} into a picture…',examSaving:'Saving the pages…',pagesFail:'The pages could not be saved as pictures, so students will not see them. Run setup.sql again in Supabase, then try again.',
 partPages:'Pages shown in this part (e.g. 3-5, 7)',pageAlt:'Exam page {n}',addBoxes:'Add answer boxes',boxFrom:'From question',boxTo:'to',boxKind:'Answers',bWord:'A word or words',
 aiAnswers:'Find the answers with AI',aiAnswersHint:'AI looks at this part’s pages (and the answer key pages, if the PDF has them) and fills in the correct answers. Answers it worked out itself are marked in red.',aiAnsDone:'Answers filled in for {n} questions.',aiAnsNone:'The AI found no questions on these pages.',needPages:'First choose the pages of this part above.',
 keyPagesLbl:'Answer key pages in the PDF (never shown to students), e.g. 12',
@@ -181,14 +181,14 @@ howTitle:'Şagirdlər necə qoşulur',how1:'Şagirdlərə bu saytın keçidini v
 exportTitle:'Nəticələri kopyala',exportBtn:'Nəticələri cədvəl kimi kopyala',copied:'Kopyalandı. Excel və ya Google Sheets-ə yapışdırın.',copyFail:'Burada kopyalamağa icazə verilmir.',
 studentsLabel:'şagird',tasksLabel:'tapşırıq',toGrade:'qiymətləndiriləcək yazı',
 fromPdf:'PDF-dən yarat',fromPdfHint:'Suallarınızın PDF-ini və ya şəklini seçin. Süni intellekt aşağıdakı testi doldurur, siz yoxlayıb yadda saxlayırsınız.',choosePdf:'PDF və ya şəkil seçin',pdfReading:'Fayl oxunur… bu bir dəqiqəyə qədər çəkə bilər.',pdfDone:'{n} sual əlavə olundu. Yoxlayın, sonra Yadda saxla düyməsini basın.',pdfGuessed:'{g} cavabı süni intellekt təxmin edib (qırmızı ilə işarələnib). Zəhmət olmasa yoxlayın.',pdfNone:'Bu faylda sual tapılmadı.',pdfBig:'Fayl çox böyükdür. Limit 12 MB-dır. Onu kiçik PDF-lərə bölməyə çalışın.',pdfType:'PDF, PNG, JPG və ya WebP faylı seçin.',pdfBusy:'Süni intellekt hazırda məşğuldur. Bir dəqiqədən sonra yenidən cəhd edin.',pdfSetup:'PDF oxuyucu hələ quraşdırılmayıb. Quraşdırma bələdçisində “Quiz from PDF” bölməsinə baxın.',pdfFail:'Faylı oxumaq alınmadı. Yenidən cəhd edin və ya daha aydın nüsxə seçin.',aiGuess:'Cavabı süni intellekt təxmin edib: yoxlayın',
-examBtn:'Sınaq imtahanı yüklə',examHint:'İmtahanın hər səhifəsi şagirdlərin gördüyü şəklə çevrilir, yanında cavab xanaları olur. Süni intellekt yalnız hissələri və düzgün cavabları tapır. O, yoxlamanız üçün gizli qaralama kimi gəlir.',examReading:'İmtahan oxunur… uzun imtahan iki dəqiqəyə qədər çəkə bilər.',examDone:'Onlayn imtahan gizli qaralama kimi hazırdır. Hər hissə PDF-dəki öz səhifələrini göstərir. Hər hissədə cavabları yoxlayın, dinləmə hissələrinə səs yazılarını əlavə edin, “Şagirdlərə görünsün” qutusunu işarələyib yadda saxlayın.',examNone:'Bu faylda imtahan hissəsi tapılmadı.',examAudio:'Səs yazısını bura əlavə edin.',
+examBtn:'Sınaq imtahanı yüklə',examHint:'Süni intellekt imtahanı hissə-hissə oxuyur, hər sualı variantları ilə birlikdə mətn kimi köçürür və düzgün cavabları tapır. O, yoxlamanız üçün gizli qaralama kimi gəlir.',examReading:'İmtahan oxunur… uzun imtahan iki dəqiqəyə qədər çəkə bilər.',examDone:'Onlayn imtahan gizli qaralama kimi hazırdır. Hər hissədə sualları və cavabları yoxlayın, dinləmə hissələrinə səs yazılarını əlavə edin, “Şagirdlərə görünsün” qutusunu işarələyib yadda saxlayın.',examNone:'Bu faylda imtahan hissəsi tapılmadı.',examAudio:'Səs yazısını bura əlavə edin.',
 exam:'İmtahan',part:'Hissə {n}',partType:'Hissənin növü',grammar:'Qrammatika / lüğət',addPart:'Hissə əlavə et',rmPart:'Hissəni sil',partTitle:'Hissənin adı',timeLimit:'Vaxt limiti, dəqiqə (0 = limitsiz)',
 rePdf:'İmtahan PDF-ini süni intellektlə oxu',rePdfHint:'İmtahanın PDF-ini və ya şəklini seçin. Süni intellekt onu oxuyur və aşağıdakı hissələri doldurur. Siz yoxlayıb yadda saxlayırsınız.',replaceQ:'Bu imtahanın bütün hissələri süni intellektin fayldan oxuduqları ilə əvəz olunsun?',yesReplace:'Bəli, əvəz et',needPrompt:'Hər yazı hissəsində yazı tapşırığı olmalıdır.',
 examIntro:'{p} hissə · {q} sual',examTimeNote:'{m} dəqiqəniz var. Vaxt Başla düyməsini basanda başlayır və səhifəni bağlasanız da dayanmır.',startExam:'İmtahana başla',timeLeft:'Qalan vaxt',timeUp:'Vaxt bitdi. Cavablarınız göndərildi.',emptyLeft:'{n} cavab hələ boşdur. Yenə də göndərilsin?',yesSubmit:'Bəli, göndər',
 pdfReach:'PDF oxuyucuya qoşulmaq alınmadı. Supabase-də quiz-from-pdf funksiyasının yerləşdirildiyini və onun üçün “Verify JWT” seçiminin söndürüldüyünü yoxlayın.',pdfAuth:'PDF oxuyucu sorğunu rədd etdi. Supabase-də Edge Functions → quiz-from-pdf → Details bölməsini açın, “Verify JWT” seçimini söndürün və yadda saxlayın.',pdfKey:'Google Gemini API açarını qəbul etmədi. Supabase → Edge Functions → Secrets bölməsində GEMINI_API_KEY-i yoxlayın.',pdfSlow:'Süni intellekt çox gecikdi. PDF-i kiçik fayllara bölüb yenidən cəhd edin.',pdfLong:'İmtahan bir dəfəyə oxumaq üçün çox uzundur. PDF-i iki fayla bölün və hər birini ayrıca yükləyin.',pdfBlocked:'Süni intellekt yarıda dayandı. O, bəzən uzun nəşr olunmuş mətnləri köçürməkdən imtina edir. Yenidən cəhd edin və ya PDF-i bölün.',
 classes:'Siniflər',cls:'Sinif',allClasses:'Bütün siniflər',className:'Sinfin adı',newClass:'Yeni sinif',editClass:'Sinfi dəyiş',saveClass:'Sinfi yadda saxla',classHelp:'Hər sinfin öz kodu var. Şagirdlər öz sinfinin kodunu bir dəfə yazır və yalnız həmin sinfə verdiyiniz materialları görür.',
 noClasses:'Hələ sinif yoxdur. İlk sinfinizi Sinif ayarlarında əlavə edin.',needClassName:'Zəhmət olmasa sinfə ad verin.',codeUsed:'Bu kodu artıq başqa sinif istifadə edir.',delClass:'Sinfi sil',delClassQ:'Bu sinif silinsin? Onun şagirdləri və bütün cavabları silinəcək. Materiallarınız qalır.',
-forClasses:'Bu materialı alan siniflər',needClass:'Ən azı bir sinif seçin.',noClass:'Sinif yoxdur',inClass:'Sinif: {c}',changeClass:'Başqa sinfə qoşul',nStudents:'{n} şagird',examOutline:'İmtahanın bütün hissələri axtarılır…',fnOld:'Supabase-dəki süni intellekt funksiyası bu səhifədən köhnə versiyadır, ona görə bunu edə bilmir. Supabase-də Edge Functions → quiz-from-pdf → Code bölməsini açın, bütün kodu GitHub-dakı ən yeni supabase/functions/quiz-from-pdf/index.ts ilə əvəz edin və Deploy düyməsini basın.',examPages:'{n} səhifədən {i}-i şəklə çevrilir…',examSaving:'Səhifələr yadda saxlanılır…',pagesFail:'Səhifələri şəkil kimi saxlamaq alınmadı, ona görə şagirdlər onları görməyəcək. Supabase-də setup.sql-i yenidən işə salın və yenidən cəhd edin.',
+forClasses:'Bu materialı alan siniflər',needClass:'Ən azı bir sinif seçin.',noClass:'Sinif yoxdur',inClass:'Sinif: {c}',changeClass:'Başqa sinfə qoşul',nStudents:'{n} şagird',examOutline:'İmtahanın bütün hissələri axtarılır…',examShort:'Bu hissələrdə bəzi suallar çatışmaya bilər: {p} (tapılan / gözlənilən). Həmin hissələri PDF ilə müqayisə edib çatışmayanları əlavə edin.',fnOld:'Supabase-dəki süni intellekt funksiyası bu səhifədən köhnə versiyadır, ona görə bunu edə bilmir. Supabase-də Edge Functions → quiz-from-pdf → Code bölməsini açın, bütün kodu GitHub-dakı ən yeni supabase/functions/quiz-from-pdf/index.ts ilə əvəz edin və Deploy düyməsini basın.',examPages:'{n} səhifədən {i}-i şəklə çevrilir…',examSaving:'Səhifələr yadda saxlanılır…',pagesFail:'Səhifələri şəkil kimi saxlamaq alınmadı, ona görə şagirdlər onları görməyəcək. Supabase-də setup.sql-i yenidən işə salın və yenidən cəhd edin.',
 partPages:'Bu hissədə göstərilən səhifələr (məs. 3-5, 7)',pageAlt:'İmtahan səhifəsi {n}',addBoxes:'Cavab xanaları əlavə et',boxFrom:'Sualdan',boxTo:'-dək',boxKind:'Cavablar',bWord:'Söz və ya sözlər',
 aiAnswers:'Cavabları süni intellektlə tap',aiAnswersHint:'Süni intellekt bu hissənin səhifələrinə (və PDF-də varsa, cavab açarı səhifələrinə) baxır və düzgün cavabları doldurur. Özü tapdığı cavablar qırmızı ilə işarələnir.',aiAnsDone:'{n} sual üçün cavablar dolduruldu.',aiAnsNone:'Süni intellekt bu səhifələrdə sual tapmadı.',needPages:'Əvvəlcə yuxarıda bu hissənin səhifələrini seçin.',
 keyPagesLbl:'PDF-də cavab açarının səhifələri (şagirdlərə heç vaxt göstərilmir), məs. 12',
@@ -671,7 +671,7 @@ async function aiCall(b64,mime,mode,extra){
 }
 function aiShow(msg,r){if(!msg||r.data)return;msg.className='small err';msg.textContent=t(r.key)+(r.info||'')}
 // Is the deployed function as new as this page? Checked once (no AI used). Shows the reason in msg if not.
-const FN_V=7;
+const FN_V=8;
 async function aiCheck(msg){
   if(S.fnOk)return true;
   const r=await aiCall(null,null,'ping',{});
@@ -719,44 +719,47 @@ async function pdfToPictures(file,onPage){
   try{await task.destroy()}catch(e){}return out;
 }
 const blobB64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=no;r.readAsDataURL(b)});
-// A whole exam: its pages become pictures, the AI lists every part, then reads each part from just its own pages.
+// A whole exam: its pages become pictures (only to send to the AI, never shown to students), the AI lists
+// every part, then copies each part as text (questions + options) from just its own pages.
 async function examRead(file,msg,btn,inp){
   const f=await aiPrep(file,msg,btn,inp);if(!f)return null;
   try{
-    let pics=[],urls=[],pagesFailed=false;
+    let pics=[];
     if(f.mime==='application/pdf'){try{pics=await pdfToPictures(file,(i,n)=>f.say('examPages',{i,n}))}catch(e){console.error('pdf.js',e);pics=[]}}
-    else pics=[file];
-    if(pics.length){f.say('examSaving');const dir=(S.uid||'t')+'/'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-      try{for(let i=0;i<pics.length;i++){const path=`${dir}/${i+1}.jpg`;const{error}=await S.sb.storage.from('pages').upload(path,pics[i],{contentType:'image/jpeg'});if(error)throw error;urls.push(S.sb.storage.from('pages').getPublicUrl(path).data.publicUrl)}}
-      catch(e){console.error('pages upload',e);urls=[];pagesFailed=true}}
     f.say('examOutline');
     const o=await aiCallRetry(f.b64,f.mime,'outline',{},msg,()=>f.say('examOutline'));if(!o.data){aiShow(msg,o);return null}
     const parts=(o.data.parts||[]).slice(0,20),key=(o.data.keyPages||[]).filter(n=>n>=1&&n<=pics.length);
     if(!parts.length){f.say('examNone',null,1);return null}
     const b64s={},picB64=async n=>b64s[n]||(b64s[n]=await blobB64(pics[n-1]));
-    const out=new Array(parts.length);let next=0,stop=false;
+    const out=new Array(parts.length),short=[];let next=0,stop=false;
     const one=async i=>{
-      const p=parts[i],own=(p.pages||[]).filter(n=>n>=1&&n<=pics.length),pageUrls=urls.length?own.map(n=>urls[n-1]):[];
-      const empty={type:p.type,title:p.title,instr:'',text:'',prompt:'',minWords:0,questions:[],pageUrls};
-      // With pages: students read the real pages, the AI only finds the answers. Without: the older way, AI copies the part.
-      const withPages=own.length&&f.mime==='application/pdf';
-      if(withPages&&p.type==='writing'){out[i]=empty;return}
-      let extra={part:p},b64=f.b64,mode='part';
-      if(withPages){mode='answers';extra.images=await Promise.all([...own,...key.filter(n=>!own.includes(n))].slice(0,15).map(async n=>({mime:'image/jpeg',data:await picB64(n)})));b64=null}
-      for(let tries=0;tries<2&&!stop;tries++){
-        const r=await aiCallRetry(b64,f.mime,mode,extra,null);
-        if(r.data&&mode==='answers'&&!(r.data.questions||[]).length)break; // nothing found: name it below
-        if(r.data){out[i]=mode==='answers'?{...empty,questions:(r.data.questions||[]).map(g=>({q:'Question '+g.n,kind:g.kind,opts:g.opts,ans:g.ans,acc:g.acc,guess:g.guess}))}
-          :{...r.data,title:r.data.title||p.title,type:r.data.type||p.type,pageUrls};return}
+      const p=parts[i],own=(p.pages||[]).filter(n=>n>=1&&n<=pics.length),want=p.type==='writing'?0:(+p.count||0);
+      const empty={type:p.type,title:p.title,instr:'',text:'',prompt:'',minWords:0,questions:[]};
+      const extra={part:{type:p.type,title:p.title,where:p.where,count:want}};let b64=f.b64;
+      // Only this part's pages (+ the answer key): the AI reads them closely instead of skimming the whole file.
+      if(own.length){extra.images=await Promise.all([...own,...key.filter(n=>!own.includes(n))].slice(0,15).map(async n=>({mime:'image/jpeg',data:await picB64(n)})));b64=null}
+      let best=null;
+      for(let tries=0;tries<3&&!stop;tries++){
+        const r=await aiCallRetry(b64,f.mime,'part',extra,null);
+        if(r.data){
+          const got=r.data.type==='writing'?(r.data.prompt?1:0):(r.data.questions||[]).length;
+          if(!best||got>best.got)best={got,d:r.data};
+          // Fewer questions than the part has: ask once more, saying how many are missing.
+          if(p.type==='writing'||(want?got>=want:got>0)||tries>=1)break;
+          extra.part={...extra.part,found:got};continue;
+        }
         if(r.fatal){stop=true;aiShow(msg,r);return}
-        if(tries===0)await new Promise(ok=>setTimeout(ok,r.key==='pdfBusy'?20000:3000));
+        if(tries>=1)break;
+        await new Promise(ok=>setTimeout(ok,r.key==='pdfBusy'?20000:3000));
       }
-      out[i]={...empty,failed:true};
+      if(!best||(!best.got&&p.type!=='writing')){out[i]={...empty,failed:true};return}
+      out[i]={...best.d,title:best.d.title||p.title,type:best.d.type||p.type};
+      if(want&&best.got<want)short.push(`${p.title} (${best.got}/${want})`);
     };
     const worker=async()=>{while(!stop&&next<parts.length){const i=next++;if(!stop)f.say('examPartMsg',{i:i+1,n:parts.length,p:parts[i].title});await one(i)}};
     await Promise.all([worker(),worker()]);
     if(stop)return null;
-    return{data:{title:o.data.title||'',sections:out},say:f.say,pagesAll:urls,keyPages:urls.length?key:[],pagesFailed,missed:out.filter(x=>x.failed).map(x=>x.title)};
+    return{data:{title:o.data.title||'',sections:out},say:f.say,missed:out.filter(x=>x.failed).map(x=>x.title),short};
   }finally{f.done()}
 }
 async function quizFromPdf(file){
@@ -780,20 +783,21 @@ function examFromAi(data){
     if(kind!=='writing')for(const q of p.questions||[])questions.push(q.kind==='mc'?{q:q.q,kind:'mc',opts:q.opts,ans:q.ans,acc:'',guess:!!q.guess,sec:si}:{q:q.q,kind:'short',opts:['',''],ans:0,acc:q.acc||'',guess:!!q.guess,sec:si})});
   return{sections,questions};
 }
+const examWarn=r=>(r.missed.length?' '+t('examMissed',{p:r.missed.join(', ')}):'')+(r.short.length?' '+t('examShort',{p:r.short.join(', ')}):'');
 const aiDoneMsg=(key,qs,v)=>{const g=qs.filter(q=>q.guess).length;return t(key,v)+(g?' '+t('pdfGuessed',{g}):'')};
 async function examFromPdf(file){
   const r=await examRead(file,document.getElementById('exammsg'),document.getElementById('exambtn'),document.getElementById('examfile'));
   if(!r)return;const{data,say}=r;
   const ex=examFromAi(data);if(!ex.sections.length)return say('examNone',null,1);
   const pos=S.mats.reduce((x,m)=>Math.max(x,m.order||0),0)+1;
-  const out={type:'exam',title:data.title||t('exam'),instr:'',visible:false,timeLimit:0,sections:ex.sections,pagesAll:r.pagesAll,keyPages:r.keyPages,
+  const out={type:'exam',title:data.title||t('exam'),instr:'',visible:false,timeLimit:0,sections:ex.sections,
     questions:ex.questions.map(q=>q.kind==='mc'?{q:q.q,kind:'mc',opts:q.opts,ans:q.ans,sec:q.sec}:{q:q.q,kind:'short',acc:q.acc,sec:q.sec})};
   const{data:row,error}=await S.sb.from('materials').insert({visible:false,position:pos,data:out,class_ids:defaultClasses()}).select('id').single();
   if(error)return say('saveFail',null,1);
   await loadTeacher();openEdit(row.id);
   // keep the "AI guessed" marks while the teacher checks this first time
   ex.questions.forEach((q,i)=>{if(q.guess&&S.view.d.questions[i])S.view.d.questions[i].guess=true});
-  S.pdfMsg=aiDoneMsg('examDone',ex.questions)+(r.missed.length?' '+t('examMissed',{p:r.missed.join(', ')}):'')+(r.pagesFailed?' '+t('pagesFail'):'');renderEdit();
+  S.pdfMsg=aiDoneMsg('examDone',ex.questions)+examWarn(r);renderEdit();
 }
 // Inside the exam editor: read a PDF (again) and replace the parts.
 async function examIntoEdit(file){
@@ -801,8 +805,8 @@ async function examIntoEdit(file){
     const r=await examRead(file,document.getElementById('pdfmsg'),document.getElementById('pdfbtn'),document.getElementById('e_pdf'));
     if(!r)return;const{data,say}=r;const ex=examFromAi(data);if(!ex.sections.length)return say('examNone',null,1);
     if(!S.view||S.view.kind!=='edit')return;collectEdit();const d=S.view.d;
-    d.sections=ex.sections;d.questions=ex.questions;d.pagesAll=r.pagesAll;d.keyPages=r.keyPages;if(!String(d.title||'').trim()&&data.title)d.title=data.title;
-    S.pdfMsg=aiDoneMsg('pdfDone',ex.questions,{n:ex.questions.length})+(r.missed.length?' '+t('examMissed',{p:r.missed.join(', ')}):'')+(r.pagesFailed?' '+t('pagesFail'):'');renderEdit();
+    d.sections=ex.sections;d.questions=ex.questions;d.pagesAll=[];d.keyPages=[];if(!String(d.title||'').trim()&&data.title)d.title=data.title;
+    S.pdfMsg=aiDoneMsg('pdfDone',ex.questions,{n:ex.questions.length})+examWarn(r);renderEdit();
   };
   collectEdit();const d=S.view.d;
   const has=(d.questions||[]).some(q=>String(q.q||'').trim())||(d.sections||[]).some(x=>String(x.text||x.prompt||x.title||'').trim());

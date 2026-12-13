@@ -1,7 +1,8 @@
 // Quiz from PDF: the teacher sends a PDF (or a photo) and Gemini turns it into ClassBridge tasks.
 // - mode "quiz": one worksheet of questions → the questions for the quiz being edited.
 // - mode "outline": a whole mock exam → the list of its parts (reading, listening, grammar, writing).
-// - mode "part": one of those parts, read in full. The page asks for each part in turn, so a long
+// - mode "part": one of those parts, read in full from its own pages (sent as pictures): every question
+//   with its text and options, so students answer real questions, not pictures. The page asks for each part in turn, so a long
 //   exam is never squeezed into one answer, then builds one online exam for the teacher to check.
 // - mode "answers": the pages of one exam part (+ answer key) → the correct answer for each numbered question.
 //   Students see the real pages; the AI only fills in the answer boxes.
@@ -21,7 +22,7 @@ const MAX_BYTES = 12 * 1024 * 1024; // the file itself, before base64
 const TYPES = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'];
 
 // The page checks this number: if the deployed function is older than the page, it says "update the function".
-const VERSION = 7;
+const VERSION = 8;
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
@@ -114,6 +115,7 @@ Do not list an answer key, a mark scheme or a recording transcript as a part.
 "pages": the page numbers of the file where this part is (1 = the first page), including pages with its texts, pictures and questions.
 For each part give "type", "title" (use the exam's own name, e.g. "Part 2: Reading") and "where": a short note on how to find it
 (its heading, page number and question numbers, e.g. "page 3, heading 'Reading Part 2', questions 6-10").
+"count": how many questions or gaps a student must answer in this part (count them on the page; 0 for writing).
 "title" at the top: the exam's name. "keyPages": the page numbers of the answer key, if the file has one (else an empty list).
 Do not copy any questions or texts yet.`;
 
@@ -131,22 +133,26 @@ const SCHEMA_OUTLINE = {
           title: { type: 'STRING' },
           where: { type: 'STRING' },
           pages: { type: 'ARRAY', items: { type: 'INTEGER' } },
+          count: { type: 'INTEGER' },
         },
-        required: ['type', 'title', 'where', 'pages'],
+        required: ['type', 'title', 'where', 'pages', 'count'],
       },
     },
   },
   required: ['title', 'parts', 'keyPages'],
 };
 
-const promptPart = (part: { type: string; title: string; where: string }, pagesOnly: boolean) => `${pagesOnly
-  ? 'You are given the pages of one part of an English mock exam (and maybe its answer key).'
+const promptPart = (part: { type: string; title: string; where: string; count: number; found: number }, pagesOnly: boolean) => `${pagesOnly
+  ? 'You are given the pages of one part of an English mock exam (and maybe its answer key, at the end).'
   : 'You are given an English mock exam.'}
-Students will see these pages as pictures, next to the answer boxes you make, so pictures and layout are not lost.
+Students will NOT see the pages: they only see what you copy out, as text. So copy every question in full:
+its whole wording and every option's text, word for word.
 Copy out ONLY this one part, and nothing from other parts:
 - title: ${part.title}
 - type: ${part.type}
-- where to find it: ${part.where}
+- where to find it: ${part.where}${part.count ? `
+- it has ${part.count} questions or gaps: give all ${part.count}.` : ''}${part.found ? `
+- an earlier try returned only ${part.found} questions, which is too few. Read the pages again, line by line, and give every one.` : ''}
 ${TYPE_RULES}
 Give "type" (normally "${part.type}"), "title", and "instr" = the part's instructions for students.
 - reading: put the full text in "text" (keep paragraphs, separated by blank lines) and all its questions in "questions".
@@ -154,7 +160,10 @@ Give "type" (normally "${part.type}"), "title", and "instr" = the part's instruc
 - quiz: put all its questions in "questions".
 - writing: put the full task in "prompt" and the word count it asks for in "minWords" (0 if none). No questions.
 Make one question for EVERY numbered question or gap in the part: count them and do not stop early.
-If a question is about a picture, keep its wording (e.g. "What does the man buy?") and its options.
+If a question or its options are pictures (e.g. "Which picture shows the man's room?" with pictures A, B, C),
+make each option a short description of its picture (e.g. "A: a room with a bed and a guitar").
+Matching tasks (e.g. match speakers 1-5 to statements A-F): one "mc" question per item, with the letters and texts as options.
+True/False tasks: one "mc" question per statement with options "True", "False" (and "Not Given" if used).
 Questions:
 ${QUESTION_RULES}`;
 
@@ -322,6 +331,7 @@ function tidyOutline(raw: any) {
     title: clip(p?.title, 120) || `Part ${i + 1}`,
     where: clip(p?.where, 300),
     pages: [...new Set((Array.isArray(p?.pages) ? p.pages : []).filter((n: unknown) => Number.isInteger(n) && (n as number) >= 1 && (n as number) <= 500))].slice(0, 15),
+    count: Number.isInteger(p?.count) && p.count > 0 ? Math.min(p.count, 80) : 0,
   }));
   const keyPages = [...new Set((Array.isArray(raw?.keyPages) ? raw.keyPages : []).filter((n: unknown) => Number.isInteger(n) && (n as number) >= 1 && (n as number) <= 500))].slice(0, 6);
   return { title: clip(raw?.title, 120), keyPages, parts };
@@ -350,11 +360,11 @@ Deno.serve(async (req) => {
     if (pics.reduce((n: number, x: any) => n + x.data.length, 0) > Math.ceil(MAX_BYTES / 3) * 4) return json({ error: 'too_big' }, 413);
     const exam = mode === 'exam';
     let prompt = PROMPT_QUIZ, schema: unknown = SCHEMA_QUIZ;
-    let partInfo = { type: 'quiz', title: '', where: '' };
+    let partInfo = { type: 'quiz', title: '', where: '', count: 0, found: 0 };
     if (exam) { prompt = PROMPT_EXAM; schema = SCHEMA_EXAM; }
     if (mode === 'outline') { prompt = PROMPT_OUTLINE; schema = SCHEMA_OUTLINE; }
     if (mode === 'answers') {
-      partInfo = { type: TYPES_PART.includes(part?.type) ? part.type : 'quiz', title: clip(part?.title, 120), where: '' };
+      partInfo = { type: TYPES_PART.includes(part?.type) ? part.type : 'quiz', title: clip(part?.title, 120), where: '', count: 0, found: 0 };
       if (!pics.length) return json({ error: 'bad_file' }, 400);
       prompt = PROMPT_ANSWERS(partInfo, clip(boxes, 1500)); schema = SCHEMA_ANSWERS;
     }
@@ -369,6 +379,8 @@ Deno.serve(async (req) => {
         type: TYPES_PART.includes(part?.type) ? part.type : 'quiz',
         title: clip(part?.title, 120),
         where: clip(part?.where, 300),
+        count: Number.isInteger(part?.count) && part.count > 0 ? Math.min(part.count, 80) : 0,
+        found: Number.isInteger(part?.found) && part.found > 0 ? Math.min(part.found, 80) : 0,
       };
       if (!partInfo.title) return json({ error: 'bad_file' }, 400);
       prompt = promptPart(partInfo, pics.length > 0); schema = SCHEMA_PART;
@@ -450,7 +462,7 @@ Deno.serve(async (req) => {
     if (mode === 'outline') return json({ ...tidyOutline(parsed), v: VERSION });
     if (mode === 'answers') return json({ ...tidyAnswers(parsed), v: VERSION });
     if (mode === 'grade') return json({ ...tidyGrade(parsed), v: VERSION });
-    if (mode === 'part') return json(tidyPart(parsed, 0, partInfo.type));
+    if (mode === 'part') return json({ ...tidyPart(parsed, 0, partInfo.type), v: VERSION });
     return json(exam ? tidyExam(parsed) : tidyQuiz(parsed));
   } catch (error) {
     console.error(error);
