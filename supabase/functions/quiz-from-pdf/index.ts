@@ -1,7 +1,9 @@
 // Quiz from PDF: the teacher sends a PDF (or a photo) and Gemini turns it into ClassBridge tasks.
 // - mode "quiz": one worksheet of questions → the questions for the quiz being edited.
-// - mode "exam": a whole mock exam → its parts (reading, listening, grammar, writing),
-//   which the page turns into one online exam, saved as a hidden draft for the teacher to check.
+// - mode "outline": a whole mock exam → the list of its parts (reading, listening, grammar, writing).
+// - mode "part": one of those parts, read in full. The page asks for each part in turn, so a long
+//   exam is never squeezed into one answer, then builds one online exam for the teacher to check.
+// - mode "exam": the whole exam in one answer (older pages).
 // The Gemini key lives only here, as the GEMINI_API_KEY secret, never in index.html.
 // Deploy with "Verify JWT" OFF: new Supabase projects sign logins with keys that check fails on.
 // The function checks the caller itself: only the signed-in teacher gets an answer (is_teacher below).
@@ -92,6 +94,56 @@ const SCHEMA_EXAM = {
   required: ['title', 'sections'],
 };
 
+const TYPE_RULES = `Part types:
+- "reading": a part with a text to read and questions about it.
+- "listening": a part answered while listening to a recording.
+- "quiz": grammar, vocabulary, use of English, or any other part with questions but no reading text.
+- "writing": an essay, letter, email, story or other writing task.`;
+
+const PROMPT_OUTLINE = `You are given an English mock exam. List EVERY part of it, in order, from the first page to the last.
+${TYPE_RULES}
+Exams usually have reading, listening, grammar/vocabulary and writing parts: look for all of them and do not skip any.
+If a reading part has several separate texts, list each text as its own part.
+For each part give "type", "title" (use the exam's own name, e.g. "Part 2: Reading") and "where": a short note on how to find it
+(its heading, page number and question numbers, e.g. "page 3, heading 'Reading Part 2', questions 6-10").
+"title" at the top: the exam's name. Do not copy any questions or texts yet.`;
+
+const SCHEMA_OUTLINE = {
+  type: 'OBJECT',
+  properties: {
+    title: { type: 'STRING' },
+    parts: {
+      type: 'ARRAY',
+      items: {
+        type: 'OBJECT',
+        properties: {
+          type: { type: 'STRING', enum: ['reading', 'listening', 'quiz', 'writing'] },
+          title: { type: 'STRING' },
+          where: { type: 'STRING' },
+        },
+        required: ['type', 'title', 'where'],
+      },
+    },
+  },
+  required: ['title', 'parts'],
+};
+
+const promptPart = (part: { type: string; title: string; where: string }) => `You are given an English mock exam.
+Copy out ONLY this one part of it, and nothing from the other parts:
+- title: ${part.title}
+- type: ${part.type}
+- where to find it: ${part.where}
+${TYPE_RULES}
+Give "type" (normally "${part.type}"), "title", and "instr" = the part's instructions for students.
+- reading: put the full text in "text" (keep paragraphs, separated by blank lines) and all its questions in "questions".
+- listening: put all its questions in "questions" (the teacher adds the recording later).
+- quiz: put all its questions in "questions".
+- writing: put the full task in "prompt" and the word count it asks for in "minWords" (0 if none). No questions.
+Questions:
+${QUESTION_RULES}`;
+
+const SCHEMA_PART = SCHEMA_EXAM.properties.sections.items;
+
 const clip = (value: unknown, max: number) => String(value ?? '').trim().slice(0, max);
 
 // Never trust the model's output shape: tidy it into what the editor expects.
@@ -114,24 +166,36 @@ function tidyQuiz(raw: any) {
   return { title: clip(raw?.title, 120), questions: tidyQuestions(raw?.questions, 100) };
 }
 
+const TYPES_PART = ['reading', 'listening', 'quiz', 'writing'];
+
+function tidyPart(part: any, i: number, fallbackType = 'quiz') {
+  const type = TYPES_PART.includes(part?.type) ? part.type : fallbackType;
+  return {
+    type,
+    title: clip(part?.title, 120) || `Part ${i + 1}`,
+    instr: clip(part?.instr, 2000),
+    text: type === 'reading' ? clip(part?.text, 30000) : '',
+    prompt: type === 'writing' ? clip(part?.prompt, 5000) : '',
+    minWords: type === 'writing' && Number.isInteger(part?.minWords) && part.minWords > 0 ? Math.min(part.minWords, 2000) : 0,
+    questions: type === 'writing' ? [] : tidyQuestions(part?.questions, 80),
+  };
+}
+
 function tidyExam(raw: any) {
   const title = clip(raw?.title, 120);
-  const sections = (Array.isArray(raw?.sections) ? raw.sections : []).slice(0, 20).flatMap((part: any, i: number) => {
-    const type = ['reading', 'listening', 'quiz', 'writing'].includes(part?.type) ? part.type : 'quiz';
-    const questions = type === 'writing' ? [] : tidyQuestions(part?.questions, 80);
-    const prompt = type === 'writing' ? clip(part?.prompt, 5000) : '';
-    if (type === 'writing' ? !prompt : !questions.length) return [];
-    return [{
-      type,
-      title: clip(part?.title, 120) || `Part ${i + 1}`,
-      instr: clip(part?.instr, 2000),
-      text: type === 'reading' ? clip(part?.text, 30000) : '',
-      prompt,
-      minWords: type === 'writing' && Number.isInteger(part?.minWords) && part.minWords > 0 ? Math.min(part.minWords, 2000) : 0,
-      questions,
-    }];
-  });
+  const sections = (Array.isArray(raw?.sections) ? raw.sections : []).slice(0, 20)
+    .map((part: any, i: number) => tidyPart(part, i))
+    .filter((p: any) => p.questions.length || p.text || p.prompt || p.instr);
   return { title, sections };
+}
+
+function tidyOutline(raw: any) {
+  const parts = (Array.isArray(raw?.parts) ? raw.parts : []).slice(0, 20).map((p: any, i: number) => ({
+    type: TYPES_PART.includes(p?.type) ? p.type : 'quiz',
+    title: clip(p?.title, 120) || `Part ${i + 1}`,
+    where: clip(p?.where, 300),
+  }));
+  return { title: clip(raw?.title, 120), parts };
 }
 
 Deno.serve(async (req) => {
@@ -149,18 +213,31 @@ Deno.serve(async (req) => {
     const { data: isTeacher } = await supabase.rpc('is_teacher');
     if (isTeacher !== true) return json({ error: 'not_teacher' }, 403);
 
-    const { file, mime, mode } = await req.json();
+    const { file, mime, mode, part } = await req.json();
     const exam = mode === 'exam';
+    let prompt = PROMPT_QUIZ, schema: unknown = SCHEMA_QUIZ;
+    let partInfo = { type: 'quiz', title: '', where: '' };
+    if (exam) { prompt = PROMPT_EXAM; schema = SCHEMA_EXAM; }
+    if (mode === 'outline') { prompt = PROMPT_OUTLINE; schema = SCHEMA_OUTLINE; }
+    if (mode === 'part') {
+      partInfo = {
+        type: TYPES_PART.includes(part?.type) ? part.type : 'quiz',
+        title: clip(part?.title, 120),
+        where: clip(part?.where, 300),
+      };
+      if (!partInfo.title) return json({ error: 'bad_file' }, 400);
+      prompt = promptPart(partInfo); schema = SCHEMA_PART;
+    }
     if (typeof file !== 'string' || !TYPES.includes(mime)) return json({ error: 'bad_file' }, 400);
     if (file.length > Math.ceil(MAX_BYTES / 3) * 4 + 8) return json({ error: 'too_big' }, 413);
 
     // Try the chosen model first, then fall back if Google has retired it.
     const models = [...new Set([Deno.env.get('GEMINI_MODEL'), 'gemini-2.5-flash', 'gemini-flash-latest'].filter(Boolean))] as string[];
     const body = JSON.stringify({
-      contents: [{ parts: [{ inline_data: { mime_type: mime, data: file } }, { text: exam ? PROMPT_EXAM : PROMPT_QUIZ }] }],
+      contents: [{ parts: [{ inline_data: { mime_type: mime, data: file } }, { text: prompt }] }],
       generationConfig: {
         responseMimeType: 'application/json',
-        responseSchema: exam ? SCHEMA_EXAM : SCHEMA_QUIZ,
+        responseSchema: schema,
         temperature: 0.2,
         maxOutputTokens: 65536,
       },
@@ -207,6 +284,8 @@ Deno.serve(async (req) => {
       return json({ error: 'ai_failed', detail: `unreadable answer (${finish || 'no text'})` }, 502);
     }
 
+    if (mode === 'outline') return json(tidyOutline(parsed));
+    if (mode === 'part') return json(tidyPart(parsed, 0, partInfo.type));
     return json(exam ? tidyExam(parsed) : tidyQuiz(parsed));
   } catch (error) {
     console.error(error);

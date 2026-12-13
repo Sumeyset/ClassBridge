@@ -146,7 +146,7 @@ examIntro:'{p} parts · {q} questions',examTimeNote:'You have {m} minutes. The t
 pdfReach:'Could not reach the PDF reader. Check that the quiz-from-pdf function is deployed in Supabase and that “Verify JWT” is turned off for it.',pdfAuth:'The PDF reader refused the request. In Supabase open Edge Functions → quiz-from-pdf → Details, turn off “Verify JWT” and save.',pdfKey:'Google refused the Gemini API key. Check GEMINI_API_KEY in Supabase → Edge Functions → Secrets.',pdfSlow:'The AI took too long. Split the PDF into smaller files and try again.',pdfLong:'The exam is too long to read in one go. Split the PDF into two files and upload each one.',pdfBlocked:'The AI stopped part-way. It sometimes refuses to copy long published texts. Try again, or split the PDF.',
 classes:'Classes',cls:'Class',allClasses:'All classes',className:'Class name',newClass:'New class',editClass:'Edit class',saveClass:'Save class',classHelp:'Each class has its own code. Students type the code of their class once, and only see the materials you give that class.',
 noClasses:'No classes yet. Add your first class under Class settings.',needClassName:'Please give the class a name.',codeUsed:'Another class already uses this code.',delClass:'Delete class',delClassQ:'Delete this class? Its students and all their answers are deleted. Your materials stay.',
-forClasses:'Classes that get this material',needClass:'Choose at least one class.',noClass:'No class',inClass:'Class: {c}',changeClass:'Join another class',nStudents:'{n} students',
+forClasses:'Classes that get this material',needClass:'Choose at least one class.',noClass:'No class',inClass:'Class: {c}',changeClass:'Join another class',nStudents:'{n} students',examOutline:'Finding all the parts of the exam…',examPartMsg:'Reading part {i} of {n}: {p}…',examMissed:'The AI could not read these parts: {p}. They are there but empty: fill them in, or press “Read the exam PDF with AI” to try again.',
 newTeacherAcc:'Create teacher account',haveAcc:'I already have an account',signUp:'Create account',pwShort:'Use at least 8 characters for the password.',confirmEmail:'Account made. Open the email you were sent, confirm it, then sign in here.',signupOff:'New accounts are switched off. Ask the main teacher to turn on sign-ups in Supabase, or to make your account for you.',
 teachers:'Teachers',teachersHelp:'Each teacher sees only their own classes, materials and results. Add a teacher’s email here. Then they open this site, click Teacher sign-in → Create teacher account, and use that email.',tName:'Name',addTeacher:'Add teacher',tWaiting:'Has not signed in yet',tActive:'Active',tAdmin:'Main teacher',tRemove:'Remove',tRemoveQ:'Remove this teacher? They can no longer sign in as a teacher. Their classes and materials stay in the database.',emailUsed:'This email is already on the list.',needEmail:'Please write a valid email.',you:'you'},
 az:{app:'ClassBridge',loading:'Yüklənir…',notConfigured:'Sayt hələ verilənlər bazasına qoşulmayıb. Quraşdırma bələdçisinə baxın (4-cü addım).',teacherLink:'Müəllim girişi',tLogin:'Müəllim girişi',email:'E-poçt',password:'Şifrə',signIn:'Daxil ol',signOut:'Çıxış',badLogin:'E-poçt və ya şifrə düzgün deyil.',notTeacher:'Bu e-poçt müəllim siyahısında yoxdur. Əsas müəllimdən sizi Sinif ayarları → Müəllimlər bölməsində əlavə etməsini xahiş edin.',refresh:'Yenilə',removeStudent:'Bu şagirdi sil',removeStudentQ:'Bu şagird və onun bütün cavabları silinsin?',yesRemove:'Bəli, sil',already:'Bu tapşırığı artıq göndərmisiniz.',lostStudent:'Sinifdəki yerinizi tapa bilmədik. Adınızı və sinif kodunu yenidən yazın.',noaccess:'Səhifə yadda saxlanmış məlumatlara qoşula bilmədi. İnterneti yoxlayın və səhifəni yenidən açın.',slow:'Hələ qoşulur… məlumatların gəlməsi bir az çəkə bilər.',
@@ -179,7 +179,7 @@ examIntro:'{p} hissə · {q} sual',examTimeNote:'{m} dəqiqəniz var. Vaxt Başl
 pdfReach:'PDF oxuyucuya qoşulmaq alınmadı. Supabase-də quiz-from-pdf funksiyasının yerləşdirildiyini və onun üçün “Verify JWT” seçiminin söndürüldüyünü yoxlayın.',pdfAuth:'PDF oxuyucu sorğunu rədd etdi. Supabase-də Edge Functions → quiz-from-pdf → Details bölməsini açın, “Verify JWT” seçimini söndürün və yadda saxlayın.',pdfKey:'Google Gemini API açarını qəbul etmədi. Supabase → Edge Functions → Secrets bölməsində GEMINI_API_KEY-i yoxlayın.',pdfSlow:'Süni intellekt çox gecikdi. PDF-i kiçik fayllara bölüb yenidən cəhd edin.',pdfLong:'İmtahan bir dəfəyə oxumaq üçün çox uzundur. PDF-i iki fayla bölün və hər birini ayrıca yükləyin.',pdfBlocked:'Süni intellekt yarıda dayandı. O, bəzən uzun nəşr olunmuş mətnləri köçürməkdən imtina edir. Yenidən cəhd edin və ya PDF-i bölün.',
 classes:'Siniflər',cls:'Sinif',allClasses:'Bütün siniflər',className:'Sinfin adı',newClass:'Yeni sinif',editClass:'Sinfi dəyiş',saveClass:'Sinfi yadda saxla',classHelp:'Hər sinfin öz kodu var. Şagirdlər öz sinfinin kodunu bir dəfə yazır və yalnız həmin sinfə verdiyiniz materialları görür.',
 noClasses:'Hələ sinif yoxdur. İlk sinfinizi Sinif ayarlarında əlavə edin.',needClassName:'Zəhmət olmasa sinfə ad verin.',codeUsed:'Bu kodu artıq başqa sinif istifadə edir.',delClass:'Sinfi sil',delClassQ:'Bu sinif silinsin? Onun şagirdləri və bütün cavabları silinəcək. Materiallarınız qalır.',
-forClasses:'Bu materialı alan siniflər',needClass:'Ən azı bir sinif seçin.',noClass:'Sinif yoxdur',inClass:'Sinif: {c}',changeClass:'Başqa sinfə qoşul',nStudents:'{n} şagird',
+forClasses:'Bu materialı alan siniflər',needClass:'Ən azı bir sinif seçin.',noClass:'Sinif yoxdur',inClass:'Sinif: {c}',changeClass:'Başqa sinfə qoşul',nStudents:'{n} şagird',examOutline:'İmtahanın bütün hissələri axtarılır…',examPartMsg:'{n} hissədən {i}-i oxunur: {p}…',examMissed:'Süni intellekt bu hissələri oxuya bilmədi: {p}. Onlar boş saxlanılıb: özünüz doldurun və ya yenidən cəhd etmək üçün “İmtahan PDF-ini süni intellektlə oxu” düyməsini basın.',
 newTeacherAcc:'Müəllim hesabı yarat',haveAcc:'Artıq hesabım var',signUp:'Hesab yarat',pwShort:'Şifrə ən azı 8 simvol olmalıdır.',confirmEmail:'Hesab yaradıldı. Sizə göndərilən e-poçtu açın, təsdiqləyin, sonra burada daxil olun.',signupOff:'Yeni hesablar bağlıdır. Əsas müəllimdən Supabase-də qeydiyyatı açmağı və ya hesabınızı yaratmağı xahiş edin.',
 teachers:'Müəllimlər',teachersHelp:'Hər müəllim yalnız öz siniflərini, materiallarını və nəticələrini görür. Müəllimin e-poçtunu bura əlavə edin. Sonra o, bu saytı açır, Müəllim girişi → Müəllim hesabı yarat düyməsini basır və həmin e-poçtdan istifadə edir.',tName:'Ad',addTeacher:'Müəllim əlavə et',tWaiting:'Hələ daxil olmayıb',tActive:'Aktiv',tAdmin:'Əsas müəllim',tRemove:'Sil',tRemoveQ:'Bu müəllim silinsin? O, daha müəllim kimi daxil ola bilməyəcək. Onun sinifləri və materialları verilənlər bazasında qalır.',emailUsed:'Bu e-poçt artıq siyahıdadır.',needEmail:'Düzgün e-poçt yazın.',you:'siz'}
 };
@@ -574,26 +574,62 @@ function renderEdit(){
   const del=document.getElementById('edel');if(del)del.onclick=()=>confirmBox(t('confirmDel'),t('yesDel'),async()=>{const{error}=await S.sb.from('materials').delete().eq('id',S.view.id);if(error)return toast(t('saveFail'));S.view=null;await loadTeacher();render();toast(t('saved'))});
 }
 /* Quiz / mock exam from PDF: the "quiz-from-pdf" Supabase function reads the file with AI (see README). */
-async function aiRead(file,mode,msg,btn,inp,readingKey){
+// One request to the function. Returns {data} or {key, fatal} after showing the reason in msg.
+async function aiCall(b64,mime,mode,extra,msg){
+  const say=(k,v)=>{if(!msg)return;msg.className='small err';msg.textContent=t(k,v)};
+  try{
+    const res=await S.sb.functions.invoke('quiz-from-pdf',{body:{file:b64,mime,mode,...extra}});
+    if(!res.error)return{data:res.data||{}};
+    let code='',detail='',status=res.error.context?.status;
+    try{const j=await res.error.context.json();code=j.error||'';detail=j.detail||j.message||j.msg||''}catch(e){}
+    const key={not_teacher:'notTeacher',too_big:'pdfBig',bad_file:'pdfType',busy:'pdfBusy',no_key:'pdfSetup',bad_key:'pdfKey',slow:'pdfSlow',too_long:'pdfLong',blocked:'pdfBlocked'}[code]
+      ||(!status?'pdfReach':status===401?'pdfAuth':status===404?'pdfSetup':[408,504,546].includes(status)?'pdfSlow':status===413?'pdfBig':'pdfFail');
+    say(key);if(msg&&(key==='pdfFail'||detail))msg.textContent+=` [${[status,code,String(detail).slice(0,160)].filter(Boolean).join(' · ')}]`;
+    console.error('quiz-from-pdf',mode,status,code,detail,res.error);
+    return{key,fatal:['notTeacher','pdfBig','pdfType','pdfSetup','pdfKey','pdfReach','pdfAuth'].includes(key)};
+  }catch(e){say('pdfFail');return{key:'pdfFail'}}
+}
+// Checks and reads the file; locks the button while working. Returns {b64,mime,say,done} or null.
+async function aiPrep(file,msg,btn,inp){
   const say=(k,v,err)=>{msg.className='small'+(err?' err':'');msg.textContent=t(k,v)};
   if(!file)return null;inp.value='';
   if(file.size>12*1024*1024){say('pdfBig',null,1);return null}
   const mime=/\.pdf$/i.test(file.name)||/pdf/i.test(file.type)?'application/pdf':file.type==='image/jpg'?'image/jpeg':file.type;
   if(!['application/pdf','image/png','image/jpeg','image/webp'].includes(mime)){say('pdfType',null,1);return null}
-  say(readingKey);btn.style.pointerEvents='none';btn.style.opacity='.5';inp.disabled=true;
+  btn.style.pointerEvents='none';btn.style.opacity='.5';inp.disabled=true;
   const done=()=>{btn.style.pointerEvents='';btn.style.opacity='';inp.disabled=false};
+  try{const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=no;r.readAsDataURL(file)});return{b64,mime,say,done}}
+  catch(e){done();say('pdfFail',null,1);return null}
+}
+async function aiRead(file,mode,msg,btn,inp,readingKey){
+  const f=await aiPrep(file,msg,btn,inp);if(!f)return null;
+  f.say(readingKey);const r=await aiCall(f.b64,f.mime,mode,{},msg);f.done();
+  return r.data?{data:r.data,say:f.say}:null;
+}
+// A whole exam: first the list of its parts, then each part on its own, so no part is lost.
+async function examRead(file,msg,btn,inp){
+  const f=await aiPrep(file,msg,btn,inp);if(!f)return null;
   try{
-    const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=no;r.readAsDataURL(file)});
-    const res=await S.sb.functions.invoke('quiz-from-pdf',{body:{file:b64,mime,mode}});
-    done();
-    if(res.error){let code='',detail='',status=res.error.context?.status;
-      try{const j=await res.error.context.json();code=j.error||'';detail=j.detail||j.message||j.msg||''}catch(e){}
-      const key={not_teacher:'notTeacher',too_big:'pdfBig',bad_file:'pdfType',busy:'pdfBusy',no_key:'pdfSetup',bad_key:'pdfKey',slow:'pdfSlow',too_long:'pdfLong',blocked:'pdfBlocked'}[code]
-        ||(!status?'pdfReach':status===401?'pdfAuth':status===404?'pdfSetup':[408,504,546].includes(status)?'pdfSlow':status===413?'pdfBig':'pdfFail');
-      say(key,null,1);if(key==='pdfFail'||detail)msg.textContent+=` [${[status,code,String(detail).slice(0,160)].filter(Boolean).join(' · ')}]`;
-      console.error('quiz-from-pdf',status,code,detail,res.error);return null}
-    return{data:res.data||{},say};
-  }catch(e){done();say('pdfFail',null,1);return null}
+    f.say('examOutline');
+    const o=await aiCall(f.b64,f.mime,'outline',{},msg);if(!o.data)return null;
+    const parts=(o.data.parts||[]).slice(0,20);
+    if(!parts.length){f.say('examNone',null,1);return null}
+    const out=new Array(parts.length);let next=0,stop=false;
+    const one=async i=>{
+      const p=parts[i];
+      for(let tries=0;tries<2&&!stop;tries++){
+        const r=await aiCall(f.b64,f.mime,'part',{part:p},null);
+        if(r.data){out[i]={...r.data,title:r.data.title||p.title,type:r.data.type||p.type};return}
+        if(r.fatal){stop=true;f.say(r.key,null,1);return}
+        if(tries===0)await new Promise(ok=>setTimeout(ok,r.key==='pdfBusy'?20000:3000));
+      }
+      out[i]={type:p.type,title:p.title,instr:'',text:'',prompt:'',minWords:0,questions:[],failed:true};
+    };
+    const worker=async()=>{while(!stop&&next<parts.length){const i=next++;if(!stop)f.say('examPartMsg',{i:i+1,n:parts.length,p:parts[i].title});await one(i)}};
+    await Promise.all([worker(),worker()]);
+    if(stop)return null;
+    return{data:{title:o.data.title||'',sections:out},say:f.say,missed:out.filter(x=>x.failed).map(x=>x.title)};
+  }finally{f.done()}
 }
 async function quizFromPdf(file){
   const r=await aiRead(file,'quiz',document.getElementById('pdfmsg'),document.getElementById('pdfbtn'),document.getElementById('e_pdf'),'pdfReading');
@@ -618,7 +654,7 @@ function examFromAi(data){
 }
 const aiDoneMsg=(key,qs,v)=>{const g=qs.filter(q=>q.guess).length;return t(key,v)+(g?' '+t('pdfGuessed',{g}):'')};
 async function examFromPdf(file){
-  const r=await aiRead(file,'exam',document.getElementById('exammsg'),document.getElementById('exambtn'),document.getElementById('examfile'),'examReading');
+  const r=await examRead(file,document.getElementById('exammsg'),document.getElementById('exambtn'),document.getElementById('examfile'));
   if(!r)return;const{data,say}=r;
   const ex=examFromAi(data);if(!ex.sections.length)return say('examNone',null,1);
   const pos=S.mats.reduce((x,m)=>Math.max(x,m.order||0),0)+1;
@@ -629,16 +665,16 @@ async function examFromPdf(file){
   await loadTeacher();openEdit(row.id);
   // keep the "AI guessed" marks while the teacher checks this first time
   ex.questions.forEach((q,i)=>{if(q.guess&&S.view.d.questions[i])S.view.d.questions[i].guess=true});
-  S.pdfMsg=aiDoneMsg('examDone',ex.questions);renderEdit();
+  S.pdfMsg=aiDoneMsg('examDone',ex.questions)+(r.missed.length?' '+t('examMissed',{p:r.missed.join(', ')}):'');renderEdit();
 }
 // Inside the exam editor: read a PDF (again) and replace the parts.
 async function examIntoEdit(file){
   const go=async()=>{
-    const r=await aiRead(file,'exam',document.getElementById('pdfmsg'),document.getElementById('pdfbtn'),document.getElementById('e_pdf'),'examReading');
+    const r=await examRead(file,document.getElementById('pdfmsg'),document.getElementById('pdfbtn'),document.getElementById('e_pdf'));
     if(!r)return;const{data,say}=r;const ex=examFromAi(data);if(!ex.sections.length)return say('examNone',null,1);
     if(!S.view||S.view.kind!=='edit')return;collectEdit();const d=S.view.d;
     d.sections=ex.sections;d.questions=ex.questions;if(!String(d.title||'').trim()&&data.title)d.title=data.title;
-    S.pdfMsg=aiDoneMsg('pdfDone',ex.questions,{n:ex.questions.length});renderEdit();
+    S.pdfMsg=aiDoneMsg('pdfDone',ex.questions,{n:ex.questions.length})+(r.missed.length?' '+t('examMissed',{p:r.missed.join(', ')}):'');renderEdit();
   };
   collectEdit();const d=S.view.d;
   const has=(d.questions||[]).some(q=>String(q.q||'').trim())||(d.sections||[]).some(x=>String(x.text||x.prompt||x.title||'').trim());

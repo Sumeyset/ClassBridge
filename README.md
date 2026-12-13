@@ -19,7 +19,7 @@ A class website for English lessons. The teacher makes classes, adds quizzes, re
 Two buttons use AI to read a PDF or a photo (up to 12 MB):
 
 - **Make from PDF**, inside a new quiz: fills in the questions from a worksheet.
-- **Upload mock exam**, on the Materials page: turns a whole exam into **one online exam** with all its parts (reading with its text, listening, grammar, writing). It arrives as a hidden draft and opens for you to check. Inside the exam you can press **Read the exam PDF with AI** to read the file again.
+- **Upload mock exam**, on the Materials page: turns a whole exam into **one online exam** with all its parts (reading with its text, listening, grammar, writing). It arrives as a hidden draft and opens for you to check. Inside the exam you can press **Read the exam PDF with AI** to read the file again. The AI first lists every part of the exam, then reads each part on its own, so long exams don't lose parts. A part it could not read is kept empty and named in the message, for you to fill in or read again.
 
 You always check before students see anything. Answers the AI had to guess (because the file had no answer key) are marked in red. A listening part needs its recording added by you.
 
