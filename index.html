@@ -146,7 +146,7 @@ examIntro:'{p} parts · {q} questions',examTimeNote:'You have {m} minutes. The t
 pdfReach:'Could not reach the PDF reader. Check that the quiz-from-pdf function is deployed in Supabase and that “Verify JWT” is turned off for it.',pdfAuth:'The PDF reader refused the request. In Supabase open Edge Functions → quiz-from-pdf → Details, turn off “Verify JWT” and save.',pdfKey:'Google refused the Gemini API key. Check GEMINI_API_KEY in Supabase → Edge Functions → Secrets.',pdfSlow:'The AI took too long. Split the PDF into smaller files and try again.',pdfLong:'The exam is too long to read in one go. Split the PDF into two files and upload each one.',pdfBlocked:'The AI stopped part-way. It sometimes refuses to copy long published texts. Try again, or split the PDF.',
 classes:'Classes',cls:'Class',allClasses:'All classes',className:'Class name',newClass:'New class',editClass:'Edit class',saveClass:'Save class',classHelp:'Each class has its own code. Students type the code of their class once, and only see the materials you give that class.',
 noClasses:'No classes yet. Add your first class under Class settings.',needClassName:'Please give the class a name.',codeUsed:'Another class already uses this code.',delClass:'Delete class',delClassQ:'Delete this class? Its students and all their answers are deleted. Your materials stay.',
-forClasses:'Classes that get this material',needClass:'Choose at least one class.',noClass:'No class',inClass:'Class: {c}',changeClass:'Join another class',nStudents:'{n} students',examOutline:'Finding all the parts of the exam…',examPartMsg:'Reading part {i} of {n}: {p}…',examMissed:'The AI could not read these parts: {p}. They are there but empty: fill them in, or press “Read the exam PDF with AI” to try again.',
+forClasses:'Classes that get this material',needClass:'Choose at least one class.',noClass:'No class',inClass:'Class: {c}',changeClass:'Join another class',nStudents:'{n} students',examOutline:'Finding all the parts of the exam…',pdfWait:'Google’s AI is busy right now. Trying again in {s} seconds…',examPartMsg:'Reading part {i} of {n}: {p}…',examMissed:'The AI could not read these parts: {p}. They are there but empty: fill them in, or press “Read the exam PDF with AI” to try again.',
 newTeacherAcc:'Create teacher account',haveAcc:'I already have an account',signUp:'Create account',pwShort:'Use at least 8 characters for the password.',confirmEmail:'Account made. Open the email you were sent, confirm it, then sign in here.',signupOff:'New accounts are switched off. Ask the main teacher to turn on sign-ups in Supabase, or to make your account for you.',
 teachers:'Teachers',teachersHelp:'Each teacher sees only their own classes, materials and results. Add a teacher’s email here. Then they open this site, click Teacher sign-in → Create teacher account, and use that email.',tName:'Name',addTeacher:'Add teacher',tWaiting:'Has not signed in yet',tActive:'Active',tAdmin:'Main teacher',tRemove:'Remove',tRemoveQ:'Remove this teacher? They can no longer sign in as a teacher. Their classes and materials stay in the database.',emailUsed:'This email is already on the list.',needEmail:'Please write a valid email.',you:'you'},
 az:{app:'ClassBridge',loading:'Yüklənir…',notConfigured:'Sayt hələ verilənlər bazasına qoşulmayıb. Quraşdırma bələdçisinə baxın (4-cü addım).',teacherLink:'Müəllim girişi',tLogin:'Müəllim girişi',email:'E-poçt',password:'Şifrə',signIn:'Daxil ol',signOut:'Çıxış',badLogin:'E-poçt və ya şifrə düzgün deyil.',notTeacher:'Bu e-poçt müəllim siyahısında yoxdur. Əsas müəllimdən sizi Sinif ayarları → Müəllimlər bölməsində əlavə etməsini xahiş edin.',refresh:'Yenilə',removeStudent:'Bu şagirdi sil',removeStudentQ:'Bu şagird və onun bütün cavabları silinsin?',yesRemove:'Bəli, sil',already:'Bu tapşırığı artıq göndərmisiniz.',lostStudent:'Sinifdəki yerinizi tapa bilmədik. Adınızı və sinif kodunu yenidən yazın.',noaccess:'Səhifə yadda saxlanmış məlumatlara qoşula bilmədi. İnterneti yoxlayın və səhifəni yenidən açın.',slow:'Hələ qoşulur… məlumatların gəlməsi bir az çəkə bilər.',
@@ -179,7 +179,7 @@ examIntro:'{p} hissə · {q} sual',examTimeNote:'{m} dəqiqəniz var. Vaxt Başl
 pdfReach:'PDF oxuyucuya qoşulmaq alınmadı. Supabase-də quiz-from-pdf funksiyasının yerləşdirildiyini və onun üçün “Verify JWT” seçiminin söndürüldüyünü yoxlayın.',pdfAuth:'PDF oxuyucu sorğunu rədd etdi. Supabase-də Edge Functions → quiz-from-pdf → Details bölməsini açın, “Verify JWT” seçimini söndürün və yadda saxlayın.',pdfKey:'Google Gemini API açarını qəbul etmədi. Supabase → Edge Functions → Secrets bölməsində GEMINI_API_KEY-i yoxlayın.',pdfSlow:'Süni intellekt çox gecikdi. PDF-i kiçik fayllara bölüb yenidən cəhd edin.',pdfLong:'İmtahan bir dəfəyə oxumaq üçün çox uzundur. PDF-i iki fayla bölün və hər birini ayrıca yükləyin.',pdfBlocked:'Süni intellekt yarıda dayandı. O, bəzən uzun nəşr olunmuş mətnləri köçürməkdən imtina edir. Yenidən cəhd edin və ya PDF-i bölün.',
 classes:'Siniflər',cls:'Sinif',allClasses:'Bütün siniflər',className:'Sinfin adı',newClass:'Yeni sinif',editClass:'Sinfi dəyiş',saveClass:'Sinfi yadda saxla',classHelp:'Hər sinfin öz kodu var. Şagirdlər öz sinfinin kodunu bir dəfə yazır və yalnız həmin sinfə verdiyiniz materialları görür.',
 noClasses:'Hələ sinif yoxdur. İlk sinfinizi Sinif ayarlarında əlavə edin.',needClassName:'Zəhmət olmasa sinfə ad verin.',codeUsed:'Bu kodu artıq başqa sinif istifadə edir.',delClass:'Sinfi sil',delClassQ:'Bu sinif silinsin? Onun şagirdləri və bütün cavabları silinəcək. Materiallarınız qalır.',
-forClasses:'Bu materialı alan siniflər',needClass:'Ən azı bir sinif seçin.',noClass:'Sinif yoxdur',inClass:'Sinif: {c}',changeClass:'Başqa sinfə qoşul',nStudents:'{n} şagird',examOutline:'İmtahanın bütün hissələri axtarılır…',examPartMsg:'{n} hissədən {i}-i oxunur: {p}…',examMissed:'Süni intellekt bu hissələri oxuya bilmədi: {p}. Onlar boş saxlanılıb: özünüz doldurun və ya yenidən cəhd etmək üçün “İmtahan PDF-ini süni intellektlə oxu” düyməsini basın.',
+forClasses:'Bu materialı alan siniflər',needClass:'Ən azı bir sinif seçin.',noClass:'Sinif yoxdur',inClass:'Sinif: {c}',changeClass:'Başqa sinfə qoşul',nStudents:'{n} şagird',examOutline:'İmtahanın bütün hissələri axtarılır…',pdfWait:'Google-un süni intellekti hazırda məşğuldur. {s} saniyədən sonra yenidən cəhd edilir…',examPartMsg:'{n} hissədən {i}-i oxunur: {p}…',examMissed:'Süni intellekt bu hissələri oxuya bilmədi: {p}. Onlar boş saxlanılıb: özünüz doldurun və ya yenidən cəhd etmək üçün “İmtahan PDF-ini süni intellektlə oxu” düyməsini basın.',
 newTeacherAcc:'Müəllim hesabı yarat',haveAcc:'Artıq hesabım var',signUp:'Hesab yarat',pwShort:'Şifrə ən azı 8 simvol olmalıdır.',confirmEmail:'Hesab yaradıldı. Sizə göndərilən e-poçtu açın, təsdiqləyin, sonra burada daxil olun.',signupOff:'Yeni hesablar bağlıdır. Əsas müəllimdən Supabase-də qeydiyyatı açmağı və ya hesabınızı yaratmağı xahiş edin.',
 teachers:'Müəllimlər',teachersHelp:'Hər müəllim yalnız öz siniflərini, materiallarını və nəticələrini görür. Müəllimin e-poçtunu bura əlavə edin. Sonra o, bu saytı açır, Müəllim girişi → Müəllim hesabı yarat düyməsini basır və həmin e-poçtdan istifadə edir.',tName:'Ad',addTeacher:'Müəllim əlavə et',tWaiting:'Hələ daxil olmayıb',tActive:'Aktiv',tAdmin:'Əsas müəllim',tRemove:'Sil',tRemoveQ:'Bu müəllim silinsin? O, daha müəllim kimi daxil ola bilməyəcək. Onun sinifləri və materialları verilənlər bazasında qalır.',emailUsed:'Bu e-poçt artıq siyahıdadır.',needEmail:'Düzgün e-poçt yazın.',you:'siz'}
 };
@@ -574,20 +574,29 @@ function renderEdit(){
   const del=document.getElementById('edel');if(del)del.onclick=()=>confirmBox(t('confirmDel'),t('yesDel'),async()=>{const{error}=await S.sb.from('materials').delete().eq('id',S.view.id);if(error)return toast(t('saveFail'));S.view=null;await loadTeacher();render();toast(t('saved'))});
 }
 /* Quiz / mock exam from PDF: the "quiz-from-pdf" Supabase function reads the file with AI (see README). */
-// One request to the function. Returns {data} or {key, fatal} after showing the reason in msg.
-async function aiCall(b64,mime,mode,extra,msg){
-  const say=(k,v)=>{if(!msg)return;msg.className='small err';msg.textContent=t(k,v)};
+// One request to the function. Returns {data}, or {key, fatal, info} describing what went wrong.
+async function aiCall(b64,mime,mode,extra){
   try{
     const res=await S.sb.functions.invoke('quiz-from-pdf',{body:{file:b64,mime,mode,...extra}});
     if(!res.error)return{data:res.data||{}};
     let code='',detail='',status=res.error.context?.status;
     try{const j=await res.error.context.json();code=j.error||'';detail=j.detail||j.message||j.msg||''}catch(e){}
     const key={not_teacher:'notTeacher',too_big:'pdfBig',bad_file:'pdfType',busy:'pdfBusy',no_key:'pdfSetup',bad_key:'pdfKey',slow:'pdfSlow',too_long:'pdfLong',blocked:'pdfBlocked'}[code]
-      ||(!status?'pdfReach':status===401?'pdfAuth':status===404?'pdfSetup':[408,504,546].includes(status)?'pdfSlow':status===413?'pdfBig':'pdfFail');
-    say(key);if(msg&&(key==='pdfFail'||detail))msg.textContent+=` [${[status,code,String(detail).slice(0,160)].filter(Boolean).join(' · ')}]`;
+      ||(!status?'pdfReach':status===401?'pdfAuth':status===404?'pdfSetup':[408,504,546].includes(status)?'pdfSlow':status===413?'pdfBig':status===503?'pdfBusy':'pdfFail');
     console.error('quiz-from-pdf',mode,status,code,detail,res.error);
-    return{key,fatal:['notTeacher','pdfBig','pdfType','pdfSetup','pdfKey','pdfReach','pdfAuth'].includes(key)};
-  }catch(e){say('pdfFail');return{key:'pdfFail'}}
+    return{key,fatal:['notTeacher','pdfBig','pdfType','pdfSetup','pdfKey','pdfReach','pdfAuth'].includes(key),
+      info:key==='pdfFail'||detail?` [${[status,code,String(detail).slice(0,160)].filter(Boolean).join(' · ')}]`:''};
+  }catch(e){return{key:'pdfFail',info:''}}
+}
+function aiShow(msg,r){if(!msg||r.data)return;msg.className='small err';msg.textContent=t(r.key)+(r.info||'')}
+// Like aiCall, but when Google's AI is busy it waits and tries again (twice), telling the teacher in msg.
+async function aiCallRetry(b64,mime,mode,extra,msg,after){
+  for(let i=0;;i++){
+    const r=await aiCall(b64,mime,mode,extra);
+    if(r.data||r.key!=='pdfBusy'||i>=2)return r;
+    const wait=[15,30][i];if(msg){msg.className='small';msg.textContent=t('pdfWait',{s:wait})}
+    await new Promise(ok=>setTimeout(ok,wait*1000));if(after)after();
+  }
 }
 // Checks and reads the file; locks the button while working. Returns {b64,mime,say,done} or null.
 async function aiPrep(file,msg,btn,inp){
@@ -603,7 +612,7 @@ async function aiPrep(file,msg,btn,inp){
 }
 async function aiRead(file,mode,msg,btn,inp,readingKey){
   const f=await aiPrep(file,msg,btn,inp);if(!f)return null;
-  f.say(readingKey);const r=await aiCall(f.b64,f.mime,mode,{},msg);f.done();
+  f.say(readingKey);const r=await aiCallRetry(f.b64,f.mime,mode,{},msg,()=>f.say(readingKey));f.done();aiShow(msg,r);
   return r.data?{data:r.data,say:f.say}:null;
 }
 // A whole exam: first the list of its parts, then each part on its own, so no part is lost.
@@ -611,16 +620,16 @@ async function examRead(file,msg,btn,inp){
   const f=await aiPrep(file,msg,btn,inp);if(!f)return null;
   try{
     f.say('examOutline');
-    const o=await aiCall(f.b64,f.mime,'outline',{},msg);if(!o.data)return null;
+    const o=await aiCallRetry(f.b64,f.mime,'outline',{},msg,()=>f.say('examOutline'));if(!o.data){aiShow(msg,o);return null}
     const parts=(o.data.parts||[]).slice(0,20);
     if(!parts.length){f.say('examNone',null,1);return null}
     const out=new Array(parts.length);let next=0,stop=false;
     const one=async i=>{
       const p=parts[i];
       for(let tries=0;tries<2&&!stop;tries++){
-        const r=await aiCall(f.b64,f.mime,'part',{part:p},null);
+        const r=await aiCallRetry(f.b64,f.mime,'part',{part:p},null);
         if(r.data){out[i]={...r.data,title:r.data.title||p.title,type:r.data.type||p.type};return}
-        if(r.fatal){stop=true;f.say(r.key,null,1);return}
+        if(r.fatal){stop=true;aiShow(msg,r);return}
         if(tries===0)await new Promise(ok=>setTimeout(ok,r.key==='pdfBusy'?20000:3000));
       }
       out[i]={type:p.type,title:p.title,instr:'',text:'',prompt:'',minWords:0,questions:[],failed:true};

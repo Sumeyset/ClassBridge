@@ -231,8 +231,11 @@ Deno.serve(async (req) => {
     if (typeof file !== 'string' || !TYPES.includes(mime)) return json({ error: 'bad_file' }, 400);
     if (file.length > Math.ceil(MAX_BYTES / 3) * 4 + 8) return json({ error: 'too_big' }, 413);
 
-    // Try the chosen model first, then fall back if Google has retired it.
-    const models = [...new Set([Deno.env.get('GEMINI_MODEL'), 'gemini-2.5-flash', 'gemini-flash-latest'].filter(Boolean))] as string[];
+    // Try the chosen model first. If Google says a model is overloaded (503/500/429) or retired (404),
+    // move on to the next one; after a full round, wait a little and try the round again while time is left.
+    const models = [...new Set([
+      Deno.env.get('GEMINI_MODEL'), 'gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.5-flash-lite', 'gemini-flash-lite-latest',
+    ].filter(Boolean))] as string[];
     const body = JSON.stringify({
       contents: [{ parts: [{ inline_data: { mime_type: mime, data: file } }, { text: prompt }] }],
       generationConfig: {
@@ -243,24 +246,33 @@ Deno.serve(async (req) => {
       },
     });
     // Supabase stops a function after about 150 seconds: answer clearly before that.
+    const started = Date.now();
     const stop = new AbortController();
     const timer = setTimeout(() => stop.abort(), 140_000);
-    let out: any = null;
+    let out: any = null, busy = false;
     try {
-      for (const model of models) {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-          body,
-          signal: stop.signal,
-        });
-        if (res.ok) { out = await res.json(); break; }
-        const err = (await res.text()).slice(0, 500);
-        console.error('Gemini', model, res.status, err);
-        if (res.status === 404) continue; // model not available: try the next one
-        if (res.status === 429) return json({ error: 'busy' }, 429);
-        if (res.status === 403 || /API key|API_KEY/i.test(err)) return json({ error: 'bad_key' }, 502);
-        return json({ error: 'ai_failed', detail: `Gemini ${res.status}: ${err.slice(0, 200)}` }, 502);
+      for (let round = 0; round < 3 && !out; round++) {
+        if (round) {
+          if (Date.now() - started > 60_000) break; // not enough time left for another round
+          await new Promise((ok) => setTimeout(ok, 4000 * round));
+        }
+        busy = false;
+        for (const model of models) {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+            body,
+            signal: stop.signal,
+          });
+          if (res.ok) { out = await res.json(); break; }
+          const err = (await res.text()).slice(0, 500);
+          console.error('Gemini', model, res.status, err);
+          if (res.status === 404) continue; // model not available
+          if ([429, 500, 503].includes(res.status)) { busy = true; continue; } // overloaded: try another model
+          if (res.status === 403 || /API key|API_KEY/i.test(err)) return json({ error: 'bad_key' }, 502);
+          return json({ error: 'ai_failed', detail: `Gemini ${res.status}: ${err.slice(0, 200)}` }, 502);
+        }
+        if (!busy) break; // nothing was merely busy: another round will not help
       }
     } catch (e) {
       if (stop.signal.aborted) return json({ error: 'slow' }, 504);
@@ -268,6 +280,7 @@ Deno.serve(async (req) => {
     } finally {
       clearTimeout(timer);
     }
+    if (!out && busy) return json({ error: 'busy' }, 503);
     if (!out) return json({ error: 'ai_failed', detail: `no Gemini model available (${models.join(', ')})` }, 502);
 
     const cand = out?.candidates?.[0];
