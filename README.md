@@ -14,6 +14,25 @@ A class website for English lessons. The teacher adds quizzes, readings, writing
 5. Put the site online, for example by dragging the folder onto [app.netlify.com/drop](https://app.netlify.com/drop).
 6. Open the site, click **Teacher sign-in** at the bottom, and set a class code under **Class settings**.
 
+## Quiz and mock exam from PDF (optional, uses AI)
+
+Two buttons use AI to read a PDF or a photo (up to 12 MB):
+
+- **Make from PDF**, inside a new quiz: fills in the questions from a worksheet.
+- **Upload mock exam**, on the Materials page: splits a whole exam into one task per part (reading with its text, listening, grammar, writing). They arrive as hidden drafts.
+
+You always check before students see anything. Answers the AI had to guess (because the file had no answer key) are marked in red. A listening part needs its recording added by you.
+
+Setup, one time:
+
+1. Get a free Gemini API key at [aistudio.google.com](https://aistudio.google.com) → **Get API key**.
+2. In Supabase, open **Edge Functions** → **Deploy a new function** → **Via Editor**. Name it `quiz-from-pdf`, replace the example code with everything in `supabase/functions/quiz-from-pdf/index.ts`, and press **Deploy**. Leave "Verify JWT" on.
+3. In **Edge Functions → Secrets**, add `GEMINI_API_KEY` with your key. Never put this key in `index.html`.
+
+Only the signed-in teacher can use the function, so students cannot use up your AI allowance.
+If a very long exam fails, split the PDF in two and upload each half.
+On Gemini's free tier Google may use what you send to improve its services, so don't upload files with students' personal details.
+
 ## How it works
 
 - Quizzes are marked by the database, and students can't see the answer key until they submit.
