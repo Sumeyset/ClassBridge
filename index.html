@@ -150,7 +150,7 @@ examIntro:'{p} parts · {q} questions',examTimeNote:'You have {m} minutes. The t
 pdfReach:'Could not reach the PDF reader. Check that the quiz-from-pdf function is deployed in Supabase and that “Verify JWT” is turned off for it.',pdfAuth:'The PDF reader refused the request. In Supabase open Edge Functions → quiz-from-pdf → Details, turn off “Verify JWT” and save.',pdfKey:'Google refused the Gemini API key. Check GEMINI_API_KEY in Supabase → Edge Functions → Secrets.',pdfSlow:'The AI took too long. Split the PDF into smaller files and try again.',pdfLong:'The exam is too long to read in one go. Split the PDF into two files and upload each one.',pdfBlocked:'The AI stopped part-way. It sometimes refuses to copy long published texts. Try again, or split the PDF.',
 classes:'Classes',cls:'Class',allClasses:'All classes',className:'Class name',newClass:'New class',editClass:'Edit class',saveClass:'Save class',classHelp:'Each class has its own code. Students type the code of their class once, and only see the materials you give that class.',
 noClasses:'No classes yet. Add your first class under Class settings.',needClassName:'Please give the class a name.',codeUsed:'Another class already uses this code.',delClass:'Delete class',delClassQ:'Delete this class? Its students and all their answers are deleted. Your materials stay.',
-forClasses:'Classes that get this material',needClass:'Choose at least one class.',noClass:'No class',inClass:'Class: {c}',changeClass:'Join another class',nStudents:'{n} students',examOutline:'Finding all the parts of the exam…',examPages:'Turning page {i} of {n} into a picture…',examSaving:'Saving the pages…',pagesFail:'The pages could not be saved as pictures, so students will not see them. Run setup.sql again in Supabase, then try again.',
+forClasses:'Classes that get this material',needClass:'Choose at least one class.',noClass:'No class',inClass:'Class: {c}',changeClass:'Join another class',nStudents:'{n} students',examOutline:'Finding all the parts of the exam…',fnOld:'The AI function in Supabase is an older version than this page, so it cannot do this. In Supabase open Edge Functions → quiz-from-pdf → Code, replace all the code with the newest supabase/functions/quiz-from-pdf/index.ts from GitHub, and press Deploy.',examPages:'Turning page {i} of {n} into a picture…',examSaving:'Saving the pages…',pagesFail:'The pages could not be saved as pictures, so students will not see them. Run setup.sql again in Supabase, then try again.',
 partPages:'Pages shown in this part (e.g. 3-5, 7)',pageAlt:'Exam page {n}',addBoxes:'Add answer boxes',boxFrom:'From question',boxTo:'to',boxKind:'Answers',bWord:'A word or words',
 aiAnswers:'Find the answers with AI',aiAnswersHint:'AI looks at this part’s pages (and the answer key pages, if the PDF has them) and fills in the correct answers. Answers it worked out itself are marked in red.',aiAnsDone:'Answers filled in for {n} questions.',aiAnsNone:'The AI found no questions on these pages.',needPages:'First choose the pages of this part above.',
 keyPagesLbl:'Answer key pages in the PDF (never shown to students), e.g. 12',
@@ -188,7 +188,7 @@ examIntro:'{p} hissə · {q} sual',examTimeNote:'{m} dəqiqəniz var. Vaxt Başl
 pdfReach:'PDF oxuyucuya qoşulmaq alınmadı. Supabase-də quiz-from-pdf funksiyasının yerləşdirildiyini və onun üçün “Verify JWT” seçiminin söndürüldüyünü yoxlayın.',pdfAuth:'PDF oxuyucu sorğunu rədd etdi. Supabase-də Edge Functions → quiz-from-pdf → Details bölməsini açın, “Verify JWT” seçimini söndürün və yadda saxlayın.',pdfKey:'Google Gemini API açarını qəbul etmədi. Supabase → Edge Functions → Secrets bölməsində GEMINI_API_KEY-i yoxlayın.',pdfSlow:'Süni intellekt çox gecikdi. PDF-i kiçik fayllara bölüb yenidən cəhd edin.',pdfLong:'İmtahan bir dəfəyə oxumaq üçün çox uzundur. PDF-i iki fayla bölün və hər birini ayrıca yükləyin.',pdfBlocked:'Süni intellekt yarıda dayandı. O, bəzən uzun nəşr olunmuş mətnləri köçürməkdən imtina edir. Yenidən cəhd edin və ya PDF-i bölün.',
 classes:'Siniflər',cls:'Sinif',allClasses:'Bütün siniflər',className:'Sinfin adı',newClass:'Yeni sinif',editClass:'Sinfi dəyiş',saveClass:'Sinfi yadda saxla',classHelp:'Hər sinfin öz kodu var. Şagirdlər öz sinfinin kodunu bir dəfə yazır və yalnız həmin sinfə verdiyiniz materialları görür.',
 noClasses:'Hələ sinif yoxdur. İlk sinfinizi Sinif ayarlarında əlavə edin.',needClassName:'Zəhmət olmasa sinfə ad verin.',codeUsed:'Bu kodu artıq başqa sinif istifadə edir.',delClass:'Sinfi sil',delClassQ:'Bu sinif silinsin? Onun şagirdləri və bütün cavabları silinəcək. Materiallarınız qalır.',
-forClasses:'Bu materialı alan siniflər',needClass:'Ən azı bir sinif seçin.',noClass:'Sinif yoxdur',inClass:'Sinif: {c}',changeClass:'Başqa sinfə qoşul',nStudents:'{n} şagird',examOutline:'İmtahanın bütün hissələri axtarılır…',examPages:'{n} səhifədən {i}-i şəklə çevrilir…',examSaving:'Səhifələr yadda saxlanılır…',pagesFail:'Səhifələri şəkil kimi saxlamaq alınmadı, ona görə şagirdlər onları görməyəcək. Supabase-də setup.sql-i yenidən işə salın və yenidən cəhd edin.',
+forClasses:'Bu materialı alan siniflər',needClass:'Ən azı bir sinif seçin.',noClass:'Sinif yoxdur',inClass:'Sinif: {c}',changeClass:'Başqa sinfə qoşul',nStudents:'{n} şagird',examOutline:'İmtahanın bütün hissələri axtarılır…',fnOld:'Supabase-dəki süni intellekt funksiyası bu səhifədən köhnə versiyadır, ona görə bunu edə bilmir. Supabase-də Edge Functions → quiz-from-pdf → Code bölməsini açın, bütün kodu GitHub-dakı ən yeni supabase/functions/quiz-from-pdf/index.ts ilə əvəz edin və Deploy düyməsini basın.',examPages:'{n} səhifədən {i}-i şəklə çevrilir…',examSaving:'Səhifələr yadda saxlanılır…',pagesFail:'Səhifələri şəkil kimi saxlamaq alınmadı, ona görə şagirdlər onları görməyəcək. Supabase-də setup.sql-i yenidən işə salın və yenidən cəhd edin.',
 partPages:'Bu hissədə göstərilən səhifələr (məs. 3-5, 7)',pageAlt:'İmtahan səhifəsi {n}',addBoxes:'Cavab xanaları əlavə et',boxFrom:'Sualdan',boxTo:'-dək',boxKind:'Cavablar',bWord:'Söz və ya sözlər',
 aiAnswers:'Cavabları süni intellektlə tap',aiAnswersHint:'Süni intellekt bu hissənin səhifələrinə (və PDF-də varsa, cavab açarı səhifələrinə) baxır və düzgün cavabları doldurur. Özü tapdığı cavablar qırmızı ilə işarələnir.',aiAnsDone:'{n} sual üçün cavablar dolduruldu.',aiAnsNone:'Süni intellekt bu səhifələrdə sual tapmadı.',needPages:'Əvvəlcə yuxarıda bu hissənin səhifələrini seçin.',
 keyPagesLbl:'PDF-də cavab açarının səhifələri (şagirdlərə heç vaxt göstərilmir), məs. 12',
@@ -574,6 +574,7 @@ async function aiAnswersFor(si,btn){
   const mine=(d.questions||[]).map((q,i)=>[q,i]).filter(([q])=>(q.sec|0)===si&&boxNo(q));
   const boxes=mine.map(([q])=>boxNo(q)+(q.kind==='mc'?' ('+(q.opts||[]).join('/')+')':' (written answer)')).join(', ');
   btn.disabled=true;say('pdfReading');
+  if(await aiCheck(msg)!==true){btn.disabled=false;return}
   try{
     const images=await Promise.all([...own,...key].slice(0,15).map(urlB64));
     const r=await aiCallRetry(null,null,'answers',{part:{type:x.kind==='grammar'?'quiz':x.kind,title:x.title||t('part',{n:si+1})},images,boxes},msg,()=>say('pdfReading'));
@@ -669,6 +670,15 @@ async function aiCall(b64,mime,mode,extra){
   }catch(e){return{key:'pdfFail',info:''}}
 }
 function aiShow(msg,r){if(!msg||r.data)return;msg.className='small err';msg.textContent=t(r.key)+(r.info||'')}
+// Is the deployed function as new as this page? Checked once (no AI used). Shows the reason in msg if not.
+const FN_V=7;
+async function aiCheck(msg){
+  if(S.fnOk)return true;
+  const r=await aiCall(null,null,'ping',{});
+  if(r.data&&+r.data.v>=FN_V)return S.fnOk=true;
+  const e=r.data||r.key==='pdfType'||r.key==='pdfFail'?{key:'fnOld',fatal:true,info:''}:r;
+  aiShow(msg,e);return e;
+}
 // Like aiCall, but when Google's AI is busy it waits and tries again (twice), telling the teacher in msg.
 async function aiCallRetry(b64,mime,mode,extra,msg,after){
   for(let i=0;;i++){
@@ -687,6 +697,7 @@ async function aiPrep(file,msg,btn,inp){
   if(!['application/pdf','image/png','image/jpeg','image/webp'].includes(mime)){say('pdfType',null,1);return null}
   btn.style.pointerEvents='none';btn.style.opacity='.5';inp.disabled=true;
   const done=()=>{btn.style.pointerEvents='';btn.style.opacity='';inp.disabled=false};
+  say('pdfReading');if(await aiCheck(msg)!==true){done();return null}
   try{const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=no;r.readAsDataURL(file)});return{b64,mime,say,done}}
   catch(e){done();say('pdfFail',null,1);return null}
 }
@@ -734,6 +745,7 @@ async function examRead(file,msg,btn,inp){
       if(withPages){mode='answers';extra.images=await Promise.all([...own,...key.filter(n=>!own.includes(n))].slice(0,15).map(async n=>({mime:'image/jpeg',data:await picB64(n)})));b64=null}
       for(let tries=0;tries<2&&!stop;tries++){
         const r=await aiCallRetry(b64,f.mime,mode,extra,null);
+        if(r.data&&mode==='answers'&&!(r.data.questions||[]).length)break; // nothing found: name it below
         if(r.data){out[i]=mode==='answers'?{...empty,questions:(r.data.questions||[]).map(g=>({q:'Question '+g.n,kind:g.kind,opts:g.opts,ans:g.ans,acc:g.acc,guess:g.guess}))}
           :{...r.data,title:r.data.title||p.title,type:r.data.type||p.type,pageUrls};return}
         if(r.fatal){stop=true;aiShow(msg,r);return}
@@ -871,6 +883,7 @@ async function aiGradeOne(s,m,a){
     urls=ws.flatMap(([x])=>x.pages||[]).filter(u=>/^https:\/\//.test(u)).slice(0,6)}
   if(!String(text).trim())return{grade:0,fb:t('noAnswer')};
   const rubric=(S.classes.find(c=>c.id===s.cls)||{}).rubric||DEFAULT_RUBRIC;
+  {const ck=await aiCheck(null);if(ck!==true)return{error:ck}}
   let images=[];try{images=await Promise.all(urls.map(urlB64))}catch(e){images=[]}
   const r=await aiCallRetry(null,null,'grade',{task,text,rubric,lang:S.lang,images},null);
   if(!r.data)return{error:r};

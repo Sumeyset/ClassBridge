@@ -20,6 +20,9 @@ const cors = {
 const MAX_BYTES = 12 * 1024 * 1024; // the file itself, before base64
 const TYPES = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'];
 
+// The page checks this number: if the deployed function is older than the page, it says "update the function".
+const VERSION = 7;
+
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
 
@@ -340,6 +343,7 @@ Deno.serve(async (req) => {
     if (isTeacher !== true) return json({ error: 'not_teacher' }, 403);
 
     const { file, mime, mode, part, images, boxes, task, rubric, text: essayIn, lang } = await req.json();
+    if (mode === 'ping') return json({ v: VERSION, key: !!key });
     // Instead of the whole file, the page may send just the pages of one part, as pictures.
     const pics = (Array.isArray(images) ? images : []).slice(0, 15)
       .filter((x: any) => typeof x?.data === 'string' && ['image/jpeg', 'image/png', 'image/webp'].includes(x?.mime));
@@ -443,9 +447,9 @@ Deno.serve(async (req) => {
       return json({ error: 'ai_failed', detail: `unreadable answer (${finish || 'no text'})` }, 502);
     }
 
-    if (mode === 'outline') return json(tidyOutline(parsed));
-    if (mode === 'answers') return json(tidyAnswers(parsed));
-    if (mode === 'grade') return json(tidyGrade(parsed));
+    if (mode === 'outline') return json({ ...tidyOutline(parsed), v: VERSION });
+    if (mode === 'answers') return json({ ...tidyAnswers(parsed), v: VERSION });
+    if (mode === 'grade') return json({ ...tidyGrade(parsed), v: VERSION });
     if (mode === 'part') return json(tidyPart(parsed, 0, partInfo.type));
     return json(exam ? tidyExam(parsed) : tidyQuiz(parsed));
   } catch (error) {
