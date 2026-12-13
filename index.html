@@ -83,6 +83,10 @@ th{font-size:14px;font-weight:600;color:var(--mute)}
 .drawer{position:fixed;inset:0;background:rgb(0 0 0/.45);display:flex;justify-content:flex-end;z-index:9}
 .drawer>div{background:var(--bg);width:min(620px,100%);height:100%;overflow:auto;padding:24px}
 .sec{border:2px solid var(--line);border-radius:14px;padding:16px;margin:18px 0}
+.pages img{display:block;width:100%;height:auto;border:2px solid var(--line);border-radius:10px;margin:0 0 10px;background:#fff}
+@media(min-width:960px){.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}.split .pages{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}}
+.optrow{display:flex;flex-wrap:wrap;gap:8px}.optrow .opt{margin:0;min-width:84px}
+.thumbs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.thumbs img{height:90px;width:auto;border:1.5px solid var(--line);border-radius:6px;background:#fff}
 .timer{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 16px;font-weight:700;display:flex;justify-content:space-between;margin:0 0 14px}
 .timer.low{background:var(--pen)}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:10px;font-weight:600;z-index:10}
@@ -146,7 +150,8 @@ examIntro:'{p} parts · {q} questions',examTimeNote:'You have {m} minutes. The t
 pdfReach:'Could not reach the PDF reader. Check that the quiz-from-pdf function is deployed in Supabase and that “Verify JWT” is turned off for it.',pdfAuth:'The PDF reader refused the request. In Supabase open Edge Functions → quiz-from-pdf → Details, turn off “Verify JWT” and save.',pdfKey:'Google refused the Gemini API key. Check GEMINI_API_KEY in Supabase → Edge Functions → Secrets.',pdfSlow:'The AI took too long. Split the PDF into smaller files and try again.',pdfLong:'The exam is too long to read in one go. Split the PDF into two files and upload each one.',pdfBlocked:'The AI stopped part-way. It sometimes refuses to copy long published texts. Try again, or split the PDF.',
 classes:'Classes',cls:'Class',allClasses:'All classes',className:'Class name',newClass:'New class',editClass:'Edit class',saveClass:'Save class',classHelp:'Each class has its own code. Students type the code of their class once, and only see the materials you give that class.',
 noClasses:'No classes yet. Add your first class under Class settings.',needClassName:'Please give the class a name.',codeUsed:'Another class already uses this code.',delClass:'Delete class',delClassQ:'Delete this class? Its students and all their answers are deleted. Your materials stay.',
-forClasses:'Classes that get this material',needClass:'Choose at least one class.',noClass:'No class',inClass:'Class: {c}',changeClass:'Join another class',nStudents:'{n} students',examOutline:'Finding all the parts of the exam…',pdfWait:'Google’s AI is busy right now. Trying again in {s} seconds…',examPartMsg:'Reading part {i} of {n}: {p}…',examMissed:'The AI could not read these parts: {p}. They are there but empty: fill them in, or press “Read the exam PDF with AI” to try again.',
+forClasses:'Classes that get this material',needClass:'Choose at least one class.',noClass:'No class',inClass:'Class: {c}',changeClass:'Join another class',nStudents:'{n} students',examOutline:'Finding all the parts of the exam…',examPages:'Turning page {i} of {n} into a picture…',examSaving:'Saving the pages…',pagesFail:'The pages could not be saved as pictures, so students will not see them. Run setup.sql again in Supabase, then try again.',
+partPages:'Pages shown in this part (e.g. 3-5, 7)',pageAlt:'Exam page {n}',addBoxes:'Add answer boxes',boxFrom:'From question',boxTo:'to',boxKind:'Answers',bWord:'A word or words',qNum:'Question {n}',pdfWait:'Google’s AI is busy right now. Trying again in {s} seconds…',examPartMsg:'Reading part {i} of {n}: {p}…',examMissed:'The AI could not read these parts: {p}. They are there but empty: fill them in, or press “Read the exam PDF with AI” to try again.',
 newTeacherAcc:'Create teacher account',haveAcc:'I already have an account',signUp:'Create account',pwShort:'Use at least 8 characters for the password.',confirmEmail:'Account made. Open the email you were sent, confirm it, then sign in here.',signupOff:'New accounts are switched off. Ask the main teacher to turn on sign-ups in Supabase, or to make your account for you.',
 teachers:'Teachers',teachersHelp:'Each teacher sees only their own classes, materials and results. Add a teacher’s email here. Then they open this site, click Teacher sign-in → Create teacher account, and use that email.',tName:'Name',addTeacher:'Add teacher',tWaiting:'Has not signed in yet',tActive:'Active',tAdmin:'Main teacher',tRemove:'Remove',tRemoveQ:'Remove this teacher? They can no longer sign in as a teacher. Their classes and materials stay in the database.',emailUsed:'This email is already on the list.',needEmail:'Please write a valid email.',you:'you'},
 az:{app:'ClassBridge',loading:'Yüklənir…',notConfigured:'Sayt hələ verilənlər bazasına qoşulmayıb. Quraşdırma bələdçisinə baxın (4-cü addım).',teacherLink:'Müəllim girişi',tLogin:'Müəllim girişi',email:'E-poçt',password:'Şifrə',signIn:'Daxil ol',signOut:'Çıxış',badLogin:'E-poçt və ya şifrə düzgün deyil.',notTeacher:'Bu e-poçt müəllim siyahısında yoxdur. Əsas müəllimdən sizi Sinif ayarları → Müəllimlər bölməsində əlavə etməsini xahiş edin.',refresh:'Yenilə',removeStudent:'Bu şagirdi sil',removeStudentQ:'Bu şagird və onun bütün cavabları silinsin?',yesRemove:'Bəli, sil',already:'Bu tapşırığı artıq göndərmisiniz.',lostStudent:'Sinifdəki yerinizi tapa bilmədik. Adınızı və sinif kodunu yenidən yazın.',noaccess:'Səhifə yadda saxlanmış məlumatlara qoşula bilmədi. İnterneti yoxlayın və səhifəni yenidən açın.',slow:'Hələ qoşulur… məlumatların gəlməsi bir az çəkə bilər.',
@@ -179,7 +184,8 @@ examIntro:'{p} hissə · {q} sual',examTimeNote:'{m} dəqiqəniz var. Vaxt Başl
 pdfReach:'PDF oxuyucuya qoşulmaq alınmadı. Supabase-də quiz-from-pdf funksiyasının yerləşdirildiyini və onun üçün “Verify JWT” seçiminin söndürüldüyünü yoxlayın.',pdfAuth:'PDF oxuyucu sorğunu rədd etdi. Supabase-də Edge Functions → quiz-from-pdf → Details bölməsini açın, “Verify JWT” seçimini söndürün və yadda saxlayın.',pdfKey:'Google Gemini API açarını qəbul etmədi. Supabase → Edge Functions → Secrets bölməsində GEMINI_API_KEY-i yoxlayın.',pdfSlow:'Süni intellekt çox gecikdi. PDF-i kiçik fayllara bölüb yenidən cəhd edin.',pdfLong:'İmtahan bir dəfəyə oxumaq üçün çox uzundur. PDF-i iki fayla bölün və hər birini ayrıca yükləyin.',pdfBlocked:'Süni intellekt yarıda dayandı. O, bəzən uzun nəşr olunmuş mətnləri köçürməkdən imtina edir. Yenidən cəhd edin və ya PDF-i bölün.',
 classes:'Siniflər',cls:'Sinif',allClasses:'Bütün siniflər',className:'Sinfin adı',newClass:'Yeni sinif',editClass:'Sinfi dəyiş',saveClass:'Sinfi yadda saxla',classHelp:'Hər sinfin öz kodu var. Şagirdlər öz sinfinin kodunu bir dəfə yazır və yalnız həmin sinfə verdiyiniz materialları görür.',
 noClasses:'Hələ sinif yoxdur. İlk sinfinizi Sinif ayarlarında əlavə edin.',needClassName:'Zəhmət olmasa sinfə ad verin.',codeUsed:'Bu kodu artıq başqa sinif istifadə edir.',delClass:'Sinfi sil',delClassQ:'Bu sinif silinsin? Onun şagirdləri və bütün cavabları silinəcək. Materiallarınız qalır.',
-forClasses:'Bu materialı alan siniflər',needClass:'Ən azı bir sinif seçin.',noClass:'Sinif yoxdur',inClass:'Sinif: {c}',changeClass:'Başqa sinfə qoşul',nStudents:'{n} şagird',examOutline:'İmtahanın bütün hissələri axtarılır…',pdfWait:'Google-un süni intellekti hazırda məşğuldur. {s} saniyədən sonra yenidən cəhd edilir…',examPartMsg:'{n} hissədən {i}-i oxunur: {p}…',examMissed:'Süni intellekt bu hissələri oxuya bilmədi: {p}. Onlar boş saxlanılıb: özünüz doldurun və ya yenidən cəhd etmək üçün “İmtahan PDF-ini süni intellektlə oxu” düyməsini basın.',
+forClasses:'Bu materialı alan siniflər',needClass:'Ən azı bir sinif seçin.',noClass:'Sinif yoxdur',inClass:'Sinif: {c}',changeClass:'Başqa sinfə qoşul',nStudents:'{n} şagird',examOutline:'İmtahanın bütün hissələri axtarılır…',examPages:'{n} səhifədən {i}-i şəklə çevrilir…',examSaving:'Səhifələr yadda saxlanılır…',pagesFail:'Səhifələri şəkil kimi saxlamaq alınmadı, ona görə şagirdlər onları görməyəcək. Supabase-də setup.sql-i yenidən işə salın və yenidən cəhd edin.',
+partPages:'Bu hissədə göstərilən səhifələr (məs. 3-5, 7)',pageAlt:'İmtahan səhifəsi {n}',addBoxes:'Cavab xanaları əlavə et',boxFrom:'Sualdan',boxTo:'-dək',boxKind:'Cavablar',bWord:'Söz və ya sözlər',qNum:'Sual {n}',pdfWait:'Google-un süni intellekti hazırda məşğuldur. {s} saniyədən sonra yenidən cəhd edilir…',examPartMsg:'{n} hissədən {i}-i oxunur: {p}…',examMissed:'Süni intellekt bu hissələri oxuya bilmədi: {p}. Onlar boş saxlanılıb: özünüz doldurun və ya yenidən cəhd etmək üçün “İmtahan PDF-ini süni intellektlə oxu” düyməsini basın.',
 newTeacherAcc:'Müəllim hesabı yarat',haveAcc:'Artıq hesabım var',signUp:'Hesab yarat',pwShort:'Şifrə ən azı 8 simvol olmalıdır.',confirmEmail:'Hesab yaradıldı. Sizə göndərilən e-poçtu açın, təsdiqləyin, sonra burada daxil olun.',signupOff:'Yeni hesablar bağlıdır. Əsas müəllimdən Supabase-də qeydiyyatı açmağı və ya hesabınızı yaratmağı xahiş edin.',
 teachers:'Müəllimlər',teachersHelp:'Hər müəllim yalnız öz siniflərini, materiallarını və nəticələrini görür. Müəllimin e-poçtunu bura əlavə edin. Sonra o, bu saytı açır, Müəllim girişi → Müəllim hesabı yarat düyməsini basır və həmin e-poçtdan istifadə edir.',tName:'Ad',addTeacher:'Müəllim əlavə et',tWaiting:'Hələ daxil olmayıb',tActive:'Aktiv',tAdmin:'Əsas müəllim',tRemove:'Sil',tRemoveQ:'Bu müəllim silinsin? O, daha müəllim kimi daxil ola bilməyəcək. Onun sinifləri və materialları verilənlər bazasında qalır.',emailUsed:'Bu e-poçt artıq siyahıdadır.',needEmail:'Düzgün e-poçt yazın.',you:'siz'}
 };
@@ -343,13 +349,15 @@ function collectDo(){
   const w=document.getElementById('wtext');if(w)d.text=w.value;
   app.querySelectorAll('[data-wi]').forEach(el=>d['w'+el.dataset.wi]=el.value);
 }
+// Answer boxes ("Question 9") already carry the exam's own number, so they get no extra one.
+const qNo=(q,i)=>/^(Question|Sual) \d+$/.test(String(q.q||'').trim())?'':`<b>${i+1}.</b> `;
 function qBlock(q,i,a,given){
-  if(q.kind==='mc'){return`<div class="q"><p><b>${i+1}.</b> ${esc(q.q)}</p>${(q.opts||[]).map((o,j)=>{
+  if(q.kind==='mc'){const short=(q.opts||[]).every(o=>String(o).length<=9);return`<div class="q"><p>${qNo(q,i)}${q.q.startsWith('Question')||q.q.startsWith('Sual')?`<b>${esc(q.q)}</b>`:esc(q.q)}</p><div class="${short?'optrow':''}">${(q.opts||[]).map((o,j)=>{
     let cls='';if(a){if(j===q.ans)cls='right';else if(given===j)cls='wrong'}
-    return`<label class="opt ${cls}"><input type="radio" name="q${i}" value="${j}" data-qi="${i}" ${given===j?'checked':''} ${a?'disabled':''}>${esc(o)}</label>`}).join('')}
+    return`<label class="opt ${cls}"><input type="radio" name="q${i}" value="${j}" data-qi="${i}" ${given===j?'checked':''} ${a?'disabled':''}>${esc(o)}</label>`}).join('')}</div>
     ${a?`<p class="mark ${given===q.ans?'r':'w'}">${given===q.ans?'✓':'✗ '+esc(t('correctWas',{a:(q.opts||[])[q.ans]??''}))}</p>`:''}</div>`}
   const ok=a&&isRight(q,given);
-  return`<div class="q"><label for="q${i}"><b>${i+1}.</b> ${esc(q.q)}</label><input id="q${i}" data-qi="${i}" value="${esc(given??'')}" ${a?'disabled':''} autocomplete="off">
+  return`<div class="q"><label for="q${i}">${qNo(q,i)}${esc(q.q)}</label><input id="q${i}" data-qi="${i}" value="${esc(given??'')}" ${a?'disabled':''} autocomplete="off">
     ${a?`<p class="mark ${ok?'r':'w'}">${ok?'✓':'✗ '+esc(t('correctWas',{a:String(q.acc||'').split('|')[0].trim()}))}</p>`:''}</div>`;
 }
 function renderDo(me){
@@ -417,14 +425,16 @@ function renderExam(me,m){
   if(a&&a.max)body+=`<div class="note"><span class="mute">${esc(t('yourScore'))}</span><div class="stat">${esc(a.score)}/${esc(a.max)}</div></div>`;
   if(a&&hasWriting(m))body+=a.grade!=null&&a.grade!==''?`<div class="note"><b>${esc(t('writing'))}: ${esc(t('graded',{g:a.grade}))}</b></div>`:`<p class="status wait">${esc(t('submitted'))}</p>`;
   secs.forEach((x,si)=>{
+    const pg=(x.pages||[]).filter(u=>/^https:\/\//i.test(u));
     body+=`<section class="sec"><h2 style="margin-top:0">${esc(x.title||t('part',{n:si+1}))}</h2>${x.instr?`<p style="white-space:pre-wrap;max-width:75ch">${esc(x.instr)}</p>`:''}`;
+    if(pg.length)body+=`<div class="split"><div class="pages">${pg.map((u,k)=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${esc(t('pageAlt',{n:k+1}))}" loading="lazy"></a>`).join('')}</div><div>`;
     if(x.kind==='reading'&&x.text)body+=`<div class="reading">${esc(x.text)}</div>`;
     if(x.kind==='listening')body+=mediaHtml(x);
     if(x.kind==='writing'){const txt=a?(a.texts||{})[si]||'':d['w'+si]||'';
       body+=`${x.prompt?`<div class="reading">${esc(x.prompt)}</div>`:''}<label for="w${si}">${esc(t('answerHere'))}</label><textarea id="w${si}" data-wi="${si}" rows="12" ${a?'disabled':''}>${esc(txt)}</textarea>
       <p class="mute small" id="wc${si}">${esc(t('words',{n:wc(txt)}))}${x.minWords?' · min '+esc(x.minWords):''}</p>`}
     else body+=qs.map((q,i)=>[q,i]).filter(([q])=>(q.sec|0)===si).map(([q,i])=>qBlock(q,i,a,a?a.answers?.[i]:d['q'+i])).join('');
-    body+=`</section>`;
+    body+=(pg.length?`</div></div>`:'')+`</section>`;
   });
   if(a&&a.fb)body+=`<div class="note"><b>${esc(t('feedback'))}</b><p style="margin:6px 0 0;white-space:pre-wrap">${esc(a.fb)}</p></div>`;
   const timer=!a&&lim?`<div class="timer" id="timer" role="timer"><span>${esc(t('timeLeft'))}</span><span id="tleft"></span></div>`:'';
@@ -491,7 +501,8 @@ const newSec=(kind='grammar')=>({kind,title:'',instr:'',text:'',prompt:'',minWor
 function collectEdit(){
   if(!S.view||S.view.kind!=='edit')return;const d=S.view.d;const v=id=>{const el=document.getElementById(id);return el?el.value:undefined};
   for(const k of['title','instr','text','prompt','minWords','url','audioLink','timeLimit']){const x=v('e_'+k);if(x!==undefined)d[k]=x}
-  (d.sections||[]).forEach((x,si)=>{for(const k of['kind','title','instr','text','prompt','minWords','audioLink']){const y=v(`s_${k}_${si}`);if(y!==undefined)x[k]=y}});
+  (d.sections||[]).forEach((x,si)=>{for(const k of['kind','title','instr','text','prompt','minWords','audioLink']){const y=v(`s_${k}_${si}`);if(y!==undefined)x[k]=y}
+    const pg=v(`s_pages_${si}`);if(pg!==undefined)x.pages=parsePages(pg).map(n=>(d.pagesAll||[])[n-1]).filter(Boolean)});
   const vis=document.getElementById('e_visible');if(vis)d.visible=vis.checked;
   const cb=app.querySelectorAll('[data-cls]');if(cb.length)d.classIds=[...cb].filter(x=>x.checked).map(x=>x.dataset.cls);
   (d.questions||[]).forEach((q,i)=>{q.q=v('q_'+i)??q.q;const k=document.querySelector(`[name="k_${i}"]:checked`);if(k)q.kind=k.value;
@@ -503,6 +514,10 @@ function qEdit(q,i){return`<div class="qedit"><div class="row" style="justify-co
       <label for="q_${i}">${esc(t('qText'))}</label><input id="q_${i}" value="${esc(q.q)}">
       ${q.kind==='mc'?`<label>${esc(t('correct'))}</label>${(q.opts||[]).map((o,j)=>`<div class="optedit"><input type="radio" name="c_${i}" value="${j}" ${q.ans===j?'checked':''} aria-label="${esc(t('correct'))} ${j+1}"><input id="o_${i}_${j}" value="${esc(o)}" placeholder="${esc(t('opt'))} ${j+1}"><button class="icon" type="button" data-rmo="${i}_${j}" aria-label="${esc(t('del'))}" ${(q.opts||[]).length>2?'':'disabled'}>✕</button></div>`).join('')}<button class="ghost" type="button" data-addo="${i}" ${(q.opts||[]).length>=6?'disabled':''}>+ ${esc(t('addOpt'))}</button>`
       :`<label for="a_${i}">${esc(t('accepts'))}</label><input id="a_${i}" value="${esc(q.acc||'')}" placeholder="went | had gone">`}</div>`}
+// "3-5, 7" -> [3,4,5,7] and back
+function parsePages(str){const out=[];for(const bit of String(str||'').split(/[,;\s]+/)){const m=bit.match(/^(\d+)(?:-(\d+))?$/);if(!m)continue;const a=+m[1],b=Math.min(+(m[2]||m[1]),a+60);for(let n=a;n<=b;n++)if(!out.includes(n))out.push(n)}return out}
+function pagesText(nums){const r=[];for(const n of[...nums].sort((a,b)=>a-b)){const last=r[r.length-1];if(last&&n===last[1]+1)last[1]=n;else r.push([n,n])}return r.map(([a,b])=>a===b?a:a+'-'+b).join(', ')}
+const BOXES={abc:['A','B','C'],abcd:['A','B','C','D'],abcde:['A','B','C','D','E'],tf:['True','False'],tfn:['True','False','Not given'],word:null};
 function examEditHtml(d){
   const sel=(id,val,opts)=>`<select id="${id}">${opts.map(([v,l])=>`<option value="${v}" ${v===val?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
   const fld=(k,si,lab,tag='input',extra='')=>{const id=`s_${k}_${si}`,val=d.sections[si][k]||'';return`<label for="${id}">${esc(lab)}</label>${tag==='textarea'?`<textarea id="${id}" ${extra}>${esc(val)}</textarea>`:`<input id="${id}" value="${esc(val)}" ${extra}>`}`};
@@ -514,11 +529,19 @@ function examEditHtml(d){
     f+=`<section class="sec"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(t('part',{n:si+1}))}</h2><button class="danger" type="button" data-rmsec="${si}">${esc(t('rmPart'))}</button></div>
     <label for="s_kind_${si}">${esc(t('partType'))}</label>${sel(`s_kind_${si}`,x.kind,SECS.map(k=>[k,t(k)]))}
     ${fld('title',si,t('partTitle'))}${fld('instr',si,t('instr'),'textarea','rows="3" style="min-height:80px"')}`;
+    if((d.pagesAll||[]).length){const nums=(x.pages||[]).map(u=>d.pagesAll.indexOf(u)+1).filter(n=>n>0);
+      f+=`<label for="s_pages_${si}">${esc(t('partPages'))}</label><input id="s_pages_${si}" value="${esc(pagesText(nums))}" placeholder="1-${d.pagesAll.length}" style="max-width:260px" data-pg="${si}">
+      <div class="thumbs">${nums.map(n=>`<img src="${esc(d.pagesAll[n-1])}" alt="${esc(t('pageAlt',{n}))}" title="${n}">`).join('')}</div>`}
     if(x.kind==='reading')f+=fld('text',si,t('text'),'textarea','rows="10"');
     if(x.kind==='writing')f+=fld('prompt',si,t('prompt'),'textarea','rows="5"')+fld('minWords',si,t('minWords'),'input','type="number" min="0" inputmode="numeric" style="max-width:200px"');
     if(x.kind==='listening'){if(!x.audioId&&!x.audioLink)f+=`<p class="note">${esc(t('examAudio'))}</p>`;
       f+=`<label for="s_file_${si}">${esc(t('audio'))}</label>${x.audioId?`<div class="row"><span class="chip">${esc(t('uploaded'))}</span><button class="danger" type="button" data-rmaudio="${si}">${esc(t('removeFile'))}</button></div>${mediaHtml(x)}`:`<input type="file" id="s_file_${si}" data-sfile="${si}" accept="audio/*,video/mp4,video/webm,.mp3,.wav,.mp4">`}<p id="s_msg_${si}" class="small mute" role="status"></p>`+fld('audioLink',si,t('audioLink'),'input','type="url" placeholder="https://"')}
-    if(x.kind!=='writing')f+=`<h3 style="margin-top:18px">${esc(t('questions'))}</h3>`+(d.questions||[]).map((q,i)=>(q.sec|0)===si?qEdit(q,i):'').join('')+`<button class="ghost" type="button" data-addq="${si}">+ ${esc(t('addQ'))}</button>`;
+    if(x.kind!=='writing')f+=`<h3 style="margin-top:18px">${esc(t('questions'))}</h3>`+(d.questions||[]).map((q,i)=>(q.sec|0)===si?qEdit(q,i):'').join('')+`<div class="row" style="margin-top:10px"><button class="ghost" type="button" data-addq="${si}">+ ${esc(t('addQ'))}</button></div>
+      <div class="note" style="margin-top:12px"><b>${esc(t('addBoxes'))}</b><div class="row" style="margin-top:8px">
+       <label for="bf_${si}" style="margin:0">${esc(t('boxFrom'))}</label><input id="bf_${si}" type="number" min="1" inputmode="numeric" style="width:90px">
+       <label for="bt_${si}" style="margin:0">${esc(t('boxTo'))}</label><input id="bt_${si}" type="number" min="1" inputmode="numeric" style="width:90px">
+       <label for="bk_${si}" style="margin:0">${esc(t('boxKind'))}</label><select id="bk_${si}" style="width:auto">${Object.keys(BOXES).map(k=>`<option value="${k}">${esc(k==='word'?t('bWord'):BOXES[k].join(' / '))}</option>`).join('')}</select>
+       <button class="ghost" type="button" data-boxes="${si}">+ ${esc(t('addBoxes'))}</button></div></div>`;
     f+=`</section>`;
   });
   return f+`<button class="ghost" type="button" id="addsec">+ ${esc(t('addPart'))}</button>`;
@@ -559,6 +582,15 @@ function renderEdit(){
   const as=document.getElementById('addsec');if(as)as.onclick=()=>{collectEdit();d.sections.push(newSec());d.questions=d.questions||[];d.questions.push({q:'',kind:'mc',opts:['',''],ans:0,acc:'',sec:d.sections.length-1});renderEdit()};
   app.querySelectorAll('[data-addq]').forEach(b=>b.onclick=()=>{collectEdit();const si=+b.dataset.addq,qs=d.questions=d.questions||[];let at=qs.findIndex(q=>(q.sec|0)>si);if(at<0)at=qs.length;
     qs.splice(at,0,{q:'',kind:'mc',opts:['',''],ans:0,acc:'',sec:si});renderEdit()});
+  app.querySelectorAll('[data-pg]').forEach(el=>el.onchange=re);
+  app.querySelectorAll('[data-boxes]').forEach(b=>b.onclick=()=>{const si=+b.dataset.boxes,from=+document.getElementById('bf_'+si).value,to=+document.getElementById('bt_'+si).value,kind=document.getElementById('bk_'+si).value;
+    if(!(from>=1&&to>=from&&to-from<100))return document.getElementById('bf_'+si).focus();
+    collectEdit();const qs=d.questions=d.questions||[];
+    // drop empty questions of this part, then add the boxes at the end of the part
+    for(let i=qs.length-1;i>=0;i--)if((qs[i].sec|0)===si&&!String(qs[i].q||'').trim())qs.splice(i,1);
+    let at=qs.findIndex(q=>(q.sec|0)>si);if(at<0)at=qs.length;
+    const add=[];for(let n=from;n<=to;n++)add.push(BOXES[kind]?{q:t('qNum',{n}),kind:'mc',opts:[...BOXES[kind]],ans:0,acc:'',sec:si}:{q:t('qNum',{n}),kind:'short',opts:['',''],ans:0,acc:'',sec:si});
+    qs.splice(at,0,...add);renderEdit()});
   app.querySelectorAll('[data-rmaudio]').forEach(b=>b.onclick=()=>{collectEdit();const x=d.sections[+b.dataset.rmaudio];delete x.audioId;delete x.audioUrl;delete x.audioType;renderEdit()});
   app.querySelectorAll('[data-sfile]').forEach(el=>el.onchange=()=>{const si=+el.dataset.sfile;uploadAudio(el.files[0],document.getElementById('s_msg_'+si),r=>Object.assign(d.sections[si],r))});
   app.querySelectorAll('[data-kind]').forEach(b=>b.onchange=()=>{collectEdit();const q=d.questions[+b.dataset.kind];q.kind=b.value;if(q.kind==='mc'&&(!q.opts||q.opts.length<2))q.opts=['',''];renderEdit()});
@@ -616,28 +648,51 @@ async function aiRead(file,mode,msg,btn,inp,readingKey){
   return r.data?{data:r.data,say:f.say}:null;
 }
 // A whole exam: first the list of its parts, then each part on its own, so no part is lost.
+// PDF pages as pictures, made in the browser with pdf.js (free, no AI): students see the real exam pages.
+const PDFJS='https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/';
+let pdfjsLib=null;
+function loadPdfjs(){return pdfjsLib||(pdfjsLib=import(PDFJS+'pdf.min.mjs').then(m=>{m.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.mjs';return m}))}
+async function pdfToPictures(file,onPage){
+  const lib=await loadPdfjs(),task=lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}),doc=await task.promise,out=[],n=Math.min(doc.numPages,60);
+  for(let i=1;i<=n;i++){onPage(i,n);const page=await doc.getPage(i),w=page.getViewport({scale:1}).width,vp=page.getViewport({scale:Math.min(2.2,1500/w)});
+    const c=document.createElement('canvas');c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
+    await page.render({canvasContext:ctx,canvas:c,viewport:vp}).promise;out.push(await new Promise(ok=>c.toBlob(ok,'image/jpeg',0.8)));page.cleanup();c.width=c.height=0}
+  try{await task.destroy()}catch(e){}return out;
+}
+const blobB64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=no;r.readAsDataURL(b)});
+// A whole exam: its pages become pictures, the AI lists every part, then reads each part from just its own pages.
 async function examRead(file,msg,btn,inp){
   const f=await aiPrep(file,msg,btn,inp);if(!f)return null;
   try{
+    let pics=[],urls=[],pagesFailed=false;
+    if(f.mime==='application/pdf'){try{pics=await pdfToPictures(file,(i,n)=>f.say('examPages',{i,n}))}catch(e){console.error('pdf.js',e);pics=[]}}
+    else pics=[file];
+    if(pics.length){f.say('examSaving');const dir=(S.uid||'t')+'/'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+      try{for(let i=0;i<pics.length;i++){const path=`${dir}/${i+1}.jpg`;const{error}=await S.sb.storage.from('pages').upload(path,pics[i],{contentType:'image/jpeg'});if(error)throw error;urls.push(S.sb.storage.from('pages').getPublicUrl(path).data.publicUrl)}}
+      catch(e){console.error('pages upload',e);urls=[];pagesFailed=true}}
     f.say('examOutline');
     const o=await aiCallRetry(f.b64,f.mime,'outline',{},msg,()=>f.say('examOutline'));if(!o.data){aiShow(msg,o);return null}
-    const parts=(o.data.parts||[]).slice(0,20);
+    const parts=(o.data.parts||[]).slice(0,20),key=(o.data.keyPages||[]).filter(n=>n>=1&&n<=pics.length);
     if(!parts.length){f.say('examNone',null,1);return null}
+    const b64s={},picB64=async n=>b64s[n]||(b64s[n]=await blobB64(pics[n-1]));
     const out=new Array(parts.length);let next=0,stop=false;
     const one=async i=>{
-      const p=parts[i];
+      const p=parts[i],own=(p.pages||[]).filter(n=>n>=1&&n<=pics.length),pageUrls=urls.length?own.map(n=>urls[n-1]):[];
+      // just this part's pages (and the answer key) when we have them; otherwise the whole file
+      let extra={part:p},b64=f.b64;
+      if(own.length&&f.mime==='application/pdf'){extra.images=await Promise.all([...own,...key.filter(n=>!own.includes(n))].slice(0,15).map(async n=>({mime:'image/jpeg',data:await picB64(n)})));b64=null}
       for(let tries=0;tries<2&&!stop;tries++){
-        const r=await aiCallRetry(f.b64,f.mime,'part',{part:p},null);
-        if(r.data){out[i]={...r.data,title:r.data.title||p.title,type:r.data.type||p.type};return}
+        const r=await aiCallRetry(b64,f.mime,'part',extra,null);
+        if(r.data){out[i]={...r.data,title:r.data.title||p.title,type:r.data.type||p.type,pageUrls};return}
         if(r.fatal){stop=true;aiShow(msg,r);return}
         if(tries===0)await new Promise(ok=>setTimeout(ok,r.key==='pdfBusy'?20000:3000));
       }
-      out[i]={type:p.type,title:p.title,instr:'',text:'',prompt:'',minWords:0,questions:[],failed:true};
+      out[i]={type:p.type,title:p.title,instr:'',text:'',prompt:'',minWords:0,questions:[],failed:true,pageUrls};
     };
     const worker=async()=>{while(!stop&&next<parts.length){const i=next++;if(!stop)f.say('examPartMsg',{i:i+1,n:parts.length,p:parts[i].title});await one(i)}};
     await Promise.all([worker(),worker()]);
     if(stop)return null;
-    return{data:{title:o.data.title||'',sections:out},say:f.say,missed:out.filter(x=>x.failed).map(x=>x.title)};
+    return{data:{title:o.data.title||'',sections:out},say:f.say,pagesAll:urls,pagesFailed,missed:out.filter(x=>x.failed).map(x=>x.title)};
   }finally{f.done()}
 }
 async function quizFromPdf(file){
@@ -657,7 +712,7 @@ async function quizFromPdf(file){
 function examFromAi(data){
   const sections=[],questions=[];
   (data.sections||[]).forEach(p=>{const si=sections.length,kind=SECS.includes(p.type)?p.type:'grammar';
-    sections.push({kind,title:p.title||'',instr:p.instr||'',text:kind==='reading'?p.text||'':'',prompt:kind==='writing'?p.prompt||'':'',minWords:kind==='writing'&&p.minWords||'',audioLink:''});
+    sections.push({kind,title:p.title||'',instr:p.instr||'',text:kind==='reading'?p.text||'':'',prompt:kind==='writing'?p.prompt||'':'',minWords:kind==='writing'&&p.minWords||'',audioLink:'',pages:p.pageUrls||[]});
     if(kind!=='writing')for(const q of p.questions||[])questions.push(q.kind==='mc'?{q:q.q,kind:'mc',opts:q.opts,ans:q.ans,acc:'',guess:!!q.guess,sec:si}:{q:q.q,kind:'short',opts:['',''],ans:0,acc:q.acc||'',guess:!!q.guess,sec:si})});
   return{sections,questions};
 }
@@ -667,14 +722,14 @@ async function examFromPdf(file){
   if(!r)return;const{data,say}=r;
   const ex=examFromAi(data);if(!ex.sections.length)return say('examNone',null,1);
   const pos=S.mats.reduce((x,m)=>Math.max(x,m.order||0),0)+1;
-  const out={type:'exam',title:data.title||t('exam'),instr:'',visible:false,timeLimit:0,sections:ex.sections,
+  const out={type:'exam',title:data.title||t('exam'),instr:'',visible:false,timeLimit:0,sections:ex.sections,pagesAll:r.pagesAll,
     questions:ex.questions.map(q=>q.kind==='mc'?{q:q.q,kind:'mc',opts:q.opts,ans:q.ans,sec:q.sec}:{q:q.q,kind:'short',acc:q.acc,sec:q.sec})};
   const{data:row,error}=await S.sb.from('materials').insert({visible:false,position:pos,data:out,class_ids:defaultClasses()}).select('id').single();
   if(error)return say('saveFail',null,1);
   await loadTeacher();openEdit(row.id);
   // keep the "AI guessed" marks while the teacher checks this first time
   ex.questions.forEach((q,i)=>{if(q.guess&&S.view.d.questions[i])S.view.d.questions[i].guess=true});
-  S.pdfMsg=aiDoneMsg('examDone',ex.questions)+(r.missed.length?' '+t('examMissed',{p:r.missed.join(', ')}):'');renderEdit();
+  S.pdfMsg=aiDoneMsg('examDone',ex.questions)+(r.missed.length?' '+t('examMissed',{p:r.missed.join(', ')}):'')+(r.pagesFailed?' '+t('pagesFail'):'');renderEdit();
 }
 // Inside the exam editor: read a PDF (again) and replace the parts.
 async function examIntoEdit(file){
@@ -682,8 +737,8 @@ async function examIntoEdit(file){
     const r=await examRead(file,document.getElementById('pdfmsg'),document.getElementById('pdfbtn'),document.getElementById('e_pdf'));
     if(!r)return;const{data,say}=r;const ex=examFromAi(data);if(!ex.sections.length)return say('examNone',null,1);
     if(!S.view||S.view.kind!=='edit')return;collectEdit();const d=S.view.d;
-    d.sections=ex.sections;d.questions=ex.questions;if(!String(d.title||'').trim()&&data.title)d.title=data.title;
-    S.pdfMsg=aiDoneMsg('pdfDone',ex.questions,{n:ex.questions.length})+(r.missed.length?' '+t('examMissed',{p:r.missed.join(', ')}):'');renderEdit();
+    d.sections=ex.sections;d.questions=ex.questions;d.pagesAll=r.pagesAll;if(!String(d.title||'').trim()&&data.title)d.title=data.title;
+    S.pdfMsg=aiDoneMsg('pdfDone',ex.questions,{n:ex.questions.length})+(r.missed.length?' '+t('examMissed',{p:r.missed.join(', ')}):'')+(r.pagesFailed?' '+t('pagesFail'):'');renderEdit();
   };
   collectEdit();const d=S.view.d;
   const has=(d.questions||[]).some(q=>String(q.q||'').trim())||(d.sections||[]).some(x=>String(x.text||x.prompt||x.title||'').trim());
@@ -698,7 +753,8 @@ async function saveEdit(){
   if(d.type==='listening'&&d.audioLink&&!/^https:\/\//i.test(String(d.audioLink).trim()))return er.textContent=t('needUrl');
   const ex=d.type==='exam',secs=ex?(d.sections||[]).map((x,si)=>({kind:SECS.includes(x.kind)?x.kind:'grammar',title:String(x.title||'').trim()||t('part',{n:si+1}),instr:String(x.instr||'').trim(),
     text:x.kind==='reading'?String(x.text||''):'',prompt:x.kind==='writing'?String(x.prompt||'').trim():'',minWords:x.kind==='writing'&&+x.minWords>0?+x.minWords:0,
-    audioLink:x.kind==='listening'?String(x.audioLink||'').trim():'',audioId:x.kind==='listening'&&x.audioId?x.audioId:'',audioUrl:x.kind==='listening'&&x.audioId?x.audioUrl||'':'',audioType:x.kind==='listening'&&x.audioId?x.audioType||'':''})):[];
+    audioLink:x.kind==='listening'?String(x.audioLink||'').trim():'',audioId:x.kind==='listening'&&x.audioId?x.audioId:'',audioUrl:x.kind==='listening'&&x.audioId?x.audioUrl||'':'',audioType:x.kind==='listening'&&x.audioId?x.audioType||'':'',
+    pages:(x.pages||[]).filter(u=>/^https:\/\//i.test(u)&&(d.pagesAll||[]).includes(u)).slice(0,30)})):[];
   if(ex&&secs.some(x=>x.kind==='writing'&&!x.prompt))return er.textContent=t('needPrompt');
   if(ex&&secs.some(x=>x.audioLink&&!/^https:\/\//i.test(x.audioLink)))return er.textContent=t('needUrl');
   // exam questions: only those of parts that still exist and are not writing, kept in part order
@@ -708,7 +764,7 @@ async function saveEdit(){
   qs.forEach(q=>{if(q.kind==='mc'){const keep=q.opts.map((o,j)=>[o,j]).filter(x=>x[0]);const na=keep.findIndex(x=>x[1]===q.ans);q.opts=keep.map(x=>x[0]);q.ans=na<0?0:na}});
   const out={type:d.type,title:d.title.trim(),instr:String(d.instr||'').trim(),visible:!!d.visible,questions:qs,
     text:d.type==='reading'?String(d.text||''):'',prompt:d.type==='writing'?String(d.prompt||''):'',minWords:d.type==='writing'&&+d.minWords>0?+d.minWords:0,
-    url:d.type==='link'?String(d.url).trim():'',...(ex?{sections:secs,timeLimit:Math.max(0,Math.min(600,Math.round(+d.timeLimit||0)))}:{}),audioLink:d.type==='listening'?String(d.audioLink||'').trim():'',audioId:d.type==='listening'&&d.audioId?d.audioId:'',audioUrl:d.type==='listening'&&d.audioId?d.audioUrl||'':'',audioType:d.type==='listening'&&d.audioId?d.audioType||'':''};
+    url:d.type==='link'?String(d.url).trim():'',...(ex?{sections:secs,pagesAll:(d.pagesAll||[]).filter(u=>/^https:\/\//i.test(u)),timeLimit:Math.max(0,Math.min(600,Math.round(+d.timeLimit||0)))}:{}),audioLink:d.type==='listening'?String(d.audioLink||'').trim():'',audioId:d.type==='listening'&&d.audioId?d.audioId:'',audioUrl:d.type==='listening'&&d.audioId?d.audioUrl||'':'',audioType:d.type==='listening'&&d.audioId?d.audioType||'':''};
   const row={data:out,visible:!!d.visible,class_ids:classIds,position:d.order??(S.mats.reduce((x,m)=>Math.max(x,m.order||0),0)+1)};
   const b=document.getElementById('esave');b.disabled=true;b.textContent=t('saving');
   const{error}=S.view.id?await S.sb.from('materials').update(row).eq('id',S.view.id):await S.sb.from('materials').insert(row);

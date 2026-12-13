@@ -238,8 +238,8 @@ language sql stable security definer set search_path = public as $$
   select coalesce(jsonb_agg(jsonb_build_object('id', m.id, 'position', m.position, 'visible', true,
     'data', case when exists (select 1 from public.submissions x join public.students s on s.id = x.student_id
                               where s.token = p_token and x.material_id = m.id)
-            then m.data
-            else m.data || jsonb_build_object('questions', coalesce((
+            then m.data - 'pagesAll'
+            else (m.data - 'pagesAll') || jsonb_build_object('questions', coalesce((
                    select jsonb_agg(q - 'ans' - 'acc' order by o) from jsonb_array_elements(m.data->'questions') with ordinality as e(q, o)), '[]'::jsonb))
             end) order by m.position), '[]'::jsonb)
   from public.materials m
@@ -277,3 +277,17 @@ create policy audio_teacher_change on storage.objects for update to authenticate
 drop policy if exists audio_teacher_delete on storage.objects;
 create policy audio_teacher_delete on storage.objects for delete to authenticated
   using (bucket_id = 'audio' and public.is_teacher());
+
+-- Exam pages: each page of an uploaded exam PDF, as a picture. Students see only the pages of the exam's parts.
+insert into storage.buckets (id, name, public) values ('pages', 'pages', true)
+  on conflict (id) do nothing;
+
+drop policy if exists pages_teacher_insert on storage.objects;
+create policy pages_teacher_insert on storage.objects for insert to authenticated
+  with check (bucket_id = 'pages' and public.is_teacher());
+drop policy if exists pages_teacher_change on storage.objects;
+create policy pages_teacher_change on storage.objects for update to authenticated
+  using (bucket_id = 'pages' and public.is_teacher());
+drop policy if exists pages_teacher_delete on storage.objects;
+create policy pages_teacher_delete on storage.objects for delete to authenticated
+  using (bucket_id = 'pages' and public.is_teacher());

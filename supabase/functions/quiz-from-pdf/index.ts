@@ -104,14 +104,18 @@ const PROMPT_OUTLINE = `You are given an English mock exam. List EVERY part of i
 ${TYPE_RULES}
 Exams usually have reading, listening, grammar/vocabulary and writing parts: look for all of them and do not skip any.
 If a reading part has several separate texts, list each text as its own part.
+Do not list an answer key, a mark scheme or a recording transcript as a part.
+"pages": the page numbers of the file where this part is (1 = the first page), including pages with its texts, pictures and questions.
 For each part give "type", "title" (use the exam's own name, e.g. "Part 2: Reading") and "where": a short note on how to find it
 (its heading, page number and question numbers, e.g. "page 3, heading 'Reading Part 2', questions 6-10").
-"title" at the top: the exam's name. Do not copy any questions or texts yet.`;
+"title" at the top: the exam's name. "keyPages": the page numbers of the answer key, if the file has one (else an empty list).
+Do not copy any questions or texts yet.`;
 
 const SCHEMA_OUTLINE = {
   type: 'OBJECT',
   properties: {
     title: { type: 'STRING' },
+    keyPages: { type: 'ARRAY', items: { type: 'INTEGER' } },
     parts: {
       type: 'ARRAY',
       items: {
@@ -120,16 +124,20 @@ const SCHEMA_OUTLINE = {
           type: { type: 'STRING', enum: ['reading', 'listening', 'quiz', 'writing'] },
           title: { type: 'STRING' },
           where: { type: 'STRING' },
+          pages: { type: 'ARRAY', items: { type: 'INTEGER' } },
         },
-        required: ['type', 'title', 'where'],
+        required: ['type', 'title', 'where', 'pages'],
       },
     },
   },
-  required: ['title', 'parts'],
+  required: ['title', 'parts', 'keyPages'],
 };
 
-const promptPart = (part: { type: string; title: string; where: string }) => `You are given an English mock exam.
-Copy out ONLY this one part of it, and nothing from the other parts:
+const promptPart = (part: { type: string; title: string; where: string }, pagesOnly: boolean) => `${pagesOnly
+  ? 'You are given the pages of one part of an English mock exam (and maybe its answer key).'
+  : 'You are given an English mock exam.'}
+Students will see these pages as pictures, next to the answer boxes you make, so pictures and layout are not lost.
+Copy out ONLY this one part, and nothing from other parts:
 - title: ${part.title}
 - type: ${part.type}
 - where to find it: ${part.where}
@@ -139,6 +147,8 @@ Give "type" (normally "${part.type}"), "title", and "instr" = the part's instruc
 - listening: put all its questions in "questions" (the teacher adds the recording later).
 - quiz: put all its questions in "questions".
 - writing: put the full task in "prompt" and the word count it asks for in "minWords" (0 if none). No questions.
+Make one question for EVERY numbered question or gap in the part: count them and do not stop early.
+If a question is about a picture, keep its wording (e.g. "What does the man buy?") and its options.
 Questions:
 ${QUESTION_RULES}`;
 
@@ -194,8 +204,10 @@ function tidyOutline(raw: any) {
     type: TYPES_PART.includes(p?.type) ? p.type : 'quiz',
     title: clip(p?.title, 120) || `Part ${i + 1}`,
     where: clip(p?.where, 300),
+    pages: [...new Set((Array.isArray(p?.pages) ? p.pages : []).filter((n: unknown) => Number.isInteger(n) && (n as number) >= 1 && (n as number) <= 500))].slice(0, 15),
   }));
-  return { title: clip(raw?.title, 120), parts };
+  const keyPages = [...new Set((Array.isArray(raw?.keyPages) ? raw.keyPages : []).filter((n: unknown) => Number.isInteger(n) && (n as number) >= 1 && (n as number) <= 500))].slice(0, 6);
+  return { title: clip(raw?.title, 120), keyPages, parts };
 }
 
 Deno.serve(async (req) => {
@@ -213,7 +225,11 @@ Deno.serve(async (req) => {
     const { data: isTeacher } = await supabase.rpc('is_teacher');
     if (isTeacher !== true) return json({ error: 'not_teacher' }, 403);
 
-    const { file, mime, mode, part } = await req.json();
+    const { file, mime, mode, part, images } = await req.json();
+    // Instead of the whole file, the page may send just the pages of one part, as pictures.
+    const pics = (Array.isArray(images) ? images : []).slice(0, 15)
+      .filter((x: any) => typeof x?.data === 'string' && ['image/jpeg', 'image/png', 'image/webp'].includes(x?.mime));
+    if (pics.reduce((n: number, x: any) => n + x.data.length, 0) > Math.ceil(MAX_BYTES / 3) * 4) return json({ error: 'too_big' }, 413);
     const exam = mode === 'exam';
     let prompt = PROMPT_QUIZ, schema: unknown = SCHEMA_QUIZ;
     let partInfo = { type: 'quiz', title: '', where: '' };
@@ -226,10 +242,15 @@ Deno.serve(async (req) => {
         where: clip(part?.where, 300),
       };
       if (!partInfo.title) return json({ error: 'bad_file' }, 400);
-      prompt = promptPart(partInfo); schema = SCHEMA_PART;
+      prompt = promptPart(partInfo, pics.length > 0); schema = SCHEMA_PART;
     }
-    if (typeof file !== 'string' || !TYPES.includes(mime)) return json({ error: 'bad_file' }, 400);
-    if (file.length > Math.ceil(MAX_BYTES / 3) * 4 + 8) return json({ error: 'too_big' }, 413);
+    if (!pics.length) {
+      if (typeof file !== 'string' || !TYPES.includes(mime)) return json({ error: 'bad_file' }, 400);
+      if (file.length > Math.ceil(MAX_BYTES / 3) * 4 + 8) return json({ error: 'too_big' }, 413);
+    }
+    const media = pics.length
+      ? pics.map((x: any) => ({ inline_data: { mime_type: x.mime, data: x.data } }))
+      : [{ inline_data: { mime_type: mime, data: file } }];
 
     // Try the chosen model first. If Google says a model is overloaded (503/500/429) or retired (404),
     // move on to the next one; after a full round, wait a little and try the round again while time is left.
@@ -237,7 +258,7 @@ Deno.serve(async (req) => {
       Deno.env.get('GEMINI_MODEL'), 'gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.5-flash-lite', 'gemini-flash-lite-latest',
     ].filter(Boolean))] as string[];
     const body = JSON.stringify({
-      contents: [{ parts: [{ inline_data: { mime_type: mime, data: file } }, { text: prompt }] }],
+      contents: [{ parts: [...media, { text: prompt }] }],
       generationConfig: {
         responseMimeType: 'application/json',
         responseSchema: schema,
