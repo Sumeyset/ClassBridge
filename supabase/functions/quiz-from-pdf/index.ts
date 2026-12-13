@@ -22,7 +22,7 @@ const MAX_BYTES = 12 * 1024 * 1024; // the file itself, before base64
 const TYPES = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'];
 
 // The page checks this number: if the deployed function is older than the page, it says "update the function".
-const VERSION = 9;
+const VERSION = 10;
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
@@ -33,6 +33,8 @@ const QUESTION_RULES = `- Keep each question's wording. Drop numbering like "1."
   For a gap, keep the gap in the question as "____".
 - If the file has an answer key, use it and set "guessed" to false.
   If it has none, work out the right answer yourself and set "guessed" to true.
+- Questions answered in one or more full sentences (e.g. "Why did Tom leave? Answer in your own words."):
+  kind "open", and "acc" = a short model answer. Do not use "open" for gaps or one-word answers.
 - Skip examples that are already answered.`;
 
 const PROMPT_QUIZ = `You turn an English-lesson worksheet into quiz questions for a class website.
@@ -61,7 +63,7 @@ const QUESTIONS = {
     type: 'OBJECT',
     properties: {
       q: { type: 'STRING' },
-      kind: { type: 'STRING', enum: ['mc', 'short'] },
+      kind: { type: 'STRING', enum: ['mc', 'short', 'open'] },
       opts: { type: 'ARRAY', items: { type: 'STRING' } },
       ans: { type: 'INTEGER' },
       acc: { type: 'STRING' },
@@ -166,6 +168,8 @@ make each option a short description of its picture (e.g. "A: a room with a bed 
 Matching tasks (e.g. match speakers 1-5 to statements A-F): one "mc" question per item, with the letters and texts as options.
 True/False tasks: one "mc" question per statement with options "True", "False" (and "Not Given" if used).
 For a reading part, "text" must hold the whole reading text, word for word: never leave it empty.
+"text" is ONLY the reading passage itself. Never put questions, tasks, options or instructions into "text":
+every question about the text (multiple choice, true/false, gaps, matching, open questions) goes into "questions", one per item.
 Questions:
 ${QUESTION_RULES}${pageText ? `
 
@@ -259,7 +263,7 @@ const SCHEMA_GRADE = {
 const clip = (value: unknown, max: number) => String(value ?? '').trim().slice(0, max);
 
 // Never trust the model's output shape: tidy it into what the editor expects.
-function tidyQuestions(list: unknown, max: number) {
+function tidyQuestions(list: unknown, max: number, open = true) {
   return (Array.isArray(list) ? list : []).slice(0, max).flatMap((item: any) => {
     const q = clip(item?.q, 1000);
     if (!q) return [];
@@ -269,13 +273,14 @@ function tidyQuestions(list: unknown, max: number) {
       const valid = Number.isInteger(item?.ans) && item.ans >= 0 && item.ans < opts.length;
       return [{ q, kind: 'mc', opts, ans: valid ? item.ans : 0, acc: '', guess: guess || !valid }];
     }
-    const acc = clip(item?.acc, 500);
+    const acc = clip(item?.acc, item?.kind === 'open' ? 1500 : 500);
+    if (item?.kind === 'open' && open) return [{ q, kind: 'open', opts: ['', ''], ans: 0, acc, guess: false }];
     return [{ q, kind: 'short', opts: ['', ''], ans: 0, acc, guess: guess || !acc }];
   });
 }
 
 function tidyQuiz(raw: any) {
-  return { title: clip(raw?.title, 120), questions: tidyQuestions(raw?.questions, 100) };
+  return { title: clip(raw?.title, 120), questions: tidyQuestions(raw?.questions, 100, false) };
 }
 
 const TYPES_PART = ['reading', 'listening', 'quiz', 'writing'];

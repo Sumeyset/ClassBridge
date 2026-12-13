@@ -216,7 +216,9 @@ begin
   if v_n > 0 and v_data->>'type' in ('quiz','reading','listening','exam') then
     for v_q in select * from jsonb_array_elements(v_data->'questions') loop
       v_given := p_rec->'answers'->v_i;
-      if v_q->>'kind' = 'mc' then
+      if v_q->>'kind' = 'open' then
+        v_n := v_n - 1; -- open questions are checked by the teacher, not marked here
+      elsif v_q->>'kind' = 'mc' then
         if jsonb_typeof(v_given) = 'number' and (v_given)::int = (v_q->>'ans')::int then v_score := v_score + 1; end if;
       elsif public.norm_answer(v_given #>> '{}') <> '' and exists (
         select 1 from unnest(string_to_array(coalesce(v_q->>'acc',''), '|')) a
