@@ -129,7 +129,7 @@ type:'Type',title:'Title',instr:'Instructions for students',text:'Reading text',
 audio:'Audio or video file (MP3, WAV, MP4)',audioLink:'…or a link to the recording (YouTube, Google Drive, etc.)',url:'Link address',uploading:'Uploading…',uploaded:'File ready',uploadFail:'This file could not be uploaded:',removeFile:'Remove file',
 questions:'Questions',addQ:'Add question',mc:'Multiple choice',short:'Short answer',qText:'Question',opt:'Option',addOpt:'Add option',correct:'Correct answer',accepts:'Accepted answers (separate with | )',
 visible:'Visible to students',draft:'Draft',save:'Save',cancel:'Cancel',del:'Delete',edit:'Edit',back:'Back',up:'Move up',down:'Move down',confirmDel:'Delete this material? Students’ answers to it are deleted too.',yesDel:'Yes, delete',
-needTitle:'Please add a title.',needQ:'Every question needs text, and multiple-choice questions need at least two options.',needUrl:'Links must start with https://',
+needTitle:'Please add a title.',needQ:'Every question needs text, multiple-choice questions need at least two options, and short-answer questions need the correct answer.',checkQ:'Check question {n}.',needUrl:'Links must start with https://',
 saved:'Saved',saving:'Saving…',saveFail:'Could not save. Please try again.',
 hello:'Hello, {n}',tasksDone:'{a} of {b} tasks done',yourName:'Your full name',code:'Class code',enter:'Enter the class',badCode:'That class code is not right. Ask your teacher.',needName:'Please write your name.',noCodeYet:'Your teacher has not set a class code yet.',
 welcomeTitle:'Join your English class',welcomeText:'Write your name and the class code your teacher gave you. You only do this once.',
@@ -167,7 +167,7 @@ type:'Növ',title:'Başlıq',instr:'Şagirdlər üçün təlimat',text:'Oxu mət
 audio:'Audio və ya video fayl (MP3, WAV, MP4)',audioLink:'…və ya yazının keçidi (YouTube, Google Drive və s.)',url:'Keçidin ünvanı',uploading:'Yüklənir…',uploaded:'Fayl hazırdır',uploadFail:'Bu faylı yükləmək mümkün olmadı:',removeFile:'Faylı sil',
 questions:'Suallar',addQ:'Sual əlavə et',mc:'Çoxseçimli',short:'Qısa cavab',qText:'Sual',opt:'Variant',addOpt:'Variant əlavə et',correct:'Düzgün cavab',accepts:'Qəbul olunan cavablar ( | ilə ayırın)',
 visible:'Şagirdlərə görünür',draft:'Qaralama',save:'Yadda saxla',cancel:'Ləğv et',del:'Sil',edit:'Redaktə et',back:'Geri',up:'Yuxarı',down:'Aşağı',confirmDel:'Bu material silinsin? Şagirdlərin ona verdiyi cavablar da silinəcək.',yesDel:'Bəli, sil',
-needTitle:'Zəhmət olmasa başlıq yazın.',needQ:'Hər sualın mətni olmalıdır, çoxseçimli suallarda isə ən azı iki variant olmalıdır.',needUrl:'Keçid https:// ilə başlamalıdır',
+needTitle:'Zəhmət olmasa başlıq yazın.',needQ:'Hər sualın mətni olmalıdır, çoxseçimli suallarda ən azı iki variant, qısa cavablı suallarda isə düzgün cavab olmalıdır.',checkQ:'{n} nömrəli suala baxın.',needUrl:'Keçid https:// ilə başlamalıdır',
 saved:'Yadda saxlanıldı',saving:'Yadda saxlanılır…',saveFail:'Yadda saxlamaq mümkün olmadı. Yenidən cəhd edin.',
 hello:'Salam, {n}',tasksDone:'{b} tapşırıqdan {a} tamamlandı',yourName:'Adınız və soyadınız',code:'Sinif kodu',enter:'Sinfə daxil ol',badCode:'Sinif kodu düzgün deyil. Müəlliminizdən soruşun.',needName:'Zəhmət olmasa adınızı yazın.',noCodeYet:'Müəlliminiz hələ sinif kodu təyin etməyib.',
 welcomeTitle:'İngilis dili sinfinizə qoşulun',welcomeText:'Adınızı və müəlliminizin verdiyi sinif kodunu yazın. Bunu yalnız bir dəfə edirsiniz.',
@@ -700,7 +700,7 @@ async function aiCall(b64,mime,mode,extra){
 }
 function aiShow(msg,r){if(!msg||r.data)return;msg.className='small err';msg.textContent=t(r.key)+(r.info||'')}
 // Is the deployed function as new as this page? Checked once (no AI used). Shows the reason in msg if not.
-const FN_V=11;
+const FN_V=12;
 async function aiCheck(msg){
   if(S.fnOk)return true;
   const r=await aiCall(null,null,'ping',{});
@@ -764,8 +764,14 @@ function scaleTo(c,x,y,w,h,max=2000){const k=Math.min(1,max/Math.max(w,h)),o=doc
 // Cuts the pictures the AI found (box = [ymin,xmin,ymax,xmax] on a 0-1000 scale) out of a page and saves them.
 async function cropPictures(found,pageBlobs){
   const urls=[];
+  // boxes of pictures one above the other often overlap a little: split them in the middle
+  found=found.map(f=>({img:f.img,box:[...f.box]}));
+  for(const a of found)for(const b of found){if(a===b||a.img!==b.img)continue;const[ay0,ax0,ay1,ax1]=a.box,[by0,bx0,by1,bx1]=b.box;
+    const sideBySide=Math.min(ax1,bx1)-Math.max(ax0,bx0)<20;
+    if(!sideBySide&&ay0<by0&&ay1>by0){const mid=Math.round((ay1+by0)/2);a.box[2]=mid;b.box[0]=mid}
+    if(sideBySide&&ax0<bx0&&ax1>bx0&&Math.min(ay1,by1)>Math.max(ay0,by0)){const mid=Math.round((ax1+bx0)/2);a.box[3]=mid;b.box[1]=mid}}
   for(const f of found){const b=pageBlobs[f.img-1];if(!b)continue;
-    try{const bmp=await createImageBitmap(b),[y0,x0,y1,x1]=f.box,W=bmp.width,H=bmp.height,pad=0.01;
+    try{const bmp=await createImageBitmap(b),[y0,x0,y1,x1]=f.box,W=bmp.width,H=bmp.height,pad=0;
       const x=Math.max(0,(x0/1000-pad)*W),y=Math.max(0,(y0/1000-pad)*H),w=Math.min(W,(x1/1000+pad)*W)-x,h=Math.min(H,(y1/1000+pad)*H)-y;
       const c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;c.getContext('2d').drawImage(bmp,0,0);
       const o=scaleTo(c,x,y,w,h,1200),blob=await new Promise(ok=>o.toBlob(ok,'image/jpeg',0.85));c.width=c.height=o.width=o.height=0;
@@ -798,10 +804,10 @@ async function examRead(file,msg,btn,inp){
       const p=parts[i],own=(p.pages||[]).filter(n=>n>=1&&n<=pics.length),want=p.type==='writing'?0:(+p.count||0);
       const empty={type:p.type,title:p.title,instr:'',text:'',prompt:'',minWords:0,questions:[]};
       const info={type:p.type,title:p.title,where:p.where,count:want};
-      // Try 1: this part's pages, plus the page before and after (the AI's page numbers can be a page off), the answer key,
-      // and the PDF's own text of those pages. Try 2, if something is missing: the whole PDF.
+      // Try 1: this part's pages, the answer key, and the PDF's own text of those pages. Try 2, if something is missing: the whole PDF.
       const tries=[];
-      if(own.length){const wide=[...new Set([Math.min(...own)-1,...own,Math.max(...own)+1])].filter(n=>n>=1&&n<=pics.length&&(own.includes(n)||!key.includes(n))).sort((a,b)=>a-b).slice(0,12);
+      // only the part's own pages: a neighbouring page can confuse the AI (e.g. empty writing lines on the next page)
+      if(own.length){const wide=[...own].sort((a,b)=>a-b).slice(0,12);
         const pageText=wide.map(n=>(pics.texts||[])[n-1]?`--- page ${n} ---\n${pics.texts[n-1]}`:'').filter(Boolean).join('\n\n').slice(0,60000);
         const sent=[...wide,...key.filter(n=>!wide.includes(n))].slice(0,15);
         tries.push({b64:null,sent,extra:{images:await Promise.all(sent.map(async n=>({mime:'image/jpeg',data:await picB64(n)}))),pageText}})}
@@ -826,6 +832,8 @@ async function examRead(file,msg,btn,inp){
       }
       if(!best||!score(best)){out[i]={...empty,failed:true};return}
       out[i]={...best,title:best.title||p.title,type:best.type||p.type};
+      // no answer key in the file: every answer is the AI's own, whatever it says
+      if(!key.length)out[i].questions=(out[i].questions||[]).map(q=>isOpen(q)?q:{...q,guess:true});
       // writing pictures: cut out of the page, so students see them next to the writing box
       if(out[i].type==='writing'&&(best.pictures||[]).length&&best.sent){f.say('examPics');out[i].pageUrls=await cropPictures(best.pictures,best.sent.map(n=>pics[n-1]))}
       const n=(best.questions||[]).length;
@@ -905,7 +913,8 @@ async function saveEdit(){
   const srcQ=ex?(d.questions||[]).filter(q=>secs[q.sec|0]&&secs[q.sec|0].kind!=='writing').map((q,i)=>[q,i]).sort((a,b)=>(a[0].sec|0)-(b[0].sec|0)||a[1]-b[1]).map(x=>x[0]):(d.questions||[]);
   const qs=['quiz','reading','listening','exam'].includes(d.type)?srcQ.map(q=>{const o=q.kind==='mc'?{q:q.q.trim(),kind:'mc',opts:q.opts.map(o=>o.trim()),ans:q.ans||0}:{q:q.q.trim(),kind:ex&&isOpen(q)?'open':'short',acc:String(q.acc||'').trim()};
     if(ex){o.sec=q.sec|0;const no=String(q.no||'').trim().slice(0,12),ctx=String(q.ctx||'').trim().slice(0,5000);if(no)o.no=no;if(ctx)o.ctx=ctx}return o}):[];
-  if(qs.some(q=>!q.q||(q.kind==='mc'&&q.opts.filter(Boolean).length<2)||(q.kind==='short'&&!q.acc)))return er.textContent=t('needQ');
+  {const bad=qs.findIndex(q=>!q.q||(q.kind==='mc'&&q.opts.filter(Boolean).length<2)||(q.kind==='short'&&!q.acc));
+   if(bad>=0)return er.textContent=t('needQ')+' '+t('checkQ',{n:qs[bad].no||bad+1})}
   qs.forEach(q=>{if(q.kind==='mc'){const keep=q.opts.map((o,j)=>[o,j]).filter(x=>x[0]);const na=keep.findIndex(x=>x[1]===q.ans);q.opts=keep.map(x=>x[0]);q.ans=na<0?0:na}});
   const out={type:d.type,title:d.title.trim(),instr:String(d.instr||'').trim(),visible:!!d.visible,questions:qs,
     text:d.type==='reading'?String(d.text||''):'',prompt:d.type==='writing'?String(d.prompt||''):'',minWords:d.type==='writing'&&+d.minWords>0?+d.minWords:0,

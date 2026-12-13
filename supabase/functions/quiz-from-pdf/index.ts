@@ -22,7 +22,36 @@ const MAX_BYTES = 12 * 1024 * 1024; // the file itself, before base64
 const TYPES = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'];
 
 // The page checks this number: if the deployed function is older than the page, it says "update the function".
-const VERSION = 11;
+const VERSION = 12;
+
+// Models tried in order. Google retires old ones for new keys (gemini-2.5-* answer "no longer available"),
+// and on the free tier each has its own small daily limit, so there are several.
+const MODELS = [
+  'gemini-3-flash-preview', 'gemini-3.5-flash', 'gemini-3.6-flash', 'gemini-flash-latest',
+  'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-2.5-flash',
+];
+
+// A model that gets stuck writes the same few characters over and over (e.g. "_ _ _ _"). Where that starts,
+// the rest is junk: cut it off.
+const STUCK = /(.{1,12}?)\1{24,}/s;
+const unstick = (v: unknown) => typeof v === 'string' ? v.replace(new RegExp(STUCK.source + '[\\s\\S]*$', 's'), '').trim() : v;
+// An answer cut off because the model got stuck: keep what came before, close the JSON and use that.
+function salvage(raw: string): unknown {
+  let at = raw.search(STUCK);
+  if (at < 0) at = raw.length; // cut off by the length limit while still writing: keep it all
+  const cut = raw.slice(0, at).replace(/\\u?[0-9a-fA-F]{0,3}$/, '').replace(/\\+$/, '').replace(/\s+$/, '');
+  for (const end of ['"}', '"}]}', '"}]', '}', ']}', '"]}']) {
+    try { return JSON.parse(cut + end); } catch { /* try the next ending */ }
+  }
+  return null;
+}
+function unstickAll(x: any) {
+  if (!x || typeof x !== 'object') return x;
+  for (const k of ['text', 'prompt', 'instr']) if (k in x) x[k] = unstick(x[k]);
+  if (Array.isArray(x.questions)) for (const q of x.questions) if (q && typeof q === 'object') { q.text = unstick(q.text); q.q = unstick(q.q); }
+  if (Array.isArray(x.sections)) x.sections.forEach(unstickAll);
+  return x;
+}
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
@@ -43,6 +72,9 @@ const QUESTION_RULES = `- "no": the question's number exactly as printed (e.g. "
   If it has none, work out the right answer yourself and set "guessed" to true.
 - Questions answered in one or more full sentences (e.g. "Why did Tom leave? Answer in your own words."):
   kind "open", and "acc" = a short model answer. Do not use "open" for gaps or one-word answers.
+- If a choice question's options are missing on the page (e.g. cut off by the scan), make the options yourself in the
+  same style as the exam's other questions (e.g. "1, 2", "2, 3", "1, 4", "3, 4", "2, 4") and set "guessed" to true.
+- Empty answer lines (rows of "____" for students to write on) are not text: never copy them.
 - Skip examples that are already answered.`;
 
 const PROMPT_QUIZ = `You turn an English-lesson worksheet into quiz questions for a class website.
@@ -79,7 +111,7 @@ const QUESTIONS = {
       acc: { type: 'STRING' },
       guessed: { type: 'BOOLEAN' },
     },
-    required: ['q', 'kind'],
+    required: ['no', 'q', 'kind', 'opts', 'ans', 'acc', 'guessed'],
   },
 };
 
@@ -205,7 +237,15 @@ and options exactly. Its line order can be mixed up, and it lacks anything that 
 ${pageText}
 =====` : ''}`;
 
-const SCHEMA_PART = SCHEMA_EXAM.properties.sections.items;
+// The questions come before the long reading text: if a model gets stuck while copying the text,
+// the questions are already written and the text can be cut off where it went wrong (see salvage).
+const PART_ORDER = ['type', 'title', 'instr', 'audioLink', 'minWords', 'prompt', 'pictures', 'questions', 'text'];
+const SCHEMA_PART = {
+  type: 'OBJECT',
+  properties: Object.fromEntries(PART_ORDER.map((k) => [k, (SCHEMA_EXAM.properties.sections.items.properties as any)[k]])),
+  propertyOrdering: PART_ORDER,
+  required: ['type', 'title', 'questions'],
+};
 
 const PROMPT_ANSWERS = (part: { type: string; title: string }, boxes: string) => `You are given the pages of one part of an English exam
 ("${part.title}", ${part.type}), and maybe the exam's answer key. Students see these pages as pictures and answer in numbered boxes.
@@ -289,14 +329,21 @@ const SCHEMA_GRADE = {
 const clip = (value: unknown, max: number) => String(value ?? '').trim().slice(0, max);
 
 // Never trust the model's output shape: tidy it into what the editor expects.
+// "Choose the correct variant. 1. an ugly bird 2. an oil field" -> each numbered item on its own line
+function listLines(q: string) {
+  if (/\n\s*1\s*[.)]/.test(q) || !/(^|\s)1\s*[.)]\s.*\s2\s*[.)]\s/s.test(q)) return q;
+  return q.replace(/\s+(?=[1-9]\s*[.)]\s)/g, '\n');
+}
+
 function tidyQuestions(list: unknown, max: number, open = true) {
   return (Array.isArray(list) ? list : []).slice(0, max).flatMap((item: any) => {
-    const q = clip(item?.q, 1500);
+    const q = listLines(clip(item?.q, 1500));
     if (!q) return [];
     const extra = { ...(clip(item?.no, 12) ? { no: clip(item?.no, 12).replace(/[.)]+$/, '') } : {}), ...(clip(item?.text, 5000) ? { ctx: clip(item?.text, 5000) } : {}) };
     const guess = item?.guessed !== false;
     const opts = (Array.isArray(item?.opts) ? item.opts : []).map((o: unknown) => clip(o, 300)).filter(Boolean).slice(0, 6);
-    if (item?.kind === 'mc' && opts.length >= 2) {
+    // a "short" question that came with options and an answer is really multiple choice
+    if ((item?.kind === 'mc' || (item?.kind === 'short' && !clip(item?.acc, 10))) && opts.length >= 2) {
       const valid = Number.isInteger(item?.ans) && item.ans >= 0 && item.ans < opts.length;
       return [{ q, kind: 'mc', opts, ans: valid ? item.ans : 0, acc: '', guess: guess || !valid, ...extra }];
     }
@@ -321,8 +368,31 @@ function tidyLink(v: unknown) {
   try { const x = new URL(u); return x.hostname.includes('.') ? x.href : ''; } catch { return ''; }
 }
 
+// Models copying a reading text often do not stop at its end and copy the questions (and more pages) too.
+// The questions are known, so the text ends where the first of them begins.
+function passageOnly(text: string, questions: any[]) {
+  let end = text.length;
+  const marks: RegExp[] = [/\n\s*(?:\*\*)?\s*\d{1,3}\s*[.)]\s*(?:Choose|Complete|Which|What|Why|Who|Where|When|How|Decide|Answer|Read|Find|Match|Fill|Write|Put)/i, /\n\s*A\)\s/];
+  for (const q of questions.slice(0, 3)) {
+    const no = String(q?.no ?? '').replace(/[.)]$/, '');
+    if (no) marks.push(new RegExp('\\n\\s*' + no.replace('.', '\\.') + '\\s*[.)]\\s'));
+    const start = String(q?.q ?? '').split('\n')[0].trim().slice(0, 40);
+    if (start.length >= 15) { const k = text.indexOf(start); if (k > 0) end = Math.min(end, k); }
+  }
+  for (const m of marks) { const k = text.search(m); if (k > 0) end = Math.min(end, k); }
+  return text.slice(0, end).replace(/\s+$/, '');
+}
+
 function tidyPart(part: any, i: number, fallbackType = 'quiz') {
   const type = TYPES_PART.includes(part?.type) ? part.type : fallbackType;
+  if (part && typeof part.text === 'string' && Array.isArray(part.questions)) part.text = passageOnly(part.text, part.questions);
+  // a writing task often comes back as "26. Look at the pictures…", and the same sentence again as the instructions
+  const noNum = (v: unknown) => String(v ?? '').replace(/^\s*\d{1,3}\s*[.)]\s*/, '');
+  if (part && type === 'writing') {
+    part.prompt = noNum(part.prompt); part.instr = noNum(part.instr);
+    const a = part.instr.replace(/\W+/g, ' ').trim().toLowerCase(), b = part.prompt.replace(/\W+/g, ' ').trim().toLowerCase();
+    if (a && b && (b.includes(a) || a.includes(b))) { if (a.length > b.length) part.prompt = part.instr; part.instr = ''; }
+  }
   return {
     type,
     title: clip(part?.title, 120) || `Part ${i + 1}`,
@@ -418,7 +488,9 @@ Deno.serve(async (req) => {
     let prompt = PROMPT_QUIZ, schema: unknown = SCHEMA_QUIZ;
     let partInfo = { type: 'quiz', title: '', where: '', count: 0, found: 0 };
     if (exam) { prompt = PROMPT_EXAM; schema = SCHEMA_EXAM; }
-    if (mode === 'outline') { prompt = PROMPT_OUTLINE + (pics.length ? '\nThe exam is given as one picture per page, in order: picture 1 is page 1.' : ''); schema = SCHEMA_OUTLINE; }
+    if (mode === 'outline') { prompt = PROMPT_OUTLINE + (pics.length ? `
+The exam is given as one picture per page, in order. In "pages" and "keyPages", a page is the position of its picture:
+1 = the first picture, 2 = the second, and so on. Ignore the page numbers printed on the pages.` : ''); schema = SCHEMA_OUTLINE; }
     if (mode === 'answers') {
       partInfo = { type: TYPES_PART.includes(part?.type) ? part.type : 'quiz', title: clip(part?.title, 120), where: '', count: 0, found: 0 };
       if (!pics.length) return json({ error: 'bad_file' }, 400);
@@ -451,23 +523,25 @@ Deno.serve(async (req) => {
 
     // Try the chosen model first. If Google says a model is overloaded (503/500/429) or retired (404),
     // move on to the next one; after a full round, wait a little and try the round again while time is left.
+    // GEMINI_MODEL (optional): one model, or several separated by commas, tried before the built-in list.
     const models = [...new Set([
-      Deno.env.get('GEMINI_MODEL'), 'gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.5-flash-lite', 'gemini-flash-lite-latest',
+      ...(Deno.env.get('GEMINI_MODEL') ?? '').split(',').map((m) => m.trim()), ...MODELS,
     ].filter(Boolean))] as string[];
     const body = JSON.stringify({
       contents: [{ parts: [...media, { text: prompt }] }],
       generationConfig: {
         responseMimeType: 'application/json',
         responseSchema: schema,
-        temperature: 0.2,
-        maxOutputTokens: 65536,
+        // no temperature: Gemini 3 models start repeating themselves when it is set below the default
+        // room for the model's thinking + the answer; a model stuck repeating itself stops here instead of running for minutes
+        maxOutputTokens: mode === 'outline' ? 12000 : mode === 'part' ? 16000 : mode === 'exam' ? 32000 : 12000,
       },
     });
     // Supabase stops a function after about 150 seconds: answer clearly before that.
     const started = Date.now();
     const stop = new AbortController();
     const timer = setTimeout(() => stop.abort(), 140_000);
-    let out: any = null, busy = false;
+    let out: any = null, busy = false, used = '';
     try {
       for (let round = 0; round < 3 && !out; round++) {
         if (round) {
@@ -482,7 +556,7 @@ Deno.serve(async (req) => {
             body,
             signal: stop.signal,
           });
-          if (res.ok) { out = await res.json(); break; }
+          if (res.ok) { out = await res.json(); used = model; break; }
           const err = (await res.text()).slice(0, 500);
           console.error('Gemini', model, res.status, err);
           if (res.status === 404) continue; // model not available
@@ -511,14 +585,22 @@ Deno.serve(async (req) => {
     try {
       parsed = JSON.parse(text.replace(/^\s*```(?:json)?\s*|\s*```\s*$/g, ''));
     } catch {
-      if (finish === 'MAX_TOKENS') return json({ error: 'too_long' }, 422);
+      parsed = salvage(text);
+      if (parsed) console.error('salvaged a stuck answer', used, text.length);
+    }
+    if (!parsed) {
+      if (finish === 'MAX_TOKENS') {
+        console.error('too_long', used, text.length, out?.usageMetadata ? JSON.stringify(out.usageMetadata) : '', text.slice(-400));
+        return json({ error: 'too_long', detail: used }, 422);
+      }
       return json({ error: 'ai_failed', detail: `unreadable answer (${finish || 'no text'})` }, 502);
     }
+    parsed = unstickAll(parsed);
 
-    if (mode === 'outline') return json({ ...tidyOutline(parsed), v: VERSION });
-    if (mode === 'answers') return json({ ...tidyAnswers(parsed), v: VERSION });
-    if (mode === 'grade') return json({ ...tidyGrade(parsed), v: VERSION });
-    if (mode === 'part') return json({ ...tidyPart(parsed, 0, partInfo.type), v: VERSION });
+    if (mode === 'outline') return json({ ...tidyOutline(parsed), v: VERSION, m: used });
+    if (mode === 'answers') return json({ ...tidyAnswers(parsed), v: VERSION, m: used });
+    if (mode === 'grade') return json({ ...tidyGrade(parsed), v: VERSION, m: used });
+    if (mode === 'part') return json({ ...tidyPart(parsed, 0, partInfo.type), v: VERSION, m: used });
     return json(exam ? tidyExam(parsed) : tidyQuiz(parsed));
   } catch (error) {
     console.error(error);

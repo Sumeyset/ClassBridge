@@ -32,6 +32,7 @@ Setup, one time:
 2. In Supabase, open **Edge Functions** → **Deploy a new function** → **Via Editor**. Name it `quiz-from-pdf`, replace the example code with everything in `supabase/functions/quiz-from-pdf/index.ts`, and press **Deploy**.
 3. Open the function → **Details**, turn **off** "Verify JWT" (also called "Enforce JWT verification") and save. New Supabase projects sign logins in a way that check rejects, which shows up as "Could not read that file". The function checks for itself that the caller is the signed-in teacher.
 4. In **Edge Functions → Secrets**, add `GEMINI_API_KEY` with your key. Never put this key in `index.html`.
+   The function picks the Gemini model itself and moves on to the next one when a model is busy or has used up its free daily limit (on a free key each model allows only some requests a day). You don't need a `GEMINI_MODEL` secret; if you added one with an old model such as `gemini-2.5-flash`, delete it: Google no longer gives that model to new keys.
 5. Run all of `setup.sql` again in **SQL Editor** so exams are marked. It keeps your materials, students and results.
 
 Only the signed-in teacher can use the function, so students cannot use up your AI allowance.
