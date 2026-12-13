@@ -143,7 +143,10 @@ examBtn:'Upload mock exam',examHint:'AI reads the whole exam (reading, listening
 exam:'Exam',part:'Part {n}',partType:'Part type',grammar:'Grammar / vocabulary',addPart:'Add part',rmPart:'Delete part',partTitle:'Part title',timeLimit:'Time limit in minutes (0 = no limit)',
 rePdf:'Read the exam PDF with AI',rePdfHint:'Pick the exam PDF or a photo. AI reads it and fills in the parts below. You check it, then save.',replaceQ:'Replace all parts of this exam with what the AI reads from the file?',yesReplace:'Yes, replace',needPrompt:'Every writing part needs a writing task.',
 examIntro:'{p} parts · {q} questions',examTimeNote:'You have {m} minutes. The timer starts when you press Start and keeps running if you close the page.',startExam:'Start the exam',timeLeft:'Time left',timeUp:'Time is up. Your answers were sent.',emptyLeft:'{n} answers are still empty. Submit anyway?',yesSubmit:'Yes, submit',
-pdfReach:'Could not reach the PDF reader. Check that the quiz-from-pdf function is deployed in Supabase and that “Verify JWT” is turned off for it.',pdfAuth:'The PDF reader refused the request. In Supabase open Edge Functions → quiz-from-pdf → Details, turn off “Verify JWT” and save.',pdfKey:'Google refused the Gemini API key. Check GEMINI_API_KEY in Supabase → Edge Functions → Secrets.',pdfSlow:'The AI took too long. Split the PDF into smaller files and try again.',pdfLong:'The exam is too long to read in one go. Split the PDF into two files and upload each one.',pdfBlocked:'The AI stopped part-way. It sometimes refuses to copy long published texts. Try again, or split the PDF.'},
+pdfReach:'Could not reach the PDF reader. Check that the quiz-from-pdf function is deployed in Supabase and that “Verify JWT” is turned off for it.',pdfAuth:'The PDF reader refused the request. In Supabase open Edge Functions → quiz-from-pdf → Details, turn off “Verify JWT” and save.',pdfKey:'Google refused the Gemini API key. Check GEMINI_API_KEY in Supabase → Edge Functions → Secrets.',pdfSlow:'The AI took too long. Split the PDF into smaller files and try again.',pdfLong:'The exam is too long to read in one go. Split the PDF into two files and upload each one.',pdfBlocked:'The AI stopped part-way. It sometimes refuses to copy long published texts. Try again, or split the PDF.',
+classes:'Classes',cls:'Class',allClasses:'All classes',className:'Class name',newClass:'New class',editClass:'Edit class',saveClass:'Save class',classHelp:'Each class has its own code. Students type the code of their class once, and only see the materials you give that class.',
+noClasses:'No classes yet. Add your first class under Class settings.',needClassName:'Please give the class a name.',codeUsed:'Another class already uses this code.',delClass:'Delete class',delClassQ:'Delete this class? Its students and all their answers are deleted. Your materials stay.',
+forClasses:'Classes that get this material',needClass:'Choose at least one class.',noClass:'No class',inClass:'Class: {c}',changeClass:'Join another class',nStudents:'{n} students'},
 az:{app:'ClassBridge',loading:'Yüklənir…',notConfigured:'Sayt hələ verilənlər bazasına qoşulmayıb. Quraşdırma bələdçisinə baxın (4-cü addım).',teacherLink:'Müəllim girişi',tLogin:'Müəllim girişi',email:'E-poçt',password:'Şifrə',signIn:'Daxil ol',signOut:'Çıxış',badLogin:'E-poçt və ya şifrə düzgün deyil.',notTeacher:'Bu hesab bu sinfin müəllimi deyil.',refresh:'Yenilə',removeStudent:'Bu şagirdi sil',removeStudentQ:'Bu şagird və onun bütün cavabları silinsin?',yesRemove:'Bəli, sil',already:'Bu tapşırığı artıq göndərmisiniz.',lostStudent:'Sinifdəki yerinizi tapa bilmədik. Adınızı və sinif kodunu yenidən yazın.',noaccess:'Səhifə yadda saxlanmış məlumatlara qoşula bilmədi. İnterneti yoxlayın və səhifəni yenidən açın.',slow:'Hələ qoşulur… məlumatların gəlməsi bir az çəkə bilər.',
 materials:'Materiallar',results:'Nəticələr',settings:'Sinif ayarları',studentView:'Şagird görünüşü',teacherView:'Müəllim görünüşü',preview:'Önizləmə: şagirdlər səhifəni belə görür. Cavablar yadda saxlanmır.',
 quiz:'Test',reading:'Oxu',writing:'Yazı',listening:'Dinləmə',link:'Keçid',
@@ -171,7 +174,10 @@ examBtn:'Sınaq imtahanı yüklə',examHint:'Süni intellekt bütöv imtahanı (
 exam:'İmtahan',part:'Hissə {n}',partType:'Hissənin növü',grammar:'Qrammatika / lüğət',addPart:'Hissə əlavə et',rmPart:'Hissəni sil',partTitle:'Hissənin adı',timeLimit:'Vaxt limiti, dəqiqə (0 = limitsiz)',
 rePdf:'İmtahan PDF-ini süni intellektlə oxu',rePdfHint:'İmtahanın PDF-ini və ya şəklini seçin. Süni intellekt onu oxuyur və aşağıdakı hissələri doldurur. Siz yoxlayıb yadda saxlayırsınız.',replaceQ:'Bu imtahanın bütün hissələri süni intellektin fayldan oxuduqları ilə əvəz olunsun?',yesReplace:'Bəli, əvəz et',needPrompt:'Hər yazı hissəsində yazı tapşırığı olmalıdır.',
 examIntro:'{p} hissə · {q} sual',examTimeNote:'{m} dəqiqəniz var. Vaxt Başla düyməsini basanda başlayır və səhifəni bağlasanız da dayanmır.',startExam:'İmtahana başla',timeLeft:'Qalan vaxt',timeUp:'Vaxt bitdi. Cavablarınız göndərildi.',emptyLeft:'{n} cavab hələ boşdur. Yenə də göndərilsin?',yesSubmit:'Bəli, göndər',
-pdfReach:'PDF oxuyucuya qoşulmaq alınmadı. Supabase-də quiz-from-pdf funksiyasının yerləşdirildiyini və onun üçün “Verify JWT” seçiminin söndürüldüyünü yoxlayın.',pdfAuth:'PDF oxuyucu sorğunu rədd etdi. Supabase-də Edge Functions → quiz-from-pdf → Details bölməsini açın, “Verify JWT” seçimini söndürün və yadda saxlayın.',pdfKey:'Google Gemini API açarını qəbul etmədi. Supabase → Edge Functions → Secrets bölməsində GEMINI_API_KEY-i yoxlayın.',pdfSlow:'Süni intellekt çox gecikdi. PDF-i kiçik fayllara bölüb yenidən cəhd edin.',pdfLong:'İmtahan bir dəfəyə oxumaq üçün çox uzundur. PDF-i iki fayla bölün və hər birini ayrıca yükləyin.',pdfBlocked:'Süni intellekt yarıda dayandı. O, bəzən uzun nəşr olunmuş mətnləri köçürməkdən imtina edir. Yenidən cəhd edin və ya PDF-i bölün.'}
+pdfReach:'PDF oxuyucuya qoşulmaq alınmadı. Supabase-də quiz-from-pdf funksiyasının yerləşdirildiyini və onun üçün “Verify JWT” seçiminin söndürüldüyünü yoxlayın.',pdfAuth:'PDF oxuyucu sorğunu rədd etdi. Supabase-də Edge Functions → quiz-from-pdf → Details bölməsini açın, “Verify JWT” seçimini söndürün və yadda saxlayın.',pdfKey:'Google Gemini API açarını qəbul etmədi. Supabase → Edge Functions → Secrets bölməsində GEMINI_API_KEY-i yoxlayın.',pdfSlow:'Süni intellekt çox gecikdi. PDF-i kiçik fayllara bölüb yenidən cəhd edin.',pdfLong:'İmtahan bir dəfəyə oxumaq üçün çox uzundur. PDF-i iki fayla bölün və hər birini ayrıca yükləyin.',pdfBlocked:'Süni intellekt yarıda dayandı. O, bəzən uzun nəşr olunmuş mətnləri köçürməkdən imtina edir. Yenidən cəhd edin və ya PDF-i bölün.',
+classes:'Siniflər',cls:'Sinif',allClasses:'Bütün siniflər',className:'Sinfin adı',newClass:'Yeni sinif',editClass:'Sinfi dəyiş',saveClass:'Sinfi yadda saxla',classHelp:'Hər sinfin öz kodu var. Şagirdlər öz sinfinin kodunu bir dəfə yazır və yalnız həmin sinfə verdiyiniz materialları görür.',
+noClasses:'Hələ sinif yoxdur. İlk sinfinizi Sinif ayarlarında əlavə edin.',needClassName:'Zəhmət olmasa sinfə ad verin.',codeUsed:'Bu kodu artıq başqa sinif istifadə edir.',delClass:'Sinfi sil',delClassQ:'Bu sinif silinsin? Onun şagirdləri və bütün cavabları silinəcək. Materiallarınız qalır.',
+forClasses:'Bu materialı alan siniflər',needClass:'Ən azı bir sinif seçin.',noClass:'Sinif yoxdur',inClass:'Sinif: {c}',changeClass:'Başqa sinfə qoşul',nStudents:'{n} şagird'}
 };
 const ICON={
 quiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg>',
@@ -183,8 +189,8 @@ exam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2
 const TYPES=['quiz','reading','writing','listening','link','exam'];
 const SECS=['reading','listening','grammar','writing'];
 const hasWriting=m=>(m.sections||[]).some(x=>x.kind==='writing');
-const S={lang:'en',sb:null,ready:false,owner:false,mats:[],me:null,meReady:false,subs:[],plainCode:'',token:null,tab:'materials',view:null,preview:false,pv:{}};
-try{const l=localStorage.getItem('ec-lang');if(l==='az'||l==='en')S.lang=l}catch(e){}
+const S={lang:'en',sb:null,ready:false,owner:false,mats:[],me:null,meReady:false,subs:[],classes:[],cls:'all',token:null,tab:'materials',view:null,preview:false,pv:{}};
+try{const l=localStorage.getItem('ec-lang');if(l==='az'||l==='en')S.lang=l;S.cls=localStorage.getItem('ec-class')||'all'}catch(e){}
 const app=document.getElementById('app'),layer=document.getElementById('layer');
 const t=(k,v)=>{let s=(T[S.lang][k]??T.en[k]??k);if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -195,7 +201,21 @@ const wc=s=>(String(s||'').trim().match(/\S+/g)||[]).length;
 const chip=ty=>`<span class="chip">${ICON[ty]||''}${esc(t(ty))}</span>`;
 const hasQs=m=>['quiz','reading','listening'].includes(m.type)&&(m.questions||[]).length>0;
 function toast(msg){const d=document.createElement('div');d.className='toast';d.textContent=msg;document.body.append(d);setTimeout(()=>d.remove(),2600)}
-const visibleMats=()=>S.mats.filter(m=>m.visible);
+// Teacher: the class picked at the top ('all' = every class).
+const inCls=m=>S.cls==='all'||(m.classIds||[]).includes(S.cls);
+const cMats=()=>S.mats.filter(inCls);
+const cSubs=()=>S.cls==='all'?S.subs:S.subs.filter(s=>s.cls===S.cls);
+const clsName=id=>(S.classes.find(c=>c.id===id)||{}).name||'';
+const defaultClasses=()=>S.cls!=='all'?[S.cls]:S.classes.length===1?[S.classes[0].id]:[];
+const visibleMats=()=>S.mats.filter(m=>m.visible&&(!S.owner||inCls(m)));
+function classBar(){
+  if(!S.classes.length)return`<p class="note">${esc(t('noClasses'))} <button class="ghost" data-tabgo="settings" style="margin-inline-start:8px">${esc(t('settings'))}</button></p>`;
+  return`<div class="row" style="margin-bottom:18px"><label for="clsSel" style="margin:0">${esc(t('cls'))}</label><select id="clsSel" style="width:auto;max-width:100%">${[['all',t('allClasses')],...S.classes.map(c=>[c.id,c.name+' · '+c.code])].map(([v,l])=>`<option value="${esc(v)}" ${v===S.cls?'selected':''}>${esc(l)}</option>`).join('')}</select></div>`;
+}
+function bindClassBar(){
+  const el=document.getElementById('clsSel');if(el)el.onchange=()=>{S.cls=el.value;try{localStorage.setItem('ec-class',S.cls)}catch(e){}render()};
+  app.querySelectorAll('[data-tabgo]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tabgo;S.view=null;render()});
+}
 
 /* ---------- language & chrome ---------- */
 function chrome(){
@@ -285,10 +305,12 @@ function renderHome(me){
   const mats=visibleMats(),ans=me.answers||{},n=mats.filter(m=>ans[m.id]).length;
   const pct=mats.length?Math.round(n/mats.length*100):0;
   app.innerHTML=`${S.preview?`<p class="note">${esc(t('preview'))}</p>`:''}
-  <div class="hero"><div><h1>${esc(t('hello',{n:me.name}))}</h1><p class="mute">${esc(t('tasksDone',{a:n,b:mats.length}))}</p><div class="progress" style="max-width:420px"><i style="width:${pct}%"></i></div></div>
+  <div class="hero"><div><h1>${esc(t('hello',{n:me.name}))}</h1>${me.class?`<p style="font-weight:600;margin-bottom:4px">${esc(t('inClass',{c:me.class}))}</p>`:''}<p class="mute">${esc(t('tasksDone',{a:n,b:mats.length}))}</p><div class="progress" style="max-width:420px"><i style="width:${pct}%"></i></div></div>
   <div class="pic" aria-hidden="true">${heroArt()}</div></div>
   ${mats.length?`<div class="grid">${mats.map(m=>{const[c,l]=statusOf(m,ans[m.id]);return`<button class="card" data-open="${esc(m.id)}">${chip(m.type)}<h3 style="margin-top:10px">${esc(m.title)}</h3>${m.instr?`<p class="mute small">${esc(m.instr.slice(0,120))}${m.instr.length>120?'…':''}</p>`:''}<div class="status ${c}">${esc(l)}</div></button>`}).join('')}</div>`:`<p class="note">${esc(t('noMats'))}</p>`}`;
   app.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{S.view={kind:'do',id:b.dataset.open,draft:{}};render();scrollTo(0,0)}));
+  if(!S.preview){app.insertAdjacentHTML('beforeend',`<p style="margin-top:28px"><button class="ghost" id="chcls">${esc(t('changeClass'))}</button></p>`);
+    document.getElementById('chcls').onclick=()=>{S.token=null;S.me=null;try{localStorage.removeItem('ec-token')}catch(e){}render()}}
 }
 function heroArt(){return`<svg viewBox="0 0 320 150"><rect x="10" y="18" width="130" height="112" rx="8" fill="#ffd23f"/><path d="M28 44h92M28 62h92M28 80h70M28 98h80" stroke="#15171c" stroke-width="5" stroke-linecap="round"/><rect x="160" y="18" width="150" height="112" rx="8" fill="#1f45d6"/><circle cx="190" cy="52" r="9" fill="#fff"/><path d="M208 52h84" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="190" cy="80" r="9" fill="#fff"/><path d="M185 80l4 4 7-8" stroke="#1f45d6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M208 80h70" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="190" cy="108" r="9" fill="#fff"/><path d="M208 108h56" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M120 120l40-60 10 7-40 60-14 6z" fill="#d42f22"/></svg>`}
 
@@ -420,31 +442,32 @@ async function submitExam(m,force){
 }
 
 /* ---------- teacher: materials ---------- */
-function subCount(id){return S.subs.filter(s=>(s.answers||{})[id]).length}
+function subCount(id){return cSubs().filter(s=>(s.answers||{})[id]).length}
 function renderMaterials(){
-  const toGrade=S.subs.reduce((n,s)=>n+S.mats.filter(m=>m.type==='writing'&&s.answers?.[m.id]&&(s.answers[m.id].grade==null||s.answers[m.id].grade==='')).length,0);
-  app.innerHTML=`<div class="hero"><div><h1>${esc(t('materials'))}</h1>
-   <div class="row" style="gap:28px;margin:14px 0 18px"><div><div class="stat">${S.mats.length}</div><span class="mute small">${esc(t('tasksLabel'))}</span></div><div><div class="stat">${S.subs.length}</div><span class="mute small">${esc(t('studentsLabel'))}</span></div><div><div class="stat" style="color:var(--pen)">${toGrade}</div><span class="mute small">${esc(t('toGrade'))}</span></div></div>
+  const L=cMats(),subs=cSubs();
+  const toGrade=subs.reduce((n,s)=>n+L.filter(m=>(m.type==='writing'||(m.type==='exam'&&hasWriting(m)))&&s.answers?.[m.id]&&(s.answers[m.id].grade==null||s.answers[m.id].grade==='')).length,0);
+  app.innerHTML=`${classBar()}<div class="hero"><div><h1>${esc(t('materials'))}</h1>
+   <div class="row" style="gap:28px;margin:14px 0 18px"><div><div class="stat">${L.length}</div><span class="mute small">${esc(t('tasksLabel'))}</span></div><div><div class="stat">${subs.length}</div><span class="mute small">${esc(t('studentsLabel'))}</span></div><div><div class="stat" style="color:var(--pen)">${toGrade}</div><span class="mute small">${esc(t('toGrade'))}</span></div></div>
    <div class="row">${TYPES.map(ty=>`<button class="ghost" data-new="${ty}">${ICON[ty].replace('<svg','<svg width="20" height="20"')} ${esc(t(ty))}</button>`).join('')}</div>
    <div class="note" style="margin-top:16px"><div class="row"><label class="btn" for="examfile" id="exambtn">${esc(t('examBtn'))}</label><input type="file" id="examfile" accept="application/pdf,image/png,image/jpeg,image/webp" hidden></div>
    <p class="small" style="margin:8px 0 0">${esc(t('examHint'))}</p><p id="exammsg" class="small" role="status" aria-live="polite"></p></div></div>
    <div class="pic" aria-hidden="true">${heroArt()}</div></div>
-  ${!S.plainCode?`<p class="note">${esc(t('codeNone'))} <button class="ghost" data-tabgo="settings" style="margin-inline-start:8px">${esc(t('settings'))}</button></p>`:''}
-  ${S.mats.length?`<div class="list">${S.mats.map((m,i)=>`<div class="item"><div class="t">${chip(m.type)} ${m.visible?'':`<span class="chip">${esc(t('draft'))}</span>`}<h3 style="margin-top:8px">${esc(m.title)}</h3><span class="mute small">${esc(t('ofStudents',{a:subCount(m.id),b:S.subs.length}))}</span></div>
-   <button class="icon" data-mv="${i}" data-d="-1" aria-label="${esc(t('up'))}" ${i?'':'disabled'}>↑</button><button class="icon" data-mv="${i}" data-d="1" aria-label="${esc(t('down'))}" ${i<S.mats.length-1?'':'disabled'}>↓</button>
-   <button class="ghost" data-edit="${esc(m.id)}">${esc(t('edit'))}</button></div>`).join('')}</div>`:`<p class="note">${esc(t('noMats'))}</p>`}`;
+  ${L.length?`<div class="list">${L.map((m,i)=>{const cn=(m.classIds||[]).map(clsName).filter(Boolean);return`<div class="item"><div class="t">${chip(m.type)} ${m.visible?'':`<span class="chip">${esc(t('draft'))}</span>`}<h3 style="margin-top:8px">${esc(m.title)}</h3><span class="mute small">${esc(t('ofStudents',{a:subCount(m.id),b:subs.length}))}${S.classes.length>1||!cn.length?' · '+esc(cn.join(', ')||t('noClass')):''}</span></div>
+   <button class="icon" data-mv="${i}" data-d="-1" aria-label="${esc(t('up'))}" ${i?'':'disabled'}>↑</button><button class="icon" data-mv="${i}" data-d="1" aria-label="${esc(t('down'))}" ${i<L.length-1?'':'disabled'}>↓</button>
+   <button class="ghost" data-edit="${esc(m.id)}">${esc(t('edit'))}</button></div>`}).join('')}</div>`:`<p class="note">${esc(t('noMats'))}</p>`}`;
+  bindClassBar();
   app.querySelectorAll('[data-new]').forEach(b=>b.addEventListener('click',()=>openEdit(null,b.dataset.new)));
   const ef=document.getElementById('examfile');if(ef)ef.onchange=()=>examFromPdf(ef.files[0]);
   app.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>openEdit(b.dataset.edit)));
-  app.querySelectorAll('[data-tabgo]').forEach(b=>b.addEventListener('click',()=>{S.tab=b.dataset.tabgo;render()}));
-  app.querySelectorAll('[data-mv]').forEach(b=>b.addEventListener('click',async()=>{const i=+b.dataset.mv,j=i+ +b.dataset.d,A=S.mats[i],B=S.mats[j];if(!A||!B)return;
+  app.querySelectorAll('[data-mv]').forEach(b=>b.addEventListener('click',async()=>{const i=+b.dataset.mv,j=i+ +b.dataset.d,A=L[i],B=L[j];if(!A||!B)return;
     const oa=A.order,ob=B.order===oa?oa+(+b.dataset.d):B.order;
     const r1=await S.sb.from('materials').update({position:ob}).eq('id',A.id),r2=await S.sb.from('materials').update({position:oa}).eq('id',B.id);
     if(r1.error||r2.error)toast(t('saveFail'));await loadTeacher();render()}));
 }
 function openEdit(id,type){
   const m=id?S.mats.find(x=>x.id===id):null;
-  const d=m?JSON.parse(JSON.stringify(m)):{type,title:'',instr:'',text:'',prompt:'',minWords:'',url:'',audioLink:'',questions:type==='quiz'?[{q:'',kind:'mc',opts:['',''],ans:0,acc:''}]:type==='exam'?[{q:'',kind:'mc',opts:['',''],ans:0,acc:'',sec:0}]:[],visible:true};
+  const d=m?JSON.parse(JSON.stringify(m)):{type,title:'',instr:'',text:'',prompt:'',minWords:'',url:'',audioLink:'',questions:type==='quiz'?[{q:'',kind:'mc',opts:['',''],ans:0,acc:''}]:type==='exam'?[{q:'',kind:'mc',opts:['',''],ans:0,acc:'',sec:0}]:[],visible:true,classIds:defaultClasses()};
+  if(!d.classIds)d.classIds=[];
   if(d.type==='exam'&&!(d.sections||[]).length)d.sections=[newSec()];
   S.view={kind:'edit',id:m?m.id:null,d};render();scrollTo(0,0);
 }
@@ -454,6 +477,7 @@ function collectEdit(){
   for(const k of['title','instr','text','prompt','minWords','url','audioLink','timeLimit']){const x=v('e_'+k);if(x!==undefined)d[k]=x}
   (d.sections||[]).forEach((x,si)=>{for(const k of['kind','title','instr','text','prompt','minWords','audioLink']){const y=v(`s_${k}_${si}`);if(y!==undefined)x[k]=y}});
   const vis=document.getElementById('e_visible');if(vis)d.visible=vis.checked;
+  const cb=app.querySelectorAll('[data-cls]');if(cb.length)d.classIds=[...cb].filter(x=>x.checked).map(x=>x.dataset.cls);
   (d.questions||[]).forEach((q,i)=>{q.q=v('q_'+i)??q.q;const k=document.querySelector(`[name="k_${i}"]:checked`);if(k)q.kind=k.value;
     if(q.kind==='mc'){q.opts=(q.opts||[]).map((o,j)=>v(`o_${i}_${j}`)??o);const c=document.querySelector(`[name="c_${i}"]:checked`);if(c)q.ans=+c.value}else q.acc=v('a_'+i)??q.acc});
 }
@@ -505,6 +529,7 @@ function renderEdit(){
       <p id="pdfmsg" class="small" role="status" aria-live="polite">${esc(S.pdfMsg||'')}</p></div>`;S.pdfMsg='';
     f+=`<h2>${esc(t('questions'))}</h2>`+(d.questions||[]).map((q,i)=>qEdit(q,i)).join('')+`<button class="ghost" type="button" id="addq">+ ${esc(t('addQ'))}</button>`;
   }
+  if(S.classes.length)f+=`<fieldset style="border:0;padding:0;margin:22px 0 0"><legend style="font-weight:600;font-size:15px;margin-bottom:6px">${esc(t('forClasses'))}</legend><div class="row">${S.classes.map(c=>`<label class="opt" style="margin:0"><input type="checkbox" data-cls="${esc(c.id)}" ${(d.classIds||[]).includes(c.id)?'checked':''}>${esc(c.name)}</label>`).join('')}</div></fieldset>`;
   f+=`<label class="opt" style="margin-top:22px;max-width:340px"><input type="checkbox" id="e_visible" ${d.visible?'checked':''}>${esc(t('visible'))}</label>
   <p id="ee" class="err" role="alert"></p><div class="row"><button id="esave">${esc(t('save'))}</button><button class="ghost" id="ecancel">${esc(t('cancel'))}</button>${S.view.id?`<button class="danger" id="edel" style="margin-inline-start:auto">${esc(t('del'))}</button>`:''}</div>`;
   app.innerHTML=`<p><button class="ghost" id="back">← ${esc(t('back'))}</button></p><h1>${esc(S.view.id?t('editMat'):t('newMat'))}</h1><div style="max-width:760px">${f}</div>`;
@@ -583,7 +608,7 @@ async function examFromPdf(file){
   const pos=S.mats.reduce((x,m)=>Math.max(x,m.order||0),0)+1;
   const out={type:'exam',title:data.title||t('exam'),instr:'',visible:false,timeLimit:0,sections:ex.sections,
     questions:ex.questions.map(q=>q.kind==='mc'?{q:q.q,kind:'mc',opts:q.opts,ans:q.ans,sec:q.sec}:{q:q.q,kind:'short',acc:q.acc,sec:q.sec})};
-  const{data:row,error}=await S.sb.from('materials').insert({visible:false,position:pos,data:out}).select('id').single();
+  const{data:row,error}=await S.sb.from('materials').insert({visible:false,position:pos,data:out,class_ids:defaultClasses()}).select('id').single();
   if(error)return say('saveFail',null,1);
   await loadTeacher();openEdit(row.id);
   // keep the "AI guessed" marks while the teacher checks this first time
@@ -606,6 +631,8 @@ async function examIntoEdit(file){
 async function saveEdit(){
   collectEdit();const d=S.view.d,er=document.getElementById('ee');
   if(!String(d.title).trim())return er.textContent=t('needTitle');
+  const classIds=(d.classIds||[]).filter(id=>S.classes.some(c=>c.id===id));
+  if(S.classes.length&&!classIds.length)return er.textContent=t('needClass');
   if(d.type==='link'&&!/^https:\/\//i.test(String(d.url).trim()))return er.textContent=t('needUrl');
   if(d.type==='listening'&&d.audioLink&&!/^https:\/\//i.test(String(d.audioLink).trim()))return er.textContent=t('needUrl');
   const ex=d.type==='exam',secs=ex?(d.sections||[]).map((x,si)=>({kind:SECS.includes(x.kind)?x.kind:'grammar',title:String(x.title||'').trim()||t('part',{n:si+1}),instr:String(x.instr||'').trim(),
@@ -621,7 +648,7 @@ async function saveEdit(){
   const out={type:d.type,title:d.title.trim(),instr:String(d.instr||'').trim(),visible:!!d.visible,questions:qs,
     text:d.type==='reading'?String(d.text||''):'',prompt:d.type==='writing'?String(d.prompt||''):'',minWords:d.type==='writing'&&+d.minWords>0?+d.minWords:0,
     url:d.type==='link'?String(d.url).trim():'',...(ex?{sections:secs,timeLimit:Math.max(0,Math.min(600,Math.round(+d.timeLimit||0)))}:{}),audioLink:d.type==='listening'?String(d.audioLink||'').trim():'',audioId:d.type==='listening'&&d.audioId?d.audioId:'',audioUrl:d.type==='listening'&&d.audioId?d.audioUrl||'':'',audioType:d.type==='listening'&&d.audioId?d.audioType||'':''};
-  const row={data:out,visible:!!d.visible,position:d.order??(S.mats.reduce((x,m)=>Math.max(x,m.order||0),0)+1)};
+  const row={data:out,visible:!!d.visible,class_ids:classIds,position:d.order??(S.mats.reduce((x,m)=>Math.max(x,m.order||0),0)+1)};
   const b=document.getElementById('esave');b.disabled=true;b.textContent=t('saving');
   const{error}=S.view.id?await S.sb.from('materials').update(row).eq('id',S.view.id):await S.sb.from('materials').insert(row);
   if(error){b.disabled=false;b.textContent=t('save');er.textContent=t('saveFail');return}
@@ -640,17 +667,18 @@ function cellOf(m,a){
   return{txt:'✓',cls:'',pct:null};
 }
 function renderResults(){
-  const mats=S.mats,subs=[...S.subs].sort((a,b)=>String(a.name).localeCompare(String(b.name)));
-  if(!subs.length){app.innerHTML=`<h1>${esc(t('results'))}</h1><p class="note">${esc(t('noStudents'))}</p><button class="ghost" id="rf">${esc(t('refresh'))}</button>`;document.getElementById('rf').onclick=async()=>{await loadTeacher();render()};return}
+  const mats=cMats(),subs=[...cSubs()].sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+  if(!subs.length){app.innerHTML=`${classBar()}<h1>${esc(t('results'))}</h1><p class="note">${esc(t('noStudents'))}</p><button class="ghost" id="rf">${esc(t('refresh'))}</button>`;bindClassBar();document.getElementById('rf').onclick=async()=>{await loadTeacher();render()};return}
   const avg=m=>{const ps=subs.map(s=>cellOf(m,s.answers?.[m.id]).pct).filter(p=>p!=null);return ps.length?Math.round(ps.reduce((a,b)=>a+b,0)/ps.length)+'%':'—'};
   const stAvg=s=>{const ps=mats.map(m=>cellOf(m,s.answers?.[m.id]).pct).filter(p=>p!=null);return ps.length?Math.round(ps.reduce((a,b)=>a+b,0)/ps.length)+'%':'—'};
-  app.innerHTML=`<div class="row" style="justify-content:space-between"><h1>${esc(t('results'))}</h1><button class="ghost" id="rf">${esc(t('refresh'))}</button></div><p class="mute">${esc(subs.length+' '+t('studentsLabel')+' · '+mats.length+' '+t('tasksLabel'))}</p>
+  app.innerHTML=`${classBar()}<div class="row" style="justify-content:space-between"><h1>${esc(t('results'))}</h1><button class="ghost" id="rf">${esc(t('refresh'))}</button></div><p class="mute">${esc(subs.length+' '+t('studentsLabel')+' · '+mats.length+' '+t('tasksLabel'))}</p>
   <div class="scroll"><table class="matrix"><thead><tr><th>${esc(t('student'))}</th>${mats.map(m=>`<th class="c"><button data-task="${esc(m.id)}">${esc(m.title)}</button><div class="mute small" style="font-weight:400">${esc(t(m.type))}</div></th>`).join('')}<th class="c">${esc(t('avg'))}</th></tr></thead>
-  <tbody>${subs.map(s=>`<tr><td><button class="cell" style="justify-content:flex-start;text-align:start" data-stu="${esc(s.id)}">${esc(s.name)}</button></td>${mats.map(m=>{const c=cellOf(m,s.answers?.[m.id]);return`<td class="c"><button class="cell ${c.cls}" data-s="${esc(s.id)}" data-m="${esc(m.id)}" ${c.cls==='none'?'disabled':''}>${esc(c.txt)}</button></td>`}).join('')}<td class="c"><b>${esc(stAvg(s))}</b></td></tr>`).join('')}
+  <tbody>${subs.map(s=>`<tr><td><button class="cell" style="justify-content:flex-start;text-align:start" data-stu="${esc(s.id)}">${esc(s.name)}${S.cls==='all'&&S.classes.length>1?`<span class="mute small" style="font-weight:400;margin-inline-start:6px">${esc(clsName(s.cls))}</span>`:''}</button></td>${mats.map(m=>{const c=cellOf(m,s.answers?.[m.id]);return`<td class="c"><button class="cell ${c.cls}" data-s="${esc(s.id)}" data-m="${esc(m.id)}" ${c.cls==='none'?'disabled':''}>${esc(c.txt)}</button></td>`}).join('')}<td class="c"><b>${esc(stAvg(s))}</b></td></tr>`).join('')}
   <tr><td class="mute">${esc(t('avg'))}</td>${mats.map(m=>`<td class="c mute">${esc(avg(m))}</td>`).join('')}<td></td></tr>
   <tr><td class="mute">${esc(t('subm'))}</td>${mats.map(m=>`<td class="c mute">${subCount(m.id)}/${subs.length}</td>`).join('')}<td></td></tr></tbody></table></div>
   <p class="mute small" style="margin-top:10px">✎ = ${esc(t('submitted'))}</p>
   <h2>${esc(t('exportTitle'))}</h2><button class="ghost" id="copy">${esc(t('exportBtn'))}</button>`;
+  bindClassBar();
   app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>openAnswer(b.dataset.s,b.dataset.m));
   app.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>openTask(b.dataset.task));
   document.getElementById('rf').onclick=async()=>{await loadTeacher();render()};
@@ -685,39 +713,54 @@ function openAnswer(sid,mid){
   document.getElementById('greset').onclick=()=>confirmBox(t('resetQ'),t('yesReset'),async()=>{const{error}=await S.sb.from('submissions').delete().eq('student_id',sid).eq('material_id',mid);if(error)return toast(t('saveFail'));await loadTeacher();render();toast(t('saved'))});
 }
 function openTask(mid){
-  const m=S.mats.find(x=>x.id===mid);if(!m)return;const subs=S.subs.filter(s=>s.answers?.[mid]);
+  const m=S.mats.find(x=>x.id===mid);if(!m)return;const subs=cSubs().filter(s=>s.answers?.[mid]);
   let h=`<div class="row" style="justify-content:space-between"><span>${chip(m.type)}</span><button class="ghost" data-close>${esc(t('close'))}</button></div><h2 style="margin-top:14px">${esc(m.title)}</h2>
-  <p class="mute">${esc(t('ofStudents',{a:subs.length,b:S.subs.length}))}</p>`;
+  <p class="mute">${esc(t('ofStudents',{a:subs.length,b:cSubs().length}))}</p>`;
   if((m.questions||[]).length&&subs.length){h+=`<h3 style="margin-top:20px">${esc(t('perQ'))}</h3>`+m.questions.map((q,i)=>{const n=subs.filter(s=>isRight(q,s.answers[mid].answers?.[i])).length,p=Math.round(n/subs.length*100);
     return`<div class="barrow"><span>${i+1}. ${esc(q.q)}</span><div class="progress"><i style="width:${p}%;background:${p<50?'var(--pen)':'var(--ink)'}"></i></div><b>${p}%</b></div>`}).join('')}
-  h+=`<table class="stack" style="margin-top:20px"><thead><tr><th>${esc(t('student'))}</th><th>${esc(t('results'))}</th><th></th></tr></thead><tbody>${[...S.subs].sort((a,b)=>String(a.name).localeCompare(String(b.name))).map(s=>{const c=cellOf(m,s.answers?.[mid]);return`<tr><td>${esc(s.name)}</td><td>${esc(c.txt)}</td><td>${c.cls!=='none'?`<button class="ghost" data-open-a="${esc(s.id)}">${esc(t('edit'))}</button>`:''}</td></tr>`}).join('')}</tbody></table>`;
+  h+=`<table class="stack" style="margin-top:20px"><thead><tr><th>${esc(t('student'))}</th><th>${esc(t('results'))}</th><th></th></tr></thead><tbody>${[...cSubs()].sort((a,b)=>String(a.name).localeCompare(String(b.name))).map(s=>{const c=cellOf(m,s.answers?.[mid]);return`<tr><td>${esc(s.name)}</td><td>${esc(c.txt)}</td><td>${c.cls!=='none'?`<button class="ghost" data-open-a="${esc(s.id)}">${esc(t('edit'))}</button>`:''}</td></tr>`}).join('')}</tbody></table>`;
   drawer(h);layer.querySelectorAll('[data-open-a]').forEach(b=>b.onclick=()=>openAnswer(b.dataset.openA,mid));
 }
 
 /* ---------- teacher: settings ---------- */
 function renderSettings(){
+  const ed=S.classes.find(c=>c.id===S.editCls),count=id=>S.subs.filter(s=>s.cls===id).length;
   app.innerHTML=`<h1>${esc(t('settings'))}</h1><div class="grid" style="margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
-  <div class="card"><h2 style="margin-top:0">${esc(t('codeTitle'))}</h2><p class="mute">${esc(t('codeHelp'))}</p>
-   <p>${S.plainCode?`${esc(t('codeNow'))} <b style="font-size:26px;letter-spacing:.04em">${esc(S.plainCode)}</b>`:esc(t('codeNone'))}</p>
-   <form id="cf"><label for="cc">${esc(t('code'))}</label><input id="cc" autocomplete="off" autocapitalize="characters" value="${esc(S.plainCode)}"><p id="ce" class="err"></p><button type="submit">${esc(t('setCode'))}</button></form></div>
+  <div class="card"><h2 style="margin-top:0">${esc(t('classes'))}</h2><p class="mute">${esc(t('classHelp'))}</p>
+   ${S.classes.length?`<div class="list">${S.classes.map(c=>`<div class="item"><div class="t"><h3 style="margin:0">${esc(c.name)}</h3><span class="mute small">${esc(t('code'))}: </span><b style="font-size:20px;letter-spacing:.04em">${esc(c.code)}</b> <span class="mute small">· ${esc(t('nStudents',{n:count(c.id)}))}</span></div>
+     <button class="ghost" data-ecls="${esc(c.id)}">${esc(t('edit'))}</button><button class="danger" data-dcls="${esc(c.id)}">${esc(t('delClass'))}</button></div>`).join('')}</div>`:''}
+   <form id="cf"><h3 style="margin-top:20px">${esc(ed?t('editClass'):t('newClass'))}</h3>
+    <label for="cn">${esc(t('className'))}</label><input id="cn" autocomplete="off" value="${esc(ed?ed.name:'')}" placeholder="B1 Monday">
+    <label for="cc">${esc(t('code'))}</label><input id="cc" autocomplete="off" autocapitalize="characters" value="${esc(ed?ed.code:'')}">
+    <p id="ce" class="err"></p><div class="row"><button type="submit">${esc(t('saveClass'))}</button>${ed?`<button type="button" class="ghost" id="ccancel">${esc(t('cancel'))}</button>`:''}</div></form></div>
   <div class="card"><h2 style="margin-top:0">${esc(t('howTitle'))}</h2><ol style="padding-inline-start:20px;margin:0">${['how1','how2','how3'].map(k=>`<li style="margin-bottom:10px">${esc(t(k))}</li>`).join('')}</ol></div></div>`;
-  document.getElementById('cf').addEventListener('submit',async e=>{e.preventDefault();const c=normCode(document.getElementById('cc').value),er=document.getElementById('ce');
+  app.querySelectorAll('[data-ecls]').forEach(b=>b.onclick=()=>{S.editCls=b.dataset.ecls;render();document.getElementById('cn').focus()});
+  const cc=document.getElementById('ccancel');if(cc)cc.onclick=()=>{S.editCls=null;render()};
+  app.querySelectorAll('[data-dcls]').forEach(b=>b.onclick=()=>confirmBox(t('delClassQ'),t('delClass'),async()=>{const id=b.dataset.dcls;
+    for(const m of S.mats.filter(m=>(m.classIds||[]).includes(id)))await S.sb.from('materials').update({class_ids:m.classIds.filter(x=>x!==id)}).eq('id',m.id);
+    const{error}=await S.sb.from('classes').delete().eq('id',id);if(error)return toast(t('saveFail'));
+    if(S.cls===id)S.cls='all';if(S.editCls===id)S.editCls=null;await loadTeacher();render();toast(t('saved'))}));
+  document.getElementById('cf').addEventListener('submit',async e=>{e.preventDefault();const name=document.getElementById('cn').value.trim().slice(0,80),c=normCode(document.getElementById('cc').value),er=document.getElementById('ce');
+    if(!name)return er.textContent=t('needClassName');
     if(c.length<4)return er.textContent=t('codeShort');
-    const{error}=await S.sb.from('settings').update({class_code:c}).eq('id',1);if(error){er.textContent=t('saveFail');return}S.plainCode=c;render();toast(t('saved'))});
+    const{error}=ed?await S.sb.from('classes').update({name,code:c}).eq('id',ed.id):await S.sb.from('classes').insert({name,code:c});
+    if(error){er.textContent=error.code==='23505'?t('codeUsed'):t('saveFail');return}
+    S.editCls=null;await loadTeacher();render();toast(t('saved'))});
 }
 
 /* ---------- data wiring ---------- */
 async function loadTeacher(){
   const sb=S.sb;
-  const[m,st,su,se]=await Promise.all([sb.from('materials').select('*').order('position'),sb.from('students').select('id,name,joined_at'),sb.from('submissions').select('*'),sb.from('settings').select('class_code').eq('id',1).maybeSingle()]);
+  const[m,st,su,cl]=await Promise.all([sb.from('materials').select('*').order('position'),sb.from('students').select('id,name,joined_at,class_id'),sb.from('submissions').select('*'),sb.from('classes').select('*').order('created_at')]);
+  if(cl.data)S.classes=cl.data;
+  if(S.cls!=='all'&&!S.classes.some(c=>c.id===S.cls))S.cls='all';
   if(m.data)S.mats=m.data.map(mapMat);
-  if(st.data){const by={};for(const x of st.data)by[x.id]={id:x.id,name:x.name,joined:x.joined_at,answers:{}};
+  if(st.data){const by={};for(const x of st.data)by[x.id]={id:x.id,name:x.name,joined:x.joined_at,cls:x.class_id,answers:{}};
     for(const r of su.data||[])if(by[r.student_id])by[r.student_id].answers[r.material_id]={...r.rec,grade:r.grade,fb:r.feedback||'',at:r.submitted_at};
     S.subs=Object.values(by)}
-  S.plainCode=se.data?.class_code||'';
 }
 async function loadStudentMats(){const{data,error}=await S.sb.rpc('student_materials',{p_token:S.token||null});if(error)return false;S.mats=(data||[]).map(mapMat);return true}
-const mapMat=r=>({...(r.data||{}),id:r.id,visible:r.visible,order:r.position});
+const mapMat=r=>({...(r.data||{}),id:r.id,visible:r.visible,order:r.position,classIds:r.class_ids||[]});
 (async()=>{
   render();
   if(!window.supabase||/PASTE_/.test(SUPABASE_URL+SUPABASE_KEY)){S.dbMsg=t('notConfigured');return render()}

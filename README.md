@@ -1,6 +1,6 @@
 # ClassBridge
 
-A class website for English lessons. The teacher adds quizzes, readings, writing tasks, listening tasks and links. Students join with their name and a class code, complete the tasks, and the teacher sees the results. The interface is in English and Azerbaijani.
+A class website for English lessons. The teacher makes classes, adds quizzes, readings, writing tasks, listening tasks, links and online exams, and gives each one to one or more classes. Students join with their name and their class's code, complete the tasks, and the teacher sees the results per class. The interface is in English and Azerbaijani.
 
 - `index.html`: the whole website (one file).
 - `setup.sql`: creates the database in Supabase.
@@ -12,7 +12,7 @@ A class website for English lessons. The teacher adds quizzes, readings, writing
 3. In **Authentication → Users → Add user**, create your teacher account (tick "Auto confirm"). Then turn off "Allow new users to sign up".
 4. Copy the **Project URL** and the **publishable (anon) key** into the SETUP block at the top of `index.html`.
 5. Put the site online, for example by dragging the folder onto [app.netlify.com/drop](https://app.netlify.com/drop).
-6. Open the site, click **Teacher sign-in** at the bottom, and set a class code under **Class settings**.
+6. Open the site, click **Teacher sign-in** at the bottom, and add your classes under **Class settings**. Each class gets its own name and code.
 
 ## Quiz and online exam from PDF (optional, uses AI)
 
@@ -39,6 +39,11 @@ If a very long exam fails, split the PDF in two and upload each half.
 On Gemini's free tier Google may use what you send to improve its services, so don't upload files with students' personal details.
 
 ## How it works
+
+- Pick a class at the top of **Materials** or **Results** to see only that class (or **All classes**). A new material goes to the class you picked; tick more classes in the editor to share it.
+- Students see only the materials of their own class. A student in two classes uses **Join another class** on their page and types the other code.
+- Deleting a class deletes its students and their answers. Materials stay.
+- Updating from the one-class version: run `setup.sql` again. Your old class code becomes a class called "My class" with all your students and materials. Rename it under **Class settings**.
 
 - Quizzes are marked by the database, and students can't see the answer key until they submit.
 - Each student gets one try per task. The teacher can let them try again from the results table.

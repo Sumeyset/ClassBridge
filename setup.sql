@@ -37,6 +37,29 @@ create table if not exists public.submissions(
   primary key (student_id, material_id)
 );
 
+-- Classes: each has its own code; a material can belong to several classes.
+create table if not exists public.classes(
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  code text not null unique,
+  created_at timestamptz not null default now()
+);
+alter table public.students  add column if not exists class_id uuid references public.classes(id) on delete cascade;
+alter table public.materials add column if not exists class_ids uuid[] not null default '{}';
+create index if not exists students_class on public.students(class_id);
+
+-- From the one-class version: the old class code becomes the first class, with its students and materials.
+do $$ declare v_code text; v_id uuid; begin
+  if not exists (select 1 from public.classes) then
+    select class_code into v_code from public.settings where id = 1;
+    if v_code is not null then
+      insert into public.classes(name, code) values ('My class', v_code) returning id into v_id;
+      update public.students set class_id = v_id where class_id is null;
+      update public.materials set class_ids = array[v_id] where class_ids = '{}';
+    end if;
+  end if;
+end $$;
+
 -- Who is the teacher --------------------------------------------------
 create or replace function public.is_teacher() returns boolean
 language sql stable security definer set search_path = public as $$
@@ -54,12 +77,17 @@ end $$;
 
 -- Row security: students can only read visible materials; everything else is teacher-only.
 alter table public.settings    enable row level security;
+alter table public.classes     enable row level security;
 alter table public.materials   enable row level security;
 alter table public.students    enable row level security;
 alter table public.submissions enable row level security;
 
 drop policy if exists settings_teacher on public.settings;
 create policy settings_teacher on public.settings for all to authenticated
+  using (public.is_teacher()) with check (public.is_teacher());
+
+drop policy if exists classes_teacher on public.classes;
+create policy classes_teacher on public.classes for all to authenticated
   using (public.is_teacher()) with check (public.is_teacher());
 
 drop policy if exists materials_read on public.materials;
@@ -80,17 +108,17 @@ create policy submissions_teacher on public.submissions for all to authenticated
 -- Student actions (no account needed) ----------------------------------
 create or replace function public.join_class(p_name text, p_code text) returns uuid
 language plpgsql security definer set search_path = public as $$
-declare v_code text; v_name text; v_token uuid;
+declare v_class uuid; v_name text; v_token uuid;
 begin
-  select class_code into v_code from public.settings where id = 1;
-  if v_code is null then raise exception 'no_code'; end if;
-  if upper(regexp_replace(coalesce(p_code,''), '\s', '', 'g')) <> v_code then raise exception 'bad_code'; end if;
+  if not exists (select 1 from public.classes) then raise exception 'no_code'; end if;
+  select id into v_class from public.classes where code = upper(regexp_replace(coalesce(p_code,''), '\s', '', 'g'));
+  if v_class is null then raise exception 'bad_code'; end if;
   v_name := left(btrim(regexp_replace(coalesce(p_name,''), '\s+', ' ', 'g')), 80);
   if v_name = '' then raise exception 'no_name'; end if;
   -- same name + code again (e.g. a new phone) gets the same place back
-  select token into v_token from public.students where lower(name) = lower(v_name) limit 1;
+  select token into v_token from public.students where class_id = v_class and lower(name) = lower(v_name) limit 1;
   if v_token is null then
-    insert into public.students(name) values (v_name) returning token into v_token;
+    insert into public.students(name, class_id) values (v_name, v_class) returning token into v_token;
   end if;
   return v_token;
 end $$;
@@ -99,6 +127,7 @@ create or replace function public.student_me(p_token uuid) returns jsonb
 language sql stable security definer set search_path = public as $$
   select jsonb_build_object(
     'name', s.name,
+    'class', (select c.name from public.classes c where c.id = s.class_id),
     'answers', coalesce((
       select jsonb_object_agg(x.material_id::text,
         x.rec || jsonb_build_object('grade', x.grade, 'fb', coalesce(x.feedback,'')))
@@ -114,11 +143,11 @@ $$;
 
 create or replace function public.submit_answer(p_token uuid, p_material uuid, p_rec jsonb) returns boolean
 language plpgsql security definer set search_path = public as $$
-declare v_sid uuid; v_data jsonb; v_q jsonb; v_given jsonb; v_i int := 0; v_score int := 0; v_n int; v_rec jsonb;
+declare v_sid uuid; v_cid uuid; v_data jsonb; v_q jsonb; v_given jsonb; v_i int := 0; v_score int := 0; v_n int; v_rec jsonb;
 begin
-  select id into v_sid from public.students where token = p_token;
+  select id, class_id into v_sid, v_cid from public.students where token = p_token;
   if v_sid is null then raise exception 'no_student'; end if;
-  select data into v_data from public.materials where id = p_material and visible;
+  select data into v_data from public.materials where id = p_material and visible and v_cid = any(class_ids);
   if v_data is null then raise exception 'no_material'; end if;
   if length(p_rec::text) > 100000 then raise exception 'too_long'; end if;
   v_rec := p_rec - 'grade' - 'fb' - 'score' - 'max';
@@ -154,7 +183,8 @@ language sql stable security definer set search_path = public as $$
             else m.data || jsonb_build_object('questions', coalesce((
                    select jsonb_agg(q - 'ans' - 'acc' order by o) from jsonb_array_elements(m.data->'questions') with ordinality as e(q, o)), '[]'::jsonb))
             end) order by m.position), '[]'::jsonb)
-  from public.materials m where m.visible;
+  from public.materials m
+  where m.visible and (select s.class_id from public.students s where s.token = p_token) = any(m.class_ids);
 $$;
 
 revoke all on function public.join_class(text, text) from public;
@@ -171,7 +201,7 @@ grant execute on function public.claim_teacher() to authenticated;
 grant execute on function public.is_teacher() to anon, authenticated;
 
 revoke all on public.materials from anon;
-grant select, insert, update, delete on public.settings, public.materials, public.students, public.submissions to authenticated;
+grant select, insert, update, delete on public.settings, public.classes, public.materials, public.students, public.submissions to authenticated;
 
 -- Audio / video files for listening tasks --------------------------------
 insert into storage.buckets (id, name, public) values ('audio', 'audio', true)
