@@ -784,7 +784,12 @@ async function examRead(file,msg,btn,inp){
     let pics=[];
     if(f.mime==='application/pdf'){try{pics=await pdfToPictures(file,(i,n)=>f.say('examPages',{i,n}))}catch(e){console.error('pdf.js',e);pics=[]}}
     f.say('examOutline');
-    const o=await aiCallRetry(f.b64,f.mime,'outline',{},msg,()=>f.say('examOutline'));if(!o.data){aiShow(msg,o);return null}
+    // the outline also reads the sharpened pages (one picture per page, in order) when there are not too many
+    let ob64=f.b64,oextra={};
+    if(pics.length&&pics.length<=15){oextra={images:await Promise.all(pics.map(async(_,k)=>({mime:'image/jpeg',data:await blobB64(pics[k])})))};ob64=null}
+    let o=await aiCallRetry(ob64,f.mime,'outline',oextra,msg,()=>f.say('examOutline'));
+    if(!o.data&&!o.fatal&&ob64===null)o=await aiCallRetry(f.b64,f.mime,'outline',{},msg,()=>f.say('examOutline'));
+    if(!o.data){aiShow(msg,o);return null}
     const parts=(o.data.parts||[]).slice(0,20),key=(o.data.keyPages||[]).filter(n=>n>=1&&n<=pics.length);
     if(!parts.length){f.say('examNone',null,1);return null}
     const b64s={},picB64=async n=>b64s[n]||(b64s[n]=await blobB64(pics[n-1]));

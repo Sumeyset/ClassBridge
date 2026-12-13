@@ -418,7 +418,7 @@ Deno.serve(async (req) => {
     let prompt = PROMPT_QUIZ, schema: unknown = SCHEMA_QUIZ;
     let partInfo = { type: 'quiz', title: '', where: '', count: 0, found: 0 };
     if (exam) { prompt = PROMPT_EXAM; schema = SCHEMA_EXAM; }
-    if (mode === 'outline') { prompt = PROMPT_OUTLINE; schema = SCHEMA_OUTLINE; }
+    if (mode === 'outline') { prompt = PROMPT_OUTLINE + (pics.length ? '\nThe exam is given as one picture per page, in order: picture 1 is page 1.' : ''); schema = SCHEMA_OUTLINE; }
     if (mode === 'answers') {
       partInfo = { type: TYPES_PART.includes(part?.type) ? part.type : 'quiz', title: clip(part?.title, 120), where: '', count: 0, found: 0 };
       if (!pics.length) return json({ error: 'bad_file' }, 400);
