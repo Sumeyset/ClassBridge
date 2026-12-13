@@ -1,5 +1,6 @@
 -- English class website: database setup.
--- Paste ALL of this into Supabase > SQL Editor > New query, then press Run once.
+-- Paste ALL of this into Supabase > SQL Editor > New query, then press Run.
+-- Safe to run again after an update: it keeps your materials, students and results.
 
 create extension if not exists pgcrypto;
 
@@ -122,7 +123,7 @@ begin
   if length(p_rec::text) > 100000 then raise exception 'too_long'; end if;
   v_rec := p_rec - 'grade' - 'fb' - 'score' - 'max';
   v_n := coalesce(jsonb_array_length(v_data->'questions'), 0);
-  if v_n > 0 and v_data->>'type' in ('quiz','reading','listening') then
+  if v_n > 0 and v_data->>'type' in ('quiz','reading','listening','exam') then
     for v_q in select * from jsonb_array_elements(v_data->'questions') loop
       v_given := p_rec->'answers'->v_i;
       if v_q->>'kind' = 'mc' then

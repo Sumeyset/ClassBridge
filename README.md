@@ -14,22 +14,27 @@ A class website for English lessons. The teacher adds quizzes, readings, writing
 5. Put the site online, for example by dragging the folder onto [app.netlify.com/drop](https://app.netlify.com/drop).
 6. Open the site, click **Teacher sign-in** at the bottom, and set a class code under **Class settings**.
 
-## Quiz and mock exam from PDF (optional, uses AI)
+## Quiz and online exam from PDF (optional, uses AI)
 
 Two buttons use AI to read a PDF or a photo (up to 12 MB):
 
 - **Make from PDF**, inside a new quiz: fills in the questions from a worksheet.
-- **Upload mock exam**, on the Materials page: splits a whole exam into one task per part (reading with its text, listening, grammar, writing). They arrive as hidden drafts.
+- **Upload mock exam**, on the Materials page: turns a whole exam into **one online exam** with all its parts (reading with its text, listening, grammar, writing). It arrives as a hidden draft and opens for you to check. Inside the exam you can press **Read the exam PDF with AI** to read the file again.
 
 You always check before students see anything. Answers the AI had to guess (because the file had no answer key) are marked in red. A listening part needs its recording added by you.
+
+An online exam can have a time limit. The timer starts when the student presses **Start**, keeps running if they close the page, and sends their answers when time is up. Questions are marked automatically; you grade the writing out of 10 under **Results**.
 
 Setup, one time:
 
 1. Get a free Gemini API key at [aistudio.google.com](https://aistudio.google.com) → **Get API key**.
-2. In Supabase, open **Edge Functions** → **Deploy a new function** → **Via Editor**. Name it `quiz-from-pdf`, replace the example code with everything in `supabase/functions/quiz-from-pdf/index.ts`, and press **Deploy**. Leave "Verify JWT" on.
-3. In **Edge Functions → Secrets**, add `GEMINI_API_KEY` with your key. Never put this key in `index.html`.
+2. In Supabase, open **Edge Functions** → **Deploy a new function** → **Via Editor**. Name it `quiz-from-pdf`, replace the example code with everything in `supabase/functions/quiz-from-pdf/index.ts`, and press **Deploy**.
+3. Open the function → **Details**, turn **off** "Verify JWT" (also called "Enforce JWT verification") and save. New Supabase projects sign logins in a way that check rejects, which shows up as "Could not read that file". The function checks for itself that the caller is the signed-in teacher.
+4. In **Edge Functions → Secrets**, add `GEMINI_API_KEY` with your key. Never put this key in `index.html`.
+5. Run all of `setup.sql` again in **SQL Editor** so exams are marked. It keeps your materials, students and results.
 
 Only the signed-in teacher can use the function, so students cannot use up your AI allowance.
+If something goes wrong, the message says what to fix; any code in [brackets] is the technical reason. Details are also in **Edge Functions → quiz-from-pdf → Logs**.
 If a very long exam fails, split the PDF in two and upload each half.
 On Gemini's free tier Google may use what you send to improve its services, so don't upload files with students' personal details.
 

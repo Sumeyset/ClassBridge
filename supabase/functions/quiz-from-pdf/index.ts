@@ -1,8 +1,10 @@
 // Quiz from PDF: the teacher sends a PDF (or a photo) and Gemini turns it into ClassBridge tasks.
 // - mode "quiz": one worksheet of questions → the questions for the quiz being edited.
-// - mode "exam": a whole mock exam → one task per part (reading, listening, grammar, writing),
-//   which the page saves as hidden drafts for the teacher to check.
+// - mode "exam": a whole mock exam → its parts (reading, listening, grammar, writing),
+//   which the page turns into one online exam, saved as a hidden draft for the teacher to check.
 // The Gemini key lives only here, as the GEMINI_API_KEY secret, never in index.html.
+// Deploy with "Verify JWT" OFF: new Supabase projects sign logins with keys that check fails on.
+// The function checks the caller itself: only the signed-in teacher gets an answer (is_teacher below).
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const cors = {
@@ -152,33 +154,62 @@ Deno.serve(async (req) => {
     if (typeof file !== 'string' || !TYPES.includes(mime)) return json({ error: 'bad_file' }, 400);
     if (file.length > Math.ceil(MAX_BYTES / 3) * 4 + 8) return json({ error: 'too_big' }, 413);
 
-    const model = Deno.env.get('GEMINI_MODEL') || 'gemini-2.5-flash';
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({
-        contents: [{ parts: [{ inline_data: { mime_type: mime, data: file } }, { text: exam ? PROMPT_EXAM : PROMPT_QUIZ }] }],
-        generationConfig: {
-          responseMimeType: 'application/json',
-          responseSchema: exam ? SCHEMA_EXAM : SCHEMA_QUIZ,
-          temperature: 0.2,
-          maxOutputTokens: 32768,
-        },
-      }),
+    // Try the chosen model first, then fall back if Google has retired it.
+    const models = [...new Set([Deno.env.get('GEMINI_MODEL'), 'gemini-2.5-flash', 'gemini-flash-latest'].filter(Boolean))] as string[];
+    const body = JSON.stringify({
+      contents: [{ parts: [{ inline_data: { mime_type: mime, data: file } }, { text: exam ? PROMPT_EXAM : PROMPT_QUIZ }] }],
+      generationConfig: {
+        responseMimeType: 'application/json',
+        responseSchema: exam ? SCHEMA_EXAM : SCHEMA_QUIZ,
+        temperature: 0.2,
+        maxOutputTokens: 65536,
+      },
     });
-    if (res.status === 429) return json({ error: 'busy' }, 429);
-    if (!res.ok) {
-      console.error('Gemini', res.status, (await res.text()).slice(0, 500));
-      return json({ error: 'ai_failed' }, 502);
+    // Supabase stops a function after about 150 seconds: answer clearly before that.
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), 140_000);
+    let out: any = null;
+    try {
+      for (const model of models) {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body,
+          signal: stop.signal,
+        });
+        if (res.ok) { out = await res.json(); break; }
+        const err = (await res.text()).slice(0, 500);
+        console.error('Gemini', model, res.status, err);
+        if (res.status === 404) continue; // model not available: try the next one
+        if (res.status === 429) return json({ error: 'busy' }, 429);
+        if (res.status === 403 || /API key|API_KEY/i.test(err)) return json({ error: 'bad_key' }, 502);
+        return json({ error: 'ai_failed', detail: `Gemini ${res.status}: ${err.slice(0, 200)}` }, 502);
+      }
+    } catch (e) {
+      if (stop.signal.aborted) return json({ error: 'slow' }, 504);
+      throw e;
+    } finally {
+      clearTimeout(timer);
     }
-    const out = await res.json();
-    const text = out?.candidates?.[0]?.content?.parts?.map((p: any) => p.text ?? '').join('') ?? '';
+    if (!out) return json({ error: 'ai_failed', detail: `no Gemini model available (${models.join(', ')})` }, 502);
+
+    const cand = out?.candidates?.[0];
+    const finish = cand?.finishReason ?? '';
+    if (out?.promptFeedback?.blockReason || ['SAFETY', 'RECITATION', 'PROHIBITED_CONTENT', 'BLOCKLIST', 'SPII'].includes(finish)) {
+      return json({ error: 'blocked', detail: out?.promptFeedback?.blockReason || finish }, 422);
+    }
+    const text = cand?.content?.parts?.filter((p: any) => !p.thought).map((p: any) => p.text ?? '').join('') ?? '';
     let parsed: unknown = null;
-    try { parsed = JSON.parse(text); } catch { return json({ error: 'ai_failed' }, 502); }
+    try {
+      parsed = JSON.parse(text.replace(/^\s*```(?:json)?\s*|\s*```\s*$/g, ''));
+    } catch {
+      if (finish === 'MAX_TOKENS') return json({ error: 'too_long' }, 422);
+      return json({ error: 'ai_failed', detail: `unreadable answer (${finish || 'no text'})` }, 502);
+    }
 
     return json(exam ? tidyExam(parsed) : tidyQuiz(parsed));
   } catch (error) {
     console.error(error);
-    return json({ error: 'server' }, 500);
+    return json({ error: 'server', detail: String((error as Error)?.message ?? error).slice(0, 200) }, 500);
   }
 });
