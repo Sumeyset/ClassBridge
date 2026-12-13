@@ -9,7 +9,7 @@ A class website for English lessons. The teacher makes classes, adds quizzes, re
 
 1. Create a free project at [supabase.com](https://supabase.com) (Frankfurt region is closest).
 2. In **SQL Editor**, paste all of `setup.sql` and press **Run**.
-3. In **Authentication → Users → Add user**, create your teacher account (tick "Auto confirm"). Then turn off "Allow new users to sign up".
+3. In **Authentication → Users → Add user**, create your teacher account (tick "Auto confirm"). The first account that signs in to the site becomes the main teacher.
 4. Copy the **Project URL** and the **publishable (anon) key** into the SETUP block at the top of `index.html`.
 5. Put the site online, for example by dragging the folder onto [app.netlify.com/drop](https://app.netlify.com/drop).
 6. Open the site, click **Teacher sign-in** at the bottom, and add your classes under **Class settings**. Each class gets its own name and code.
@@ -37,6 +37,18 @@ Only the signed-in teacher can use the function, so students cannot use up your 
 If something goes wrong, the message says what to fix; any code in [brackets] is the technical reason. Details are also in **Edge Functions → quiz-from-pdf → Logs**.
 If a very long exam fails, split the PDF in two and upload each half.
 On Gemini's free tier Google may use what you send to improve its services, so don't upload files with students' personal details.
+
+## Several teachers
+
+Each teacher sees only their own classes, materials, students and results.
+
+1. The main teacher (the first account that signed in) opens **Class settings → Teachers** and adds the other teacher's name and email.
+2. In Supabase, go to **Authentication → Sign In / Providers**: turn **on** "Allow new users to sign up", and turn **off** "Confirm email" (unless you have set up your own email sending).
+3. The new teacher opens the site, clicks **Teacher sign-in → Create teacher account**, and uses that email with a password of at least 8 characters.
+
+People whose email is not on the list can make an account but get no access. If you prefer to keep sign-ups off, make the new teacher's account yourself in **Authentication → Users → Add user** with the same email (tick "Auto confirm"), and give them the password.
+
+Class codes must be different across all teachers: the code tells the site which class a student belongs to.
 
 ## How it works
 

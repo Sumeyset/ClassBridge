@@ -116,7 +116,7 @@ const SUPABASE_KEY = 'PASTE_PUBLISHABLE_OR_ANON_KEY_HERE';
 <script>
 {
 const T={
-en:{app:'ClassBridge',loading:'Loading…',notConfigured:'This site is not connected to its database yet. Follow the setup guide (step 4).',teacherLink:'Teacher sign-in',tLogin:'Teacher sign-in',email:'Email',password:'Password',signIn:'Sign in',signOut:'Sign out',badLogin:'Email or password is not right.',notTeacher:'This account is not the teacher of this class.',refresh:'Refresh',removeStudent:'Remove this student',removeStudentQ:'Remove this student and all their answers?',yesRemove:'Yes, remove',already:'You have already submitted this task.',lostStudent:'We could not find your class place. Please enter your name and the class code again.',noaccess:'This page could not reach its saved data. Check your connection and open the page again.',slow:'Still connecting… the data may take a moment.',
+en:{app:'ClassBridge',loading:'Loading…',notConfigured:'This site is not connected to its database yet. Follow the setup guide (step 4).',teacherLink:'Teacher sign-in',tLogin:'Teacher sign-in',email:'Email',password:'Password',signIn:'Sign in',signOut:'Sign out',badLogin:'Email or password is not right.',notTeacher:'This email is not on the teacher list. Ask the main teacher to add you under Class settings → Teachers.',refresh:'Refresh',removeStudent:'Remove this student',removeStudentQ:'Remove this student and all their answers?',yesRemove:'Yes, remove',already:'You have already submitted this task.',lostStudent:'We could not find your class place. Please enter your name and the class code again.',noaccess:'This page could not reach its saved data. Check your connection and open the page again.',slow:'Still connecting… the data may take a moment.',
 materials:'Materials',results:'Results',settings:'Class settings',studentView:'Student view',teacherView:'Teacher view',preview:'Preview: this is what students see. Answers are not saved.',
 quiz:'Quiz',reading:'Reading',writing:'Writing',listening:'Listening',link:'Link',
 newMat:'New material',noMats:'No materials yet. Add your first quiz, reading, writing task, listening or link.',editMat:'Edit material',
@@ -146,8 +146,10 @@ examIntro:'{p} parts · {q} questions',examTimeNote:'You have {m} minutes. The t
 pdfReach:'Could not reach the PDF reader. Check that the quiz-from-pdf function is deployed in Supabase and that “Verify JWT” is turned off for it.',pdfAuth:'The PDF reader refused the request. In Supabase open Edge Functions → quiz-from-pdf → Details, turn off “Verify JWT” and save.',pdfKey:'Google refused the Gemini API key. Check GEMINI_API_KEY in Supabase → Edge Functions → Secrets.',pdfSlow:'The AI took too long. Split the PDF into smaller files and try again.',pdfLong:'The exam is too long to read in one go. Split the PDF into two files and upload each one.',pdfBlocked:'The AI stopped part-way. It sometimes refuses to copy long published texts. Try again, or split the PDF.',
 classes:'Classes',cls:'Class',allClasses:'All classes',className:'Class name',newClass:'New class',editClass:'Edit class',saveClass:'Save class',classHelp:'Each class has its own code. Students type the code of their class once, and only see the materials you give that class.',
 noClasses:'No classes yet. Add your first class under Class settings.',needClassName:'Please give the class a name.',codeUsed:'Another class already uses this code.',delClass:'Delete class',delClassQ:'Delete this class? Its students and all their answers are deleted. Your materials stay.',
-forClasses:'Classes that get this material',needClass:'Choose at least one class.',noClass:'No class',inClass:'Class: {c}',changeClass:'Join another class',nStudents:'{n} students'},
-az:{app:'ClassBridge',loading:'Yüklənir…',notConfigured:'Sayt hələ verilənlər bazasına qoşulmayıb. Quraşdırma bələdçisinə baxın (4-cü addım).',teacherLink:'Müəllim girişi',tLogin:'Müəllim girişi',email:'E-poçt',password:'Şifrə',signIn:'Daxil ol',signOut:'Çıxış',badLogin:'E-poçt və ya şifrə düzgün deyil.',notTeacher:'Bu hesab bu sinfin müəllimi deyil.',refresh:'Yenilə',removeStudent:'Bu şagirdi sil',removeStudentQ:'Bu şagird və onun bütün cavabları silinsin?',yesRemove:'Bəli, sil',already:'Bu tapşırığı artıq göndərmisiniz.',lostStudent:'Sinifdəki yerinizi tapa bilmədik. Adınızı və sinif kodunu yenidən yazın.',noaccess:'Səhifə yadda saxlanmış məlumatlara qoşula bilmədi. İnterneti yoxlayın və səhifəni yenidən açın.',slow:'Hələ qoşulur… məlumatların gəlməsi bir az çəkə bilər.',
+forClasses:'Classes that get this material',needClass:'Choose at least one class.',noClass:'No class',inClass:'Class: {c}',changeClass:'Join another class',nStudents:'{n} students',
+newTeacherAcc:'Create teacher account',haveAcc:'I already have an account',signUp:'Create account',pwShort:'Use at least 8 characters for the password.',confirmEmail:'Account made. Open the email you were sent, confirm it, then sign in here.',signupOff:'New accounts are switched off. Ask the main teacher to turn on sign-ups in Supabase, or to make your account for you.',
+teachers:'Teachers',teachersHelp:'Each teacher sees only their own classes, materials and results. Add a teacher’s email here. Then they open this site, click Teacher sign-in → Create teacher account, and use that email.',tName:'Name',addTeacher:'Add teacher',tWaiting:'Has not signed in yet',tActive:'Active',tAdmin:'Main teacher',tRemove:'Remove',tRemoveQ:'Remove this teacher? They can no longer sign in as a teacher. Their classes and materials stay in the database.',emailUsed:'This email is already on the list.',needEmail:'Please write a valid email.',you:'you'},
+az:{app:'ClassBridge',loading:'Yüklənir…',notConfigured:'Sayt hələ verilənlər bazasına qoşulmayıb. Quraşdırma bələdçisinə baxın (4-cü addım).',teacherLink:'Müəllim girişi',tLogin:'Müəllim girişi',email:'E-poçt',password:'Şifrə',signIn:'Daxil ol',signOut:'Çıxış',badLogin:'E-poçt və ya şifrə düzgün deyil.',notTeacher:'Bu e-poçt müəllim siyahısında yoxdur. Əsas müəllimdən sizi Sinif ayarları → Müəllimlər bölməsində əlavə etməsini xahiş edin.',refresh:'Yenilə',removeStudent:'Bu şagirdi sil',removeStudentQ:'Bu şagird və onun bütün cavabları silinsin?',yesRemove:'Bəli, sil',already:'Bu tapşırığı artıq göndərmisiniz.',lostStudent:'Sinifdəki yerinizi tapa bilmədik. Adınızı və sinif kodunu yenidən yazın.',noaccess:'Səhifə yadda saxlanmış məlumatlara qoşula bilmədi. İnterneti yoxlayın və səhifəni yenidən açın.',slow:'Hələ qoşulur… məlumatların gəlməsi bir az çəkə bilər.',
 materials:'Materiallar',results:'Nəticələr',settings:'Sinif ayarları',studentView:'Şagird görünüşü',teacherView:'Müəllim görünüşü',preview:'Önizləmə: şagirdlər səhifəni belə görür. Cavablar yadda saxlanmır.',
 quiz:'Test',reading:'Oxu',writing:'Yazı',listening:'Dinləmə',link:'Keçid',
 newMat:'Yeni material',noMats:'Hələ material yoxdur. İlk testinizi, oxu mətninizi, yazı tapşırığınızı, dinləmənizi və ya keçidinizi əlavə edin.',editMat:'Materialı redaktə et',
@@ -177,7 +179,9 @@ examIntro:'{p} hissə · {q} sual',examTimeNote:'{m} dəqiqəniz var. Vaxt Başl
 pdfReach:'PDF oxuyucuya qoşulmaq alınmadı. Supabase-də quiz-from-pdf funksiyasının yerləşdirildiyini və onun üçün “Verify JWT” seçiminin söndürüldüyünü yoxlayın.',pdfAuth:'PDF oxuyucu sorğunu rədd etdi. Supabase-də Edge Functions → quiz-from-pdf → Details bölməsini açın, “Verify JWT” seçimini söndürün və yadda saxlayın.',pdfKey:'Google Gemini API açarını qəbul etmədi. Supabase → Edge Functions → Secrets bölməsində GEMINI_API_KEY-i yoxlayın.',pdfSlow:'Süni intellekt çox gecikdi. PDF-i kiçik fayllara bölüb yenidən cəhd edin.',pdfLong:'İmtahan bir dəfəyə oxumaq üçün çox uzundur. PDF-i iki fayla bölün və hər birini ayrıca yükləyin.',pdfBlocked:'Süni intellekt yarıda dayandı. O, bəzən uzun nəşr olunmuş mətnləri köçürməkdən imtina edir. Yenidən cəhd edin və ya PDF-i bölün.',
 classes:'Siniflər',cls:'Sinif',allClasses:'Bütün siniflər',className:'Sinfin adı',newClass:'Yeni sinif',editClass:'Sinfi dəyiş',saveClass:'Sinfi yadda saxla',classHelp:'Hər sinfin öz kodu var. Şagirdlər öz sinfinin kodunu bir dəfə yazır və yalnız həmin sinfə verdiyiniz materialları görür.',
 noClasses:'Hələ sinif yoxdur. İlk sinfinizi Sinif ayarlarında əlavə edin.',needClassName:'Zəhmət olmasa sinfə ad verin.',codeUsed:'Bu kodu artıq başqa sinif istifadə edir.',delClass:'Sinfi sil',delClassQ:'Bu sinif silinsin? Onun şagirdləri və bütün cavabları silinəcək. Materiallarınız qalır.',
-forClasses:'Bu materialı alan siniflər',needClass:'Ən azı bir sinif seçin.',noClass:'Sinif yoxdur',inClass:'Sinif: {c}',changeClass:'Başqa sinfə qoşul',nStudents:'{n} şagird'}
+forClasses:'Bu materialı alan siniflər',needClass:'Ən azı bir sinif seçin.',noClass:'Sinif yoxdur',inClass:'Sinif: {c}',changeClass:'Başqa sinfə qoşul',nStudents:'{n} şagird',
+newTeacherAcc:'Müəllim hesabı yarat',haveAcc:'Artıq hesabım var',signUp:'Hesab yarat',pwShort:'Şifrə ən azı 8 simvol olmalıdır.',confirmEmail:'Hesab yaradıldı. Sizə göndərilən e-poçtu açın, təsdiqləyin, sonra burada daxil olun.',signupOff:'Yeni hesablar bağlıdır. Əsas müəllimdən Supabase-də qeydiyyatı açmağı və ya hesabınızı yaratmağı xahiş edin.',
+teachers:'Müəllimlər',teachersHelp:'Hər müəllim yalnız öz siniflərini, materiallarını və nəticələrini görür. Müəllimin e-poçtunu bura əlavə edin. Sonra o, bu saytı açır, Müəllim girişi → Müəllim hesabı yarat düyməsini basır və həmin e-poçtdan istifadə edir.',tName:'Ad',addTeacher:'Müəllim əlavə et',tWaiting:'Hələ daxil olmayıb',tActive:'Aktiv',tAdmin:'Əsas müəllim',tRemove:'Sil',tRemoveQ:'Bu müəllim silinsin? O, daha müəllim kimi daxil ola bilməyəcək. Onun sinifləri və materialları verilənlər bazasında qalır.',emailUsed:'Bu e-poçt artıq siyahıdadır.',needEmail:'Düzgün e-poçt yazın.',you:'siz'}
 };
 const ICON={
 quiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg>',
@@ -282,11 +286,23 @@ async function loadMe(){
   S.meReady=true;
 }
 function renderLogin(){
-  app.innerHTML=`<div class="join"><h1>${esc(t('tLogin'))}</h1><form id="lf"><label for="le">${esc(t('email'))}</label><input id="le" type="email" autocomplete="username" required>
-  <label for="lp">${esc(t('password'))}</label><input id="lp" type="password" autocomplete="current-password" required><p id="lerr" class="err" role="alert"></p><div class="row"><button type="submit">${esc(t('signIn'))}</button><a class="btn ghost" href="#">${esc(t('back'))}</a></div></form></div>`;
-  document.getElementById('lf').addEventListener('submit',async e=>{e.preventDefault();const er=document.getElementById('lerr');
-    const{error}=await S.sb.auth.signInWithPassword({email:document.getElementById('le').value.trim(),password:document.getElementById('lp').value});
-    if(error){er.textContent=t('badLogin');return}
+  const up=!!S.signup;
+  app.innerHTML=`<div class="join"><h1>${esc(up?t('newTeacherAcc'):t('tLogin'))}</h1><form id="lf"><label for="le">${esc(t('email'))}</label><input id="le" type="email" autocomplete="username" required>
+  <label for="lp">${esc(t('password'))}</label><input id="lp" type="password" autocomplete="${up?'new-password':'current-password'}" required><p id="lerr" class="err" role="alert"></p>
+  <div class="row"><button type="submit">${esc(up?t('signUp'):t('signIn'))}</button><a class="btn ghost" href="#">${esc(t('back'))}</a></div>
+  <p style="margin-top:18px"><button type="button" class="ghost" id="lmode">${esc(up?t('haveAcc'):t('newTeacherAcc'))}</button></p></form></div>`;
+  document.getElementById('lmode').onclick=()=>{S.signup=!up;renderLogin()};
+  document.getElementById('lf').addEventListener('submit',async e=>{e.preventDefault();const er=document.getElementById('lerr'),email=document.getElementById('le').value.trim().toLowerCase(),password=document.getElementById('lp').value;
+    er.className='err';
+    if(up){
+      if(password.length<8)return er.textContent=t('pwShort');
+      const{data,error}=await S.sb.auth.signUp({email,password});
+      if(error){er.textContent=/not allowed|disabled/i.test(error.message)?t('signupOff'):error.message;return}
+      if(!data.session){er.className='note';er.textContent=t('confirmEmail');S.signup=false;return}
+    }else{
+      const{error}=await S.sb.auth.signInWithPassword({email,password});
+      if(error){er.textContent=t('badLogin');return}
+    }
     const{data:ok}=await S.sb.rpc('claim_teacher');
     if(!ok){er.textContent=t('notTeacher');await S.sb.auth.signOut();return}
     location.hash='';location.reload()});
@@ -733,7 +749,19 @@ function renderSettings(){
     <label for="cn">${esc(t('className'))}</label><input id="cn" autocomplete="off" value="${esc(ed?ed.name:'')}" placeholder="B1 Monday">
     <label for="cc">${esc(t('code'))}</label><input id="cc" autocomplete="off" autocapitalize="characters" value="${esc(ed?ed.code:'')}">
     <p id="ce" class="err"></p><div class="row"><button type="submit">${esc(t('saveClass'))}</button>${ed?`<button type="button" class="ghost" id="ccancel">${esc(t('cancel'))}</button>`:''}</div></form></div>
-  <div class="card"><h2 style="margin-top:0">${esc(t('howTitle'))}</h2><ol style="padding-inline-start:20px;margin:0">${['how1','how2','how3'].map(k=>`<li style="margin-bottom:10px">${esc(t(k))}</li>`).join('')}</ol></div></div>`;
+  <div class="card"><h2 style="margin-top:0">${esc(t('howTitle'))}</h2><ol style="padding-inline-start:20px;margin:0">${['how1','how2','how3'].map(k=>`<li style="margin-bottom:10px">${esc(t(k))}</li>`).join('')}</ol></div>
+  ${S.admin?`<div class="card"><h2 style="margin-top:0">${esc(t('teachers'))}</h2><p class="mute">${esc(t('teachersHelp'))}</p>
+   <div class="list">${S.teachers.map(x=>`<div class="item"><div class="t"><h3 style="margin:0">${esc(x.name||x.email)}${x.user_id===S.uid?` <span class="mute small">(${esc(t('you'))})</span>`:''}</h3><span class="mute small" style="overflow-wrap:anywhere">${esc(x.email)}</span>
+     <div class="small" style="font-weight:600;color:${x.user_id?'var(--ok)':'var(--blue)'}">${esc(x.is_admin?t('tAdmin'):x.user_id?t('tActive'):t('tWaiting'))}</div></div>
+     ${x.user_id===S.uid?'':`<button class="danger" data-dt="${esc(x.id)}">${esc(t('tRemove'))}</button>`}</div>`).join('')}</div>
+   <form id="tf"><label for="tn">${esc(t('tName'))}</label><input id="tn" autocomplete="off"><label for="tm">${esc(t('email'))}</label><input id="tm" type="email" autocomplete="off">
+    <p id="te" class="err"></p><button type="submit">${esc(t('addTeacher'))}</button></form></div>`:''}</div>`;
+  app.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>confirmBox(t('tRemoveQ'),t('tRemove'),async()=>{const{error}=await S.sb.from('teachers').delete().eq('id',b.dataset.dt);if(error)return toast(t('saveFail'));await loadTeacher();render();toast(t('saved'))}));
+  const tf=document.getElementById('tf');if(tf)tf.addEventListener('submit',async e=>{e.preventDefault();const name=document.getElementById('tn').value.trim().slice(0,80),email=document.getElementById('tm').value.trim().toLowerCase(),er=document.getElementById('te');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return er.textContent=t('needEmail');
+    const{error}=await S.sb.from('teachers').insert({name,email});
+    if(error){er.textContent=error.code==='23505'?t('emailUsed'):t('saveFail');return}
+    await loadTeacher();render();toast(t('saved'))});
   app.querySelectorAll('[data-ecls]').forEach(b=>b.onclick=()=>{S.editCls=b.dataset.ecls;render();document.getElementById('cn').focus()});
   const cc=document.getElementById('ccancel');if(cc)cc.onclick=()=>{S.editCls=null;render()};
   app.querySelectorAll('[data-dcls]').forEach(b=>b.onclick=()=>confirmBox(t('delClassQ'),t('delClass'),async()=>{const id=b.dataset.dcls;
@@ -753,6 +781,8 @@ async function loadTeacher(){
   const sb=S.sb;
   const[m,st,su,cl]=await Promise.all([sb.from('materials').select('*').order('position'),sb.from('students').select('id,name,joined_at,class_id'),sb.from('submissions').select('*'),sb.from('classes').select('*').order('created_at')]);
   if(cl.data)S.classes=cl.data;
+  const tc=await sb.from('teachers').select('*').order('created_at');
+  S.teachers=tc.data||[];S.admin=S.teachers.some(x=>x.user_id===S.uid&&x.is_admin);
   if(S.cls!=='all'&&!S.classes.some(c=>c.id===S.cls))S.cls='all';
   if(m.data)S.mats=m.data.map(mapMat);
   if(st.data){const by={};for(const x of st.data)by[x.id]={id:x.id,name:x.name,joined:x.joined_at,cls:x.class_id,answers:{}};
@@ -767,7 +797,7 @@ const mapMat=r=>({...(r.data||{}),id:r.id,visible:r.visible,order:r.position,cla
   S.sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
   try{S.token=localStorage.getItem('ec-token')}catch(e){}
   const{data:{session}}=await S.sb.auth.getSession();
-  if(session){const{data:ok}=await S.sb.rpc('is_teacher');S.owner=!!ok}
+  if(session){S.uid=session.user?.id;const{data:ok}=await S.sb.rpc('is_teacher');S.owner=!!ok}
   if(S.owner){await loadTeacher()}
   else{if(!await loadStudentMats()){S.dbMsg=t('noaccess');return render()}await loadMe()}
   S.ready=true;render();

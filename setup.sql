@@ -60,23 +60,66 @@ do $$ declare v_code text; v_id uuid; begin
   end if;
 end $$;
 
--- Who is the teacher --------------------------------------------------
+-- Teachers ------------------------------------------------------------
+-- Several teachers can use the site. Each one sees only their own classes, materials, students and results.
+-- The main teacher (is_admin) adds other teachers by email under Class settings.
+create table if not exists public.teachers(
+  id uuid primary key default gen_random_uuid(),
+  email text not null unique check (email = lower(email)),
+  name text not null default '',
+  user_id uuid unique,
+  is_admin boolean not null default false,
+  created_at timestamptz not null default now()
+);
+alter table public.classes   add column if not exists owner uuid default auth.uid();
+alter table public.materials add column if not exists owner uuid default auth.uid();
+create index if not exists classes_owner on public.classes(owner);
+create index if not exists materials_owner on public.materials(owner);
+
+-- From the one-teacher version: that teacher becomes the main teacher and keeps everything.
+do $$ declare v_old uuid; begin
+  select teacher into v_old from public.settings where id = 1;
+  if v_old is not null then
+    if not exists (select 1 from public.teachers) then
+      insert into public.teachers(email, user_id, is_admin)
+      select lower(coalesce(u.email, '')), u.id, true from auth.users u where u.id = v_old;
+    end if;
+    update public.classes   set owner = v_old where owner is null;
+    update public.materials set owner = v_old where owner is null;
+  end if;
+end $$;
+
 create or replace function public.is_teacher() returns boolean
 language sql stable security definer set search_path = public as $$
-  select auth.uid() is not null and auth.uid() = (select teacher from public.settings where id = 1);
+  select auth.uid() is not null and exists (select 1 from public.teachers where user_id = auth.uid());
 $$;
 
--- The first account that signs in becomes the teacher (only once).
+create or replace function public.is_admin() returns boolean
+language sql stable security definer set search_path = public as $$
+  select auth.uid() is not null and exists (select 1 from public.teachers where user_id = auth.uid() and is_admin);
+$$;
+
+-- On sign-in: the very first account becomes the main teacher; later accounts must be on the teacher list.
 create or replace function public.claim_teacher() returns boolean
 language plpgsql security definer set search_path = public as $$
+declare v_email text;
 begin
   if auth.uid() is null then return false; end if;
-  update public.settings set teacher = auth.uid() where id = 1 and teacher is null;
+  if public.is_teacher() then return true; end if;
+  select lower(email) into v_email from auth.users where id = auth.uid();
+  if not exists (select 1 from public.teachers) then
+    insert into public.teachers(email, user_id, is_admin) values (coalesce(v_email, ''), auth.uid(), true);
+    update public.classes   set owner = auth.uid() where owner is null;
+    update public.materials set owner = auth.uid() where owner is null;
+  elsif v_email is not null then
+    update public.teachers set user_id = auth.uid() where email = v_email and user_id is null;
+  end if;
   return public.is_teacher();
 end $$;
 
--- Row security: students can only read visible materials; everything else is teacher-only.
+-- Row security: each teacher works only with their own rows; students go through the functions below.
 alter table public.settings    enable row level security;
+alter table public.teachers    enable row level security;
 alter table public.classes     enable row level security;
 alter table public.materials   enable row level security;
 alter table public.students    enable row level security;
@@ -84,26 +127,42 @@ alter table public.submissions enable row level security;
 
 drop policy if exists settings_teacher on public.settings;
 create policy settings_teacher on public.settings for all to authenticated
-  using (public.is_teacher()) with check (public.is_teacher());
+  using (public.is_admin()) with check (public.is_admin());
+
+drop policy if exists teachers_read on public.teachers;
+create policy teachers_read on public.teachers for select to authenticated
+  using (public.is_admin() or user_id = auth.uid());
+drop policy if exists teachers_add on public.teachers;
+create policy teachers_add on public.teachers for insert to authenticated
+  with check (public.is_admin());
+drop policy if exists teachers_change on public.teachers;
+create policy teachers_change on public.teachers for update to authenticated
+  using (public.is_admin()) with check (public.is_admin());
+drop policy if exists teachers_remove on public.teachers;
+create policy teachers_remove on public.teachers for delete to authenticated
+  using (public.is_admin() and user_id is distinct from auth.uid());
 
 drop policy if exists classes_teacher on public.classes;
 create policy classes_teacher on public.classes for all to authenticated
-  using (public.is_teacher()) with check (public.is_teacher());
+  using (public.is_teacher() and owner = auth.uid())
+  with check (public.is_teacher() and owner = auth.uid());
 
 drop policy if exists materials_read on public.materials;
-create policy materials_read on public.materials for select to authenticated
-  using (public.is_teacher());
 drop policy if exists materials_write on public.materials;
 create policy materials_write on public.materials for all to authenticated
-  using (public.is_teacher()) with check (public.is_teacher());
+  using (public.is_teacher() and owner = auth.uid())
+  with check (public.is_teacher() and owner = auth.uid()
+    and class_ids <@ coalesce((select array_agg(c.id) from public.classes c where c.owner = auth.uid()), '{}'));
 
 drop policy if exists students_teacher on public.students;
 create policy students_teacher on public.students for all to authenticated
-  using (public.is_teacher()) with check (public.is_teacher());
+  using (public.is_teacher() and exists (select 1 from public.classes c where c.id = class_id and c.owner = auth.uid()))
+  with check (public.is_teacher() and exists (select 1 from public.classes c where c.id = class_id and c.owner = auth.uid()));
 
 drop policy if exists submissions_teacher on public.submissions;
 create policy submissions_teacher on public.submissions for all to authenticated
-  using (public.is_teacher()) with check (public.is_teacher());
+  using (public.is_teacher() and exists (select 1 from public.materials m where m.id = material_id and m.owner = auth.uid()))
+  with check (public.is_teacher() and exists (select 1 from public.materials m where m.id = material_id and m.owner = auth.uid()));
 
 -- Student actions (no account needed) ----------------------------------
 create or replace function public.join_class(p_name text, p_code text) returns uuid
@@ -193,15 +252,17 @@ revoke all on function public.submit_answer(uuid, uuid, jsonb) from public;
 revoke all on function public.student_materials(uuid) from public;
 revoke all on function public.claim_teacher() from public;
 revoke all on function public.is_teacher() from public;
+revoke all on function public.is_admin() from public;
 grant execute on function public.join_class(text, text) to anon, authenticated;
 grant execute on function public.student_me(uuid) to anon, authenticated;
 grant execute on function public.submit_answer(uuid, uuid, jsonb) to anon, authenticated;
 grant execute on function public.student_materials(uuid) to anon, authenticated;
 grant execute on function public.claim_teacher() to authenticated;
 grant execute on function public.is_teacher() to anon, authenticated;
+grant execute on function public.is_admin() to authenticated;
 
 revoke all on public.materials from anon;
-grant select, insert, update, delete on public.settings, public.classes, public.materials, public.students, public.submissions to authenticated;
+grant select, insert, update, delete on public.settings, public.teachers, public.classes, public.materials, public.students, public.submissions to authenticated;
 
 -- Audio / video files for listening tasks --------------------------------
 insert into storage.buckets (id, name, public) values ('audio', 'audio', true)
