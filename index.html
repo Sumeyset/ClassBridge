@@ -84,6 +84,7 @@ th{font-size:14px;font-weight:600;color:var(--mute)}
 .drawer>div{background:var(--bg);width:min(620px,100%);height:100%;overflow:auto;padding:24px}
 .sec{border:2px solid var(--line);border-radius:14px;padding:16px;margin:18px 0}
 .hframe iframe{display:block;width:100%;height:max(480px,calc(100vh - 150px));border:2px solid var(--line);border-radius:14px;background:#fff}
+.stus{flex-basis:100%;margin-top:8px}.stus summary{cursor:pointer;font-weight:600;padding:6px 0}.stus ul{list-style:none;margin:6px 0 0;padding:0}.stus li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.stus li button{padding:6px 12px;min-height:0}
 .hbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:0 0 10px}.hbar .hfin{display:none}
 .hframe.full{position:fixed;inset:0;z-index:8;background:var(--bg);padding:10px;display:flex;flex-direction:column}.hframe.full iframe{flex:1;height:auto;min-height:0}.hframe.full .hfin{display:inline-flex}.hframe.full #hmsg:empty{display:none}
 body:has(.hframe.full){overflow:hidden}
@@ -126,7 +127,7 @@ const SUPABASE_KEY = 'PASTE_PUBLISHABLE_OR_ANON_KEY_HERE';
 <script>
 {
 const T={
-en:{app:'ClassBridge',loading:'Loading…',notConfigured:'This site is not connected to its database yet. Follow the setup guide (step 4).',teacherLink:'Teacher sign-in',tLogin:'Teacher sign-in',email:'Email',password:'Password',signIn:'Sign in',signOut:'Sign out',badLogin:'Email or password is not right.',notTeacher:'This email is not on the teacher list. Ask the main teacher to add you under Class settings → Teachers.',refresh:'Refresh',removeStudent:'Remove this student',removeStudentQ:'Remove this student and all their answers?',yesRemove:'Yes, remove',already:'You have already submitted this task.',lostStudent:'We could not find your class place. Please enter your name and the class code again.',noaccess:'This page could not reach its saved data. Check your connection and open the page again.',slow:'Still connecting… the data may take a moment.',
+en:{app:'ClassBridge',loading:'Loading…',notConfigured:'This site is not connected to its database yet. Follow the setup guide (step 4).',teacherLink:'Teacher sign-in',tLogin:'Teacher sign-in',email:'Email',password:'Password',signIn:'Sign in',signOut:'Sign out',badLogin:'Email or password is not right.',notTeacher:'This email is not on the teacher list. Ask the main teacher to add you under Class settings → Teachers.',refresh:'Refresh',removeStudent:'Remove this student',removeStudentQ:'Remove this student and all their answers?',removeStudentNamed:'Remove {n} from the class? All their answers and results are deleted too. They can join again with the class code.',studentRemoved:'{n} was removed.',studentsList:'Students ({n})',noStudentsYet:'No students yet.',nDone:'{n} done',remove:'Remove',yesRemove:'Yes, remove',already:'You have already submitted this task.',lostStudent:'We could not find your class place. Please enter your name and the class code again.',noaccess:'This page could not reach its saved data. Check your connection and open the page again.',slow:'Still connecting… the data may take a moment.',
 materials:'Materials',results:'Results',settings:'Class settings',studentView:'Student view',teacherView:'Teacher view',preview:'Preview: this is what students see. Answers are not saved.',
 quiz:'Quiz',reading:'Reading',writing:'Writing',listening:'Listening',link:'Link',
 newMat:'New material',noMats:'No materials yet. Add your first quiz, reading, writing task, listening or link.',editMat:'Edit material',
@@ -164,7 +165,7 @@ rubric:'Writing rubric',rubricHelp:'How writing is graded in this class. When yo
 aiGradeAll:'Grade all with AI',aiGradeAllQ:'Let the AI grade all {n} ungraded answers? The grades are saved; you can check and change them afterwards.',aiGradingN:'Grading {i} of {n}…',aiGradeDone:'Graded {n} answers. Check them in the table.',aiErrors:'Mistakes',annulled:'Annulled',pdfWait:'Google’s AI is busy right now. Trying again in {s} seconds…',examPartMsg:'Reading part {i} of {n}: {p}…',examMissed:'The AI could not read these parts: {p}. They are there but empty: fill them in, or press “Read the exam PDF with AI” to try again.',
 newTeacherAcc:'Create teacher account',haveAcc:'I already have an account',signUp:'Create account',pwShort:'Use at least 8 characters for the password.',confirmEmail:'Account made. Open the email you were sent, confirm it, then sign in here.',signupOff:'New accounts are switched off. Ask the main teacher to turn on sign-ups in Supabase, or to make your account for you.',
 teachers:'Teachers',teachersHelp:'Each teacher sees only their own classes, materials and results. Add a teacher’s email here. Then they open this site, click Teacher sign-in → Create teacher account, and use that email.',tName:'Name',addTeacher:'Add teacher',tWaiting:'Has not signed in yet',tActive:'Active',tAdmin:'Main teacher',tRemove:'Remove',tRemoveQ:'Remove this teacher? They can no longer sign in as a teacher. Their classes and materials stay in the database.',emailUsed:'This email is already on the list.',needEmail:'Please write a valid email.',you:'you'},
-az:{app:'ClassBridge',loading:'Yüklənir…',notConfigured:'Sayt hələ verilənlər bazasına qoşulmayıb. Quraşdırma bələdçisinə baxın (4-cü addım).',teacherLink:'Müəllim girişi',tLogin:'Müəllim girişi',email:'E-poçt',password:'Şifrə',signIn:'Daxil ol',signOut:'Çıxış',badLogin:'E-poçt və ya şifrə düzgün deyil.',notTeacher:'Bu e-poçt müəllim siyahısında yoxdur. Əsas müəllimdən sizi Sinif ayarları → Müəllimlər bölməsində əlavə etməsini xahiş edin.',refresh:'Yenilə',removeStudent:'Bu şagirdi sil',removeStudentQ:'Bu şagird və onun bütün cavabları silinsin?',yesRemove:'Bəli, sil',already:'Bu tapşırığı artıq göndərmisiniz.',lostStudent:'Sinifdəki yerinizi tapa bilmədik. Adınızı və sinif kodunu yenidən yazın.',noaccess:'Səhifə yadda saxlanmış məlumatlara qoşula bilmədi. İnterneti yoxlayın və səhifəni yenidən açın.',slow:'Hələ qoşulur… məlumatların gəlməsi bir az çəkə bilər.',
+az:{app:'ClassBridge',loading:'Yüklənir…',notConfigured:'Sayt hələ verilənlər bazasına qoşulmayıb. Quraşdırma bələdçisinə baxın (4-cü addım).',teacherLink:'Müəllim girişi',tLogin:'Müəllim girişi',email:'E-poçt',password:'Şifrə',signIn:'Daxil ol',signOut:'Çıxış',badLogin:'E-poçt və ya şifrə düzgün deyil.',notTeacher:'Bu e-poçt müəllim siyahısında yoxdur. Əsas müəllimdən sizi Sinif ayarları → Müəllimlər bölməsində əlavə etməsini xahiş edin.',refresh:'Yenilə',removeStudent:'Bu şagirdi sil',removeStudentQ:'Bu şagird və onun bütün cavabları silinsin?',removeStudentNamed:'{n} sinifdən silinsin? Bütün cavabları və nəticələri də silinəcək. Sinif kodu ilə yenidən qoşula bilər.',studentRemoved:'{n} silindi.',studentsList:'Şagirdlər ({n})',noStudentsYet:'Hələ şagird yoxdur.',nDone:'{n} tapşırıq',remove:'Sil',yesRemove:'Bəli, sil',already:'Bu tapşırığı artıq göndərmisiniz.',lostStudent:'Sinifdəki yerinizi tapa bilmədik. Adınızı və sinif kodunu yenidən yazın.',noaccess:'Səhifə yadda saxlanmış məlumatlara qoşula bilmədi. İnterneti yoxlayın və səhifəni yenidən açın.',slow:'Hələ qoşulur… məlumatların gəlməsi bir az çəkə bilər.',
 materials:'Materiallar',results:'Nəticələr',settings:'Sinif ayarları',studentView:'Şagird görünüşü',teacherView:'Müəllim görünüşü',preview:'Önizləmə: şagirdlər səhifəni belə görür. Cavablar yadda saxlanmır.',
 quiz:'Test',reading:'Oxu',writing:'Yazı',listening:'Dinləmə',link:'Keçid',
 newMat:'Yeni material',noMats:'Hələ material yoxdur. İlk testinizi, oxu mətninizi, yazı tapşırığınızı, dinləmənizi və ya keçidinizi əlavə edin.',editMat:'Materialı redaktə et',
@@ -1112,7 +1113,7 @@ function renderResults(){
   document.getElementById('rf').onclick=async()=>{await loadTeacher();render()};
   app.querySelectorAll('[data-stu]').forEach(b=>b.onclick=()=>{const s=S.subs.find(x=>x.id===b.dataset.stu);if(!s)return;
     drawer(`<div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(s.name)}</h2><button class="ghost" data-close>${esc(t('close'))}</button></div><p class="mute">${esc(t('joined'))}: ${esc(new Date(s.joined).toLocaleDateString(S.lang==='az'?'az-AZ':'en-GB'))}</p><button class="danger" id="rmstu">${esc(t('removeStudent'))}</button>`);
-    document.getElementById('rmstu').onclick=()=>confirmBox(t('removeStudentQ'),t('yesRemove'),async()=>{const{error}=await S.sb.from('students').delete().eq('id',s.id);if(error)return toast(t('saveFail'));await loadTeacher();render()})});
+    document.getElementById('rmstu').onclick=()=>{layer.innerHTML='';removeStudent(s.id)}});
   document.getElementById('copy').onclick=async()=>{const rows=[[t('student'),...mats.map(m=>m.title),t('avg')],...subs.map(s=>[s.name,...mats.map(m=>{const c=cellOf(m,s.answers?.[m.id]);return c.txt==='—'?'':c.txt}),stAvg(s)])];
     try{await navigator.clipboard.writeText(rows.map(r=>r.map(x=>String(x).replace(/[\t\n]/g,' ')).join('\t')).join('\n'));toast(t('copied'))}catch(e){toast(t('copyFail'))}};
 }
@@ -1196,12 +1197,26 @@ function openTask(mid){
 }
 
 /* ---------- teacher: settings ---------- */
+// The students of one class, each with a Remove button (their answers go too).
+function stuList(cid){
+  const list=S.subs.filter(s=>s.cls===cid).sort((a,b)=>a.name.localeCompare(b.name));
+  if(!list.length)return`<p class="mute small" style="flex-basis:100%;margin:6px 0 0">${esc(t('noStudentsYet'))}</p>`;
+  return`<details class="stus" ${S.openCls===cid?'open':''} data-stus="${esc(cid)}"><summary>${esc(t('studentsList',{n:list.length}))}</summary><ul>${list.map(s=>`<li><span><b>${esc(s.name)}</b> <span class="mute small">· ${esc(t('joined'))} ${esc(new Date(s.joined).toLocaleDateString(S.lang==='az'?'az-AZ':'en-GB'))} · ${esc(t('nDone',{n:Object.keys(s.answers||{}).length}))}</span></span><button class="danger" type="button" data-rmstu="${esc(s.id)}" aria-label="${esc(t('removeStudent')+': '+s.name)}">${esc(t('remove'))}</button></li>`).join('')}</ul></details>`;
+}
+async function removeStudent(id){
+  const s=S.subs.find(x=>x.id===id);if(!s)return;
+  confirmBox(t('removeStudentNamed',{n:s.name}),t('yesRemove'),async()=>{
+    const{error}=await S.sb.from('students').delete().eq('id',id);
+    await loadTeacher();
+    if(error||S.subs.some(x=>x.id===id))return toast(t('saveFail'));
+    render();toast(t('studentRemoved',{n:s.name}))});
+}
 function renderSettings(){
   const ed=S.classes.find(c=>c.id===S.editCls),count=id=>S.subs.filter(s=>s.cls===id).length;
   app.innerHTML=`<h1>${esc(t('settings'))}</h1><div class="grid" style="margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
   <div class="card"><h2 style="margin-top:0">${esc(t('classes'))}</h2><p class="mute">${esc(t('classHelp'))}</p>
    ${S.classes.length?`<div class="list">${S.classes.map(c=>`<div class="item"><div class="t"><h3 style="margin:0">${esc(c.name)}</h3><span class="mute small">${esc(t('code'))}: </span><b style="font-size:20px;letter-spacing:.04em">${esc(c.code)}</b> <span class="mute small">· ${esc(t('nStudents',{n:count(c.id)}))}</span></div>
-     <button class="ghost" data-ecls="${esc(c.id)}">${esc(t('edit'))}</button><button class="danger" data-dcls="${esc(c.id)}">${esc(t('delClass'))}</button></div>`).join('')}</div>`:''}
+     <button class="ghost" data-ecls="${esc(c.id)}">${esc(t('edit'))}</button><button class="danger" data-dcls="${esc(c.id)}">${esc(t('delClass'))}</button>${stuList(c.id)}</div>`).join('')}</div>`:''}
    <form id="cf"><h3 style="margin-top:20px">${esc(ed?t('editClass'):t('newClass'))}</h3>
     <label for="cn">${esc(t('className'))}</label><input id="cn" autocomplete="off" value="${esc(ed?ed.name:'')}" placeholder="B1 Monday">
     <label for="cc">${esc(t('code'))}</label><input id="cc" autocomplete="off" autocapitalize="characters" value="${esc(ed?ed.code:'')}">
@@ -1214,6 +1229,8 @@ function renderSettings(){
      ${x.user_id===S.uid?'':`<button class="danger" data-dt="${esc(x.id)}">${esc(t('tRemove'))}</button>`}</div>`).join('')}</div>
    <form id="tf"><label for="tn">${esc(t('tName'))}</label><input id="tn" autocomplete="off"><label for="tm">${esc(t('email'))}</label><input id="tm" type="email" autocomplete="off">
     <p id="te" class="err"></p><button type="submit">${esc(t('addTeacher'))}</button></form></div>`:''}</div>`;
+  app.querySelectorAll('[data-stus]').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)S.openCls=d.dataset.stus;else if(S.openCls===d.dataset.stus)S.openCls=null}));
+  app.querySelectorAll('[data-rmstu]').forEach(b=>b.onclick=()=>removeStudent(b.dataset.rmstu));
   app.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>confirmBox(t('tRemoveQ'),t('tRemove'),async()=>{const{error}=await S.sb.from('teachers').delete().eq('id',b.dataset.dt);if(error)return toast(t('saveFail'));await loadTeacher();render();toast(t('saved'))}));
   const tf=document.getElementById('tf');if(tf)tf.addEventListener('submit',async e=>{e.preventDefault();const name=document.getElementById('tn').value.trim().slice(0,80),email=document.getElementById('tm').value.trim().toLowerCase(),er=document.getElementById('te');
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return er.textContent=t('needEmail');
