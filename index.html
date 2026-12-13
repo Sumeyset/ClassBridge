@@ -83,7 +83,8 @@ th{font-size:14px;font-weight:600;color:var(--mute)}
 .drawer{position:fixed;inset:0;background:rgb(0 0 0/.45);display:flex;justify-content:flex-end;z-index:9}
 .drawer>div{background:var(--bg);width:min(620px,100%);height:100%;overflow:auto;padding:24px}
 .sec{border:2px solid var(--line);border-radius:14px;padding:16px;margin:18px 0}
-.pic{position:relative;display:inline-block}.pic button{position:absolute;top:4px;right:4px;padding:2px 8px;min-height:0}
+.hframe iframe{display:block;width:100%;border:2px solid var(--line);border-radius:14px;background:#fff}
+.thumbs .pic{position:relative;display:inline-block;padding:0;background:none;border-radius:0}.thumbs .pic button{position:absolute;top:4px;right:4px;padding:2px 8px;min-height:0}
 .pages img{display:block;width:auto;max-width:100%;height:auto;border:2px solid var(--line);border-radius:10px;margin:0 0 10px;background:#fff}
 @media(min-width:960px){.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}.split .pages{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}}
 .optrow{display:flex;flex-wrap:wrap;gap:8px}.optrow .opt{margin:0;min-width:84px}
@@ -144,7 +145,7 @@ howTitle:'How students join',how1:'Send students the link to this website and th
 exportTitle:'Copy results',exportBtn:'Copy results as a table',copied:'Copied. Paste into Excel or Google Sheets.',copyFail:'Copying is not allowed here.',
 studentsLabel:'students',tasksLabel:'tasks',toGrade:'writing tasks to grade',
 fromPdf:'Make from PDF',fromPdfHint:'Pick a PDF or a photo of your questions. AI fills in the quiz below, then you check it and save.',choosePdf:'Choose PDF or photo',pdfReading:'Reading your file… this can take up to a minute.',pdfDone:'Added {n} questions. Check them, then press Save.',pdfGuessed:'Answers guessed by the AI: {g} (marked in red). Please check them.',pdfNone:'No questions were found in that file.',pdfBig:'That file is too big. The limit is 12 MB. Try splitting it into smaller PDFs.',pdfType:'Please choose a PDF, PNG, JPG or WebP file.',pdfBusy:'The AI is busy right now. Please try again in a minute.',pdfSetup:'The PDF reader is not set up yet. See “Quiz from PDF” in the setup guide.',pdfFail:'Could not read that file. Try again, or try a clearer copy.',aiGuess:'AI guessed the answer: check it',
-examBtn:'Upload mock exam',examHint:'AI reads every part of the exam, part by part, and copies each question with its options as text, plus the correct answers. It arrives as a hidden draft for you to check.',examReading:'Reading the exam… a long exam can take up to two minutes.',examDone:'The online exam is ready as a hidden draft. Check the questions and answers in every part, add the recordings for listening parts, tick “Visible to students” and save.',examNone:'No exam parts were found in that file.',examAudio:'Add the recording here.',
+html:'HTML activity',htmlBtn:'Upload HTML activities',htmlHint:'Quizzes, games or lessons you made as an .html file (for example with AI). Pick one or several files: each becomes an activity for the class selected above. Students do it here, and you see their score and answers in Results.',htmlFile:'HTML file',htmlNeed:'Please upload the HTML file.',htmlBad:'Not an HTML file: {f}',htmlBig:'Too big (5 MB at most): {f}',htmlAdded:'Added {n} HTML activities. Students can open them now.',htmlUploading:'Uploading {f}…',htmlTipT:'Exact results from AI-made quizzes',htmlTip:'When you ask an AI to make a quiz, add this sentence to your request. The quiz will then send the exact score and every answer to ClassBridge when the student finishes:',htmlPrompt:'When the student finishes the quiz, run this JavaScript: window.parent.postMessage({type: "classbridge", score: NUMBER_OF_CORRECT_ANSWERS, max: NUMBER_OF_QUESTIONS, answers: [{q: "question text", a: "student\'s answer", correct: true}]}, "*"); Put everything (styles, scripts, pictures) in this one HTML file.',copy:'Copy',copied:'Copied',htmlWithout:'Without it, ClassBridge reads the score the quiz shows on the screen (like "Score: 7/10") and saves what the student saw.',htmlFinish:'Finish and send my result',htmlLoading:'Loading the activity…',htmlLoadFail:'Could not load the activity. Check your internet and try again.',htmlFound:'Your result: {s}. Send it to your teacher now? You can send only once.',htmlNoScoreQ:'Send your work to your teacher now? You can send only once.',htmlSentAuto:'Your result was sent to your teacher.',htmlFirst:'Your result is saved. You can do the activity again for practice, but only the first result counts.',htmlSrcQuiz:'Score sent by the activity',htmlSrcScreen:'Score read from the screen',htmlNoScore:'No score was found on the screen.',htmlItems:'Answers',htmlScreen:'What the student saw at the end',htmlReplace:'Replace the file',htmlOpen:'Open the file',examBtn:'Upload mock exam',examHint:'AI reads every part of the exam, part by part, and copies each question with its options as text, plus the correct answers. It arrives as a hidden draft for you to check.',examReading:'Reading the exam… a long exam can take up to two minutes.',examDone:'The online exam is ready as a hidden draft. Check the questions and answers in every part, add the recordings for listening parts, tick “Visible to students” and save.',examNone:'No exam parts were found in that file.',examAudio:'Add the recording here.',
 exam:'Exam',part:'Part {n}',partType:'Part type',grammar:'Grammar / vocabulary',addPart:'Add part',rmPart:'Delete part',partTitle:'Part title',timeLimit:'Time limit in minutes (0 = no limit)',
 rePdf:'Read the exam PDF with AI',rePdfHint:'Pick the exam PDF or a photo. AI reads it and fills in the parts below. You check it, then save.',replaceQ:'Replace all parts of this exam with what the AI reads from the file?',yesReplace:'Yes, replace',needPrompt:'Every writing part needs a writing task.',
 examIntro:'{p} parts · {q} questions',examTimeNote:'You have {m} minutes. The timer starts when you press Start and keeps running if you close the page.',startExam:'Start the exam',timeLeft:'Time left',timeUp:'Time is up. Your answers were sent.',emptyLeft:'{n} answers are still empty. Submit anyway?',yesSubmit:'Yes, submit',
@@ -182,7 +183,7 @@ howTitle:'Şagirdlər necə qoşulur',how1:'Şagirdlərə bu saytın keçidini v
 exportTitle:'Nəticələri kopyala',exportBtn:'Nəticələri cədvəl kimi kopyala',copied:'Kopyalandı. Excel və ya Google Sheets-ə yapışdırın.',copyFail:'Burada kopyalamağa icazə verilmir.',
 studentsLabel:'şagird',tasksLabel:'tapşırıq',toGrade:'qiymətləndiriləcək yazı',
 fromPdf:'PDF-dən yarat',fromPdfHint:'Suallarınızın PDF-ini və ya şəklini seçin. Süni intellekt aşağıdakı testi doldurur, siz yoxlayıb yadda saxlayırsınız.',choosePdf:'PDF və ya şəkil seçin',pdfReading:'Fayl oxunur… bu bir dəqiqəyə qədər çəkə bilər.',pdfDone:'{n} sual əlavə olundu. Yoxlayın, sonra Yadda saxla düyməsini basın.',pdfGuessed:'{g} cavabı süni intellekt təxmin edib (qırmızı ilə işarələnib). Zəhmət olmasa yoxlayın.',pdfNone:'Bu faylda sual tapılmadı.',pdfBig:'Fayl çox böyükdür. Limit 12 MB-dır. Onu kiçik PDF-lərə bölməyə çalışın.',pdfType:'PDF, PNG, JPG və ya WebP faylı seçin.',pdfBusy:'Süni intellekt hazırda məşğuldur. Bir dəqiqədən sonra yenidən cəhd edin.',pdfSetup:'PDF oxuyucu hələ quraşdırılmayıb. Quraşdırma bələdçisində “Quiz from PDF” bölməsinə baxın.',pdfFail:'Faylı oxumaq alınmadı. Yenidən cəhd edin və ya daha aydın nüsxə seçin.',aiGuess:'Cavabı süni intellekt təxmin edib: yoxlayın',
-examBtn:'Sınaq imtahanı yüklə',examHint:'Süni intellekt imtahanı hissə-hissə oxuyur, hər sualı variantları ilə birlikdə mətn kimi köçürür və düzgün cavabları tapır. O, yoxlamanız üçün gizli qaralama kimi gəlir.',examReading:'İmtahan oxunur… uzun imtahan iki dəqiqəyə qədər çəkə bilər.',examDone:'Onlayn imtahan gizli qaralama kimi hazırdır. Hər hissədə sualları və cavabları yoxlayın, dinləmə hissələrinə səs yazılarını əlavə edin, “Şagirdlərə görünsün” qutusunu işarələyib yadda saxlayın.',examNone:'Bu faylda imtahan hissəsi tapılmadı.',examAudio:'Səs yazısını bura əlavə edin.',
+html:'HTML tapşırıq',htmlBtn:'HTML tapşırıqlar yüklə',htmlHint:'.html fayl kimi hazırladığınız testlər, oyunlar və ya dərslər (məsələn, süni intellektlə). Bir və ya bir neçə fayl seçin: hər biri yuxarıda seçilmiş sinif üçün tapşırıq olur. Şagirdlər onu burada edir, siz isə nəticələrini və cavablarını Nəticələr bölməsində görürsünüz.',htmlFile:'HTML fayl',htmlNeed:'Zəhmət olmasa HTML faylı yükləyin.',htmlBad:'HTML fayl deyil: {f}',htmlBig:'Çox böyükdür (ən çox 5 MB): {f}',htmlAdded:'{n} HTML tapşırıq əlavə olundu. Şagirdlər onları indi aça bilər.',htmlUploading:'{f} yüklənir…',htmlTipT:'Süni intellektlə hazırlanmış testlərdən dəqiq nəticələr',htmlTip:'Süni intellektdən test hazırlamağı xahiş edəndə sorğunuza bu cümləni əlavə edin. Şagird bitirəndə test dəqiq balı və bütün cavabları ClassBridge-ə göndərəcək:',htmlPrompt:'When the student finishes the quiz, run this JavaScript: window.parent.postMessage({type: "classbridge", score: NUMBER_OF_CORRECT_ANSWERS, max: NUMBER_OF_QUESTIONS, answers: [{q: "question text", a: "student\'s answer", correct: true}]}, "*"); Put everything (styles, scripts, pictures) in this one HTML file.',copy:'Köçür',copied:'Köçürüldü',htmlWithout:'Bu olmadan ClassBridge testin ekranda göstərdiyi nəticəni (məs. "Score: 7/10") oxuyur və şagirdin sonda gördüyünü saxlayır.',htmlFinish:'Bitirdim, nəticəmi göndər',htmlLoading:'Tapşırıq yüklənir…',htmlLoadFail:'Tapşırıq yüklənmədi. İnterneti yoxlayıb yenidən cəhd edin.',htmlFound:'Nəticəniz: {s}. İndi müəllimə göndərilsin? Yalnız bir dəfə göndərə bilərsiniz.',htmlNoScoreQ:'İşiniz indi müəllimə göndərilsin? Yalnız bir dəfə göndərə bilərsiniz.',htmlSentAuto:'Nəticəniz müəllimə göndərildi.',htmlFirst:'Nəticəniz saxlanıldı. Məşq üçün tapşırığı yenidən edə bilərsiniz, amma yalnız birinci nəticə sayılır.',htmlSrcQuiz:'Balı tapşırıq özü göndərib',htmlSrcScreen:'Bal ekrandan oxunub',htmlNoScore:'Ekranda bal tapılmadı.',htmlItems:'Cavablar',htmlScreen:'Şagirdin sonda gördüyü',htmlReplace:'Faylı dəyiş',htmlOpen:'Faylı aç',examBtn:'Sınaq imtahanı yüklə',examHint:'Süni intellekt imtahanı hissə-hissə oxuyur, hər sualı variantları ilə birlikdə mətn kimi köçürür və düzgün cavabları tapır. O, yoxlamanız üçün gizli qaralama kimi gəlir.',examReading:'İmtahan oxunur… uzun imtahan iki dəqiqəyə qədər çəkə bilər.',examDone:'Onlayn imtahan gizli qaralama kimi hazırdır. Hər hissədə sualları və cavabları yoxlayın, dinləmə hissələrinə səs yazılarını əlavə edin, “Şagirdlərə görünsün” qutusunu işarələyib yadda saxlayın.',examNone:'Bu faylda imtahan hissəsi tapılmadı.',examAudio:'Səs yazısını bura əlavə edin.',
 exam:'İmtahan',part:'Hissə {n}',partType:'Hissənin növü',grammar:'Qrammatika / lüğət',addPart:'Hissə əlavə et',rmPart:'Hissəni sil',partTitle:'Hissənin adı',timeLimit:'Vaxt limiti, dəqiqə (0 = limitsiz)',
 rePdf:'İmtahan PDF-ini süni intellektlə oxu',rePdfHint:'İmtahanın PDF-ini və ya şəklini seçin. Süni intellekt onu oxuyur və aşağıdakı hissələri doldurur. Siz yoxlayıb yadda saxlayırsınız.',replaceQ:'Bu imtahanın bütün hissələri süni intellektin fayldan oxuduqları ilə əvəz olunsun?',yesReplace:'Bəli, əvəz et',needPrompt:'Hər yazı hissəsində yazı tapşırığı olmalıdır.',
 examIntro:'{p} hissə · {q} sual',examTimeNote:'{m} dəqiqəniz var. Vaxt Başla düyməsini basanda başlayır və səhifəni bağlasanız da dayanmır.',startExam:'İmtahana başla',timeLeft:'Qalan vaxt',timeUp:'Vaxt bitdi. Cavablarınız göndərildi.',emptyLeft:'{n} cavab hələ boşdur. Yenə də göndərilsin?',yesSubmit:'Bəli, göndər',
@@ -199,13 +200,14 @@ newTeacherAcc:'Müəllim hesabı yarat',haveAcc:'Artıq hesabım var',signUp:'He
 teachers:'Müəllimlər',teachersHelp:'Hər müəllim yalnız öz siniflərini, materiallarını və nəticələrini görür. Müəllimin e-poçtunu bura əlavə edin. Sonra o, bu saytı açır, Müəllim girişi → Müəllim hesabı yarat düyməsini basır və həmin e-poçtdan istifadə edir.',tName:'Ad',addTeacher:'Müəllim əlavə et',tWaiting:'Hələ daxil olmayıb',tActive:'Aktiv',tAdmin:'Əsas müəllim',tRemove:'Sil',tRemoveQ:'Bu müəllim silinsin? O, daha müəllim kimi daxil ola bilməyəcək. Onun sinifləri və materialları verilənlər bazasında qalır.',emailUsed:'Bu e-poçt artıq siyahıdadır.',needEmail:'Düzgün e-poçt yazın.',you:'siz'}
 };
 const ICON={
+html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></svg>',
 quiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg>',
 reading:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg>',
 writing:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>',
 listening:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>',
 link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>',
 exam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/><circle cx="17" cy="17" r="0.5"/></svg>'};
-const TYPES=['quiz','reading','writing','listening','link','exam'];
+const TYPES=['quiz','reading','writing','listening','link','exam','html'];
 const SECS=['reading','listening','grammar','writing'];
 // Open questions: answered in sentences, checked by the teacher (with the writing), never auto-marked.
 const isOpen=q=>q.kind==='open';
@@ -384,6 +386,10 @@ function renderDo(me){
   if(m.type==='listening')body+=mediaHtml(m);
   if(m.type==='link'&&/^https:\/\//i.test(m.url||''))body+=`<p><a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">${esc(t('openLink'))}</a></p><p class="mute small" style="overflow-wrap:anywhere">${esc(m.url)}</p>`;
   if(m.type==='writing'&&m.prompt)body+=`<div class="reading">${esc(m.prompt)}</div>`;
+  if(m.type==='html'){
+    if(a)body+=`<p class="status done">✓ ${esc(t('htmlFirst'))}</p>`;
+    body+=htmlFrame();
+  }
   if(hasQs(m)){
     body+=`<h2>${esc(t('questions'))}</h2>`+qs.map((q,i)=>qBlock(q,i,a,a?a.answers?.[i]:d['q'+i])).join('');
   }
@@ -395,13 +401,14 @@ function renderDo(me){
   }
   if(a&&a.max)body=`<div class="note"><span class="mute">${esc(t('yourScore'))}</span><div class="stat">${esc(a.score)}/${esc(a.max)}</div></div>`+body;
   if(a&&a.fb&&m.type!=='writing')body+=`<div class="note"><b>${esc(t('feedback'))}</b><p style="margin:6px 0 0;white-space:pre-wrap">${esc(a.fb)}</p></div>`;
-  const label=hasQs(m)||m.type==='writing'?t('submit'):t('markDone');
+  const label=m.type==='html'?t('htmlFinish'):hasQs(m)||m.type==='writing'?t('submit'):t('markDone');
   app.innerHTML=`${S.preview?`<p class="note">${esc(t('preview'))}</p>`:''}<p><button class="ghost" id="back">← ${esc(t('back'))}</button></p>
   ${chip(m.type)}<h1 style="margin-top:12px">${esc(m.title)}</h1>${m.instr?`<p style="white-space:pre-wrap;max-width:75ch">${esc(m.instr)}</p>`:''}
-  ${body}${a?(m.type!=='writing'&&!hasQs(m)?`<p class="status done">✓ ${esc(t('done'))}</p>`:''):`<p id="de" class="err" role="alert"></p><button id="sub">${esc(label)}</button>`}`;
+  ${body}${a?(m.type!=='writing'&&m.type!=='html'&&!hasQs(m)?`<p class="status done">✓ ${esc(t('done'))}</p>`:''):`<p id="de" class="err" role="alert"></p><button id="sub">${esc(label)}</button>`}`;
   document.getElementById('back').addEventListener('click',()=>{S.view=null;render()});
   const w=document.getElementById('wtext');if(w&&!a)w.addEventListener('input',()=>{document.getElementById('wc').textContent=t('words',{n:wc(w.value)})+(m.minWords?' · min '+m.minWords:'')});
-  const sb=document.getElementById('sub');if(sb)sb.addEventListener('click',()=>submitTask(m));
+  const sb=document.getElementById('sub');if(sb)sb.addEventListener('click',()=>m.type==='html'?htmlFinish(m):submitTask(m));
+  if(m.type==='html')loadHtmlInto(m);
 }
 function isRight(q,given){if(isOpen(q))return false;if(q.kind==='mc')return given===q.ans;const g=norm(given);return!!g&&String(q.acc||'').split('|').map(norm).filter(Boolean).includes(g)}
 async function submitTask(m){
@@ -491,13 +498,16 @@ function renderMaterials(){
    <div class="row" style="gap:28px;margin:14px 0 18px"><div><div class="stat">${L.length}</div><span class="mute small">${esc(t('tasksLabel'))}</span></div><div><div class="stat">${subs.length}</div><span class="mute small">${esc(t('studentsLabel'))}</span></div><div><div class="stat" style="color:var(--pen)">${toGrade}</div><span class="mute small">${esc(t('toGrade'))}</span></div></div>
    <div class="row">${TYPES.map(ty=>`<button class="ghost" data-new="${ty}">${ICON[ty].replace('<svg','<svg width="20" height="20"')} ${esc(t(ty))}</button>`).join('')}</div>
    <div class="note" style="margin-top:16px"><div class="row"><label class="btn" for="examfile" id="exambtn">${esc(t('examBtn'))}</label><input type="file" id="examfile" accept="application/pdf,image/png,image/jpeg,image/webp" hidden></div>
-   <p class="small" style="margin:8px 0 0">${esc(t('examHint'))}</p><p id="exammsg" class="small" role="status" aria-live="polite"></p></div></div>
+   <p class="small" style="margin:8px 0 0">${esc(t('examHint'))}</p><p id="exammsg" class="small" role="status" aria-live="polite"></p></div>
+   <div class="note" style="margin-top:12px"><div class="row"><label class="btn" for="htmlfile" id="htmlbtn">${ICON.html.replace('<svg','<svg width="20" height="20"')} ${esc(t('htmlBtn'))}</label><input type="file" id="htmlfile" accept=".html,.htm,text/html" multiple hidden></div>
+   <p class="small" style="margin:8px 0 0">${esc(t('htmlHint'))}</p><p id="htmlmsg" class="small" role="status" aria-live="polite"></p></div></div>
    <div class="pic" aria-hidden="true">${heroArt()}</div></div>
   ${L.length?`<div class="list">${L.map((m,i)=>{const cn=(m.classIds||[]).map(clsName).filter(Boolean);return`<div class="item"><div class="t">${chip(m.type)} ${m.visible?'':`<span class="chip">${esc(t('draft'))}</span>`}<h3 style="margin-top:8px">${esc(m.title)}</h3><span class="mute small">${esc(t('ofStudents',{a:subCount(m.id),b:subs.length}))}${S.classes.length>1||!cn.length?' · '+esc(cn.join(', ')||t('noClass')):''}</span></div>
    <button class="icon" data-mv="${i}" data-d="-1" aria-label="${esc(t('up'))}" ${i?'':'disabled'}>↑</button><button class="icon" data-mv="${i}" data-d="1" aria-label="${esc(t('down'))}" ${i<L.length-1?'':'disabled'}>↓</button>
    <button class="ghost" data-edit="${esc(m.id)}">${esc(t('edit'))}</button></div>`}).join('')}</div>`:`<p class="note">${esc(t('noMats'))}</p>`}`;
   bindClassBar();
   app.querySelectorAll('[data-new]').forEach(b=>b.addEventListener('click',()=>openEdit(null,b.dataset.new)));
+  const hb=document.getElementById('htmlfile');if(hb)hb.onchange=()=>{const fs=[...hb.files];hb.value='';if(fs.length)htmlBulk(fs)};
   const ef=document.getElementById('examfile');if(ef)ef.onchange=()=>examFromPdf(ef.files[0]);
   app.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>openEdit(b.dataset.edit)));
   app.querySelectorAll('[data-mv]').forEach(b=>b.addEventListener('click',async()=>{const i=+b.dataset.mv,j=i+ +b.dataset.d,A=L[i],B=L[j];if(!A||!B)return;
@@ -635,6 +645,13 @@ function renderEdit(){
   if(ty==='link')f+=F('url',t('url'),'input','type="url" placeholder="https://"');
   if(ty==='listening'){if(!d.audioId&&!d.audioLink&&(d.questions||[]).some(q=>q.guess!==undefined))f+=`<p class="note">${esc(t('examAudio'))}</p>`;f+=`<label for="e_file">${esc(t('audio'))}</label>${d.audioId?`<div class="row"><span class="chip">${esc(t('uploaded'))}</span><button class="danger" id="rmfile" type="button">${esc(t('removeFile'))}</button></div>${mediaHtml({audioId:d.audioId,audioUrl:d.audioUrl,audioType:d.audioType})}`:`<input type="file" id="e_file" accept="audio/*,video/mp4,video/webm,.mp3,.wav,.mp4">`}<p id="upmsg" class="small mute" role="status"></p>`+F('audioLink',t('audioLink'),'input','type="url" placeholder="https://"')}
   if(ty==='exam')f+=examEditHtml(d);
+  if(ty==='html'){
+    f+=`<label for="e_hfile">${esc(t('htmlFile'))}</label>${d.htmlUrl?`<div class="row" style="margin-bottom:8px"><span class="chip">${ICON.html} ${esc(d.htmlName||'activity.html')}</span></div>`:''}
+    <input type="file" id="e_hfile" accept=".html,.htm,text/html"><p id="e_hmsg" class="small mute" role="status"></p>
+    <div class="note" style="margin-top:18px"><b>${esc(t('htmlTipT'))}</b><p class="small" style="margin:6px 0">${esc(t('htmlTip'))}</p>
+     <div class="reading" id="hprompt" style="font-size:14px;padding:14px 16px;max-width:none">${esc(t('htmlPrompt'))}</div>
+     <div class="row" style="margin-top:8px"><button class="ghost" type="button" id="hcopy">${esc(t('copy'))}</button></div><p class="small mute" style="margin:8px 0 0">${esc(t('htmlWithout'))}</p></div>`;
+  }
   if(['quiz','reading','listening'].includes(ty)){
     if(ty==='quiz')f+=`<div class="note" style="margin-top:22px"><b>${esc(t('fromPdf'))}</b><p class="small" style="margin:4px 0 10px">${esc(t('fromPdfHint'))}</p>
       <label class="btn ghost" for="e_pdf" id="pdfbtn">${esc(t('choosePdf'))}</label><input type="file" id="e_pdf" accept="application/pdf,image/png,image/jpeg,image/webp" hidden>
@@ -650,6 +667,10 @@ function renderEdit(){
   app.querySelectorAll('[data-ty]').forEach(b=>b.onclick=()=>{collectEdit();const was=d.type;d.type=b.dataset.ty;if(d.type==='quiz'&&!(d.questions||[]).length)d.questions=[{q:'',kind:'mc',opts:['',''],ans:0,acc:''}];
     if(d.type==='exam'&&!(d.sections||[]).length){d.sections=[newSec(['reading','listening'].includes(was)?was:'grammar')];(d.questions||[]).forEach(q=>q.sec=0)}renderEdit()});
   app.querySelectorAll('[id^="s_kind_"]').forEach(el=>el.onchange=re);
+  const hf=document.getElementById('e_hfile');if(hf)hf.onchange=async()=>{const msg=document.getElementById('e_hmsg');if(!hf.files[0])return;
+    try{const h=await uploadHtmlFile(hf.files[0],msg);collectEdit();Object.assign(d,{htmlUrl:h.htmlUrl,htmlName:h.htmlName});if(!String(d.title||'').trim())d.title=h.title;renderEdit()}
+    catch(e){msg.className='small err';msg.textContent=(e&&e.message)||t('uploadFail')}};
+  const hc=document.getElementById('hcopy');if(hc)hc.onclick=async()=>{try{await navigator.clipboard.writeText(t('htmlPrompt'));hc.textContent=t('copied')}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('hprompt'));getSelection().removeAllRanges();getSelection().addRange(r)}};
   app.querySelectorAll('[data-rmsec]').forEach(b=>b.onclick=()=>{collectEdit();const si=+b.dataset.rmsec;d.sections.splice(si,1);
     d.questions=(d.questions||[]).filter(q=>(q.sec|0)!==si).map(q=>((q.sec|0)>si&&(q.sec=(q.sec|0)-1),q));renderEdit()});
   const as=document.getElementById('addsec');if(as)as.onclick=()=>{collectEdit();d.sections.push(newSec());d.questions=d.questions||[];d.questions.push({q:'',kind:'mc',opts:['',''],ans:0,acc:'',sec:d.sections.length-1});renderEdit()};
@@ -699,6 +720,108 @@ async function aiCall(b64,mime,mode,extra){
   }catch(e){return{key:'pdfFail',info:''}}
 }
 function aiShow(msg,r){if(!msg||r.data)return;msg.className='small err';msg.textContent=t(r.key)+(r.info||'')}
+/* ---------- HTML activities ---------- */
+// Runs inside the activity's sandboxed frame (no access to the site, the login or the student's data).
+// It reports the page height, answers "what is on the screen now?", gives AI-made quizzes a working
+// localStorage, and offers ClassBridge.submit({score, max, answers}).
+const HTML_BRIDGE=`(function(){
+var P=parent,send=function(o){o.cb=1;try{P.postMessage(o,'*')}catch(e){}};
+function mem(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}
+['localStorage','sessionStorage'].forEach(function(n){try{window[n].getItem('x')}catch(e){try{Object.defineProperty(window,n,{value:mem(),configurable:true})}catch(e2){}}});
+var last=0;function h(){var b=document.body,v=Math.max(document.documentElement.scrollHeight,b?b.scrollHeight:0);if(v!==last){last=v;send({t:'h',h:v})}}
+setInterval(h,500);addEventListener('load',h);
+window.ClassBridge={submit:function(r){send({t:'result',r:r})}};
+function txt(el){return((el&&(el.innerText||el.textContent))||'').replace(/\\s+/g,' ').trim()}
+function lab(el){if(el.labels&&el.labels.length)return txt(el.labels[0]);var p=el.closest('label');return p?txt(p):String(el.value||'')}
+function qOf(el){var c=el.closest('fieldset,[class*="question" i],[class*="quiz-item" i],[class*="card" i],li,section,form');var s=c?txt(c):'';var l=lab(el);if(l&&s.indexOf(l)>=0)s=s.split(l).join(' ');return s.replace(/\\s+/g,' ').trim().slice(0,200)}
+function collect(){var items=[];
+ document.querySelectorAll('input,select,textarea').forEach(function(el){if(items.length>=100)return;var ty=String(el.type||'').toLowerCase();
+  if(ty==='radio'||ty==='checkbox'){if(el.checked)items.push({q:qOf(el),a:lab(el)})}
+  else if(el.tagName==='SELECT'){if(el.selectedIndex>0)items.push({q:qOf(el),a:txt(el.options[el.selectedIndex])})}
+  else if(el.tagName==='TEXTAREA'||['text','search','number','email',''].indexOf(ty)>=0){if(String(el.value).trim())items.push({q:qOf(el),a:String(el.value).trim()})}});
+ if(!items.length)document.querySelectorAll('[class]').forEach(function(el){if(items.length>=100)return;var c=typeof el.className==='string'?el.className:'';
+  var m=c.match(/(^|[\\s_-])(selected|chosen|picked|correct|incorrect|wrong)($|[\\s_-])/i);if(!m)return;var x=txt(el);
+  if(!x||x.length>140||el.querySelector('[class*="selected" i],[class*="correct" i],[class*="wrong" i],[class*="chosen" i]'))return;
+  items.push({q:'',a:x,c:/^correct$/i.test(m[2])?true:/^(incorrect|wrong)$/i.test(m[2])?false:null})});
+ var text=(document.body?document.body.innerText:'').replace(/[ \\t]+/g,' ').replace(/\\n\\s*\\n+/g,'\\n').trim();
+ return{items:items,text:text.slice(0,6000)}}
+addEventListener('message',function(e){if(e.source!==P||!e.data||e.data.cb!==2)return;send({t:'collect',r:collect()})});
+})();`;
+const htmlDoc=src=>{const tag='<scr'+'ipt>'+HTML_BRIDGE+'</scr'+'ipt>',s=String(src||'');
+  const m=s.match(/<head[^>]*>/i)||s.match(/<html[^>]*>/i);return m?s.slice(0,m.index+m[0].length)+tag+s.slice(m.index+m[0].length):tag+s};
+// The score an activity shows on its last screen: "Score: 7/10", "You got 7 out of 10", "7 of 10 correct", "Nəticə: 7/10", "Score: 70%".
+function detectScore(text){
+  const T=String(text||'');
+  const pats=[
+    /(?:score|result|points?|marks?|total|correct answers?|your grade|xal|bal|nəticə(?:niz)?|düzgün cavab(?:lar)?)\s*[:\-–]?\s*(\d{1,3}(?:[.,]\d)?)\s*(?:\/|out of|of|from|-dan|-dən|\s-\s)\s*(\d{1,3})/gi,
+    /(?:got|scored|you have|siz)\s+(\d{1,3}(?:[.,]\d)?)\s*(?:\/|out of|of|-dan|-dən)\s*(\d{1,3})/gi,
+    /(\d{1,3}(?:[.,]\d)?)\s*(?:\/|out of|of|-dan|-dən)\s*(\d{1,3})\s*(?:correct|right|points?|questions? (?:right|correct)|düzgün|xal|bal)/gi,
+    /(\d{1,3})\s*\/\s*(\d{1,3})(?![\d\/])/g];
+  for(let k=0;k<pats.length;k++){let m,best=null;const re=pats[k];re.lastIndex=0;
+    while((m=re.exec(T))){if(k===3&&/(question|sual|page|səhifə|step|addım|q)\s*[#№:.]?\s*$/i.test(T.slice(Math.max(0,m.index-14),m.index)))continue;best=m}
+    if(best){const sc=+String(best[1]).replace(',','.'),mx=+best[2];if(mx>0&&mx<=500&&sc>=0&&sc<=mx)return{score:sc,max:mx}}}
+  const p=[...T.matchAll(/(?:score|result|nəticə|bal|xal)\s*[:\-–]?\s*(\d{1,3}(?:[.,]\d)?)\s*%/gi)].pop();
+  if(p&&+p[1].replace(',','.')<=100)return{score:+p[1].replace(',','.'),max:100};
+  return null;
+}
+const cleanItems=list=>(Array.isArray(list)?list:[]).slice(0,100).map(x=>({q:String(x?.q??x?.question??'').slice(0,300),a:String(x?.a??x?.answer??'').slice(0,300),
+  c:x?.c===true||x?.correct===true?true:x?.c===false||x?.correct===false?false:null})).filter(x=>x.q||x.a);
+async function uploadHtmlFile(file,msg){
+  if(!/\.html?$/i.test(file.name)&&file.type!=='text/html')throw new Error(t('htmlBad',{f:file.name}));
+  if(file.size>5*1024*1024)throw new Error(t('htmlBig',{f:file.name}));
+  if(msg){msg.className='small mute';msg.textContent=t('htmlUploading',{f:file.name})}
+  const text=await file.text(),path=`${S.uid||'t'}/html-${Date.now().toString(36)}${Math.random().toString(36).slice(2,7)}.html`;
+  // saved as plain text: the file is only ever shown inside the sandboxed frame, never opened as a web page of its own
+  const{error}=await S.sb.storage.from('pages').upload(path,new Blob([text],{type:'text/plain;charset=utf-8'}),{contentType:'text/plain;charset=utf-8'});if(error)throw error;
+  const title=((text.match(/<title[^>]*>([^<]*)<\/title>/i)||[])[1]||'').replace(/\s+/g,' ').trim()||file.name.replace(/\.html?$/i,'').replace(/[_-]+/g,' ');
+  return{htmlUrl:S.sb.storage.from('pages').getPublicUrl(path).data.publicUrl,htmlName:file.name,title:title.slice(0,120)};
+}
+// Materials page: several files at once, one activity each, for the selected class.
+async function htmlBulk(files){
+  const msg=document.getElementById('htmlmsg');let n=0,pos=S.mats.reduce((x,m)=>Math.max(x,m.order||0),0);
+  for(const file of files){try{const h=await uploadHtmlFile(file,msg);
+      const{error}=await S.sb.from('materials').insert({visible:true,position:++pos,data:{type:'html',title:h.title,instr:'',htmlUrl:h.htmlUrl,htmlName:h.htmlName},class_ids:defaultClasses()});if(error)throw error;n++}
+    catch(e){if(msg){msg.className='small err';msg.textContent=(e&&e.message)||t('saveFail')}}}
+  if(n){await loadTeacher();render();toast(t('htmlAdded',{n}))}
+}
+// The sandboxed frame: scripts and forms work; the site, its storage and the student's login stay out of reach.
+const htmlFrame=()=>`<div class="hframe"><iframe id="hframe" title="${esc(t('html'))}" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" style="height:640px"></iframe><p id="hmsg" class="mute small" role="status">${esc(t('htmlLoading'))}</p></div>`;
+async function loadHtmlInto(m){
+  const f=document.getElementById('hframe'),msg=document.getElementById('hmsg');if(!f)return;
+  try{const r=await fetch(m.htmlUrl,{cache:'no-cache'});if(!r.ok)throw 0;const src=await r.text();if(!document.body.contains(f))return;f.srcdoc=htmlDoc(src);if(msg)msg.textContent=''}
+  catch(e){if(msg){msg.className='err';msg.textContent=t('htmlLoadFail')}}
+}
+// Asks the frame what is on the screen now (answers + text). Gives up after a second.
+const htmlCollect=()=>new Promise(ok=>{const f=document.getElementById('hframe');if(!f||!f.contentWindow)return ok({items:[],text:''});
+  S.hWait=ok;f.contentWindow.postMessage({cb:2},'*');setTimeout(()=>{if(S.hWait===ok){S.hWait=null;ok({items:[],text:''})}},1000)});
+addEventListener('message',e=>{
+  const f=document.getElementById('hframe');if(!f||e.source!==f.contentWindow)return;const d=e.data||{};
+  if(d.cb===1&&d.t==='h'){f.style.height=Math.min(Math.max(+d.h+24||0,420),20000)+'px';return}
+  if(d.cb===1&&d.t==='collect'){const w=S.hWait;S.hWait=null;if(w)w(d.r||{});return}
+  // the activity itself reports the result: ClassBridge.submit(...) or postMessage({type:'classbridge', ...})
+  const r=d.cb===1&&d.t==='result'?d.r:d.type==='classbridge'?d:null;
+  if(r&&S.view&&S.view.kind==='do'){const m=S.mats.find(x=>x.id===S.view.id);if(m&&m.type==='html')htmlResult(m,r)}
+});
+async function htmlResult(m,r){
+  if(S.view.hSent||htmlDone(m))return;S.view.hSent=1;
+  const sc=+r.score,mx=+r.max,ok=mx>0&&mx<=1000&&sc>=0&&sc<=mx;
+  const seen=await htmlCollect();
+  await htmlSubmit(m,{score:ok?sc:null,max:ok?mx:null,src:ok?'quiz':'',items:cleanItems(r.answers).length?cleanItems(r.answers):cleanItems(seen.items),text:seen.text},true);
+}
+const htmlDone=m=>{const me=S.preview?{answers:S.pv}:S.me;return!!((me&&me.answers)||{})[m.id]};
+async function htmlFinish(m){
+  const seen=await htmlCollect(),found=detectScore(seen.text);
+  confirmBox(found?t('htmlFound',{s:found.score+'/'+found.max}):t('htmlNoScoreQ'),t('yesSubmit'),()=>htmlSubmit(m,{score:found?found.score:null,max:found?found.max:null,src:found?'screen':'',items:cleanItems(seen.items),text:seen.text}));
+}
+async function htmlSubmit(m,r,auto){
+  const rec={at:Date.now(),done:true,src:r.src||'',items:r.items||[],text:String(r.text||'').slice(0,6000)};
+  if(r.max>0&&r.score!=null){rec.score=Math.round(r.score*10)/10;rec.max=Math.round(r.max)}
+  if(S.preview){S.pv[m.id]=rec;render();if(auto)toast(t('htmlSentAuto'));return}
+  const sb=document.getElementById('sub');if(sb){sb.disabled=true;sb.textContent=t('saving')}
+  const{error}=await S.sb.rpc('submit_answer',{p_token:S.token,p_material:m.id,p_rec:rec});
+  if(error&&!/already/.test(error.message)){if(sb){sb.disabled=false;sb.textContent=t('htmlFinish')}S.view.hSent=0;toast(t('saveFail'));return}
+  await loadStudentMats();await loadMe();render();toast(error?t('already'):t('htmlSentAuto'));
+}
 // Is the deployed function as new as this page? Checked once (no AI used). Shows the reason in msg if not.
 const FN_V=12;
 async function aiCheck(msg){
@@ -902,6 +1025,7 @@ async function saveEdit(){
   const classIds=(d.classIds||[]).filter(id=>S.classes.some(c=>c.id===id));
   if(S.classes.length&&!classIds.length)return er.textContent=t('needClass');
   if(d.type==='link'&&!/^https:\/\//i.test(String(d.url).trim()))return er.textContent=t('needUrl');
+  if(d.type==='html'&&!/^https:\/\//i.test(String(d.htmlUrl||'')))return er.textContent=t('htmlNeed');
   if(d.type==='listening'&&d.audioLink&&!/^https:\/\//i.test(String(d.audioLink).trim()))return er.textContent=t('needUrl');
   const ex=d.type==='exam',secs=ex?(d.sections||[]).map((x,si)=>({kind:SECS.includes(x.kind)?x.kind:'grammar',title:String(x.title||'').trim()||t('part',{n:si+1}),instr:String(x.instr||'').trim(),
     text:x.kind==='reading'?String(x.text||''):'',prompt:x.kind==='writing'?String(x.prompt||'').trim():'',minWords:x.kind==='writing'&&+x.minWords>0?+x.minWords:0,
@@ -918,7 +1042,7 @@ async function saveEdit(){
   qs.forEach(q=>{if(q.kind==='mc'){const keep=q.opts.map((o,j)=>[o,j]).filter(x=>x[0]);const na=keep.findIndex(x=>x[1]===q.ans);q.opts=keep.map(x=>x[0]);q.ans=na<0?0:na}});
   const out={type:d.type,title:d.title.trim(),instr:String(d.instr||'').trim(),visible:!!d.visible,questions:qs,
     text:d.type==='reading'?String(d.text||''):'',prompt:d.type==='writing'?String(d.prompt||''):'',minWords:d.type==='writing'&&+d.minWords>0?+d.minWords:0,
-    url:d.type==='link'?String(d.url).trim():'',...(ex?{sections:secs,pagesAll:(d.pagesAll||[]).filter(u=>/^https:\/\//i.test(u)),keyPages:(d.keyPages||[]).filter(n=>Number.isInteger(n)&&n>0),timeLimit:Math.max(0,Math.min(600,Math.round(+d.timeLimit||0)))}:{}),audioLink:d.type==='listening'?String(d.audioLink||'').trim():'',audioId:d.type==='listening'&&d.audioId?d.audioId:'',audioUrl:d.type==='listening'&&d.audioId?d.audioUrl||'':'',audioType:d.type==='listening'&&d.audioId?d.audioType||'':''};
+    url:d.type==='link'?String(d.url).trim():'',...(d.type==='html'?{htmlUrl:d.htmlUrl,htmlName:String(d.htmlName||'').slice(0,200)}:{}),...(ex?{sections:secs,pagesAll:(d.pagesAll||[]).filter(u=>/^https:\/\//i.test(u)),keyPages:(d.keyPages||[]).filter(n=>Number.isInteger(n)&&n>0),timeLimit:Math.max(0,Math.min(600,Math.round(+d.timeLimit||0)))}:{}),audioLink:d.type==='listening'?String(d.audioLink||'').trim():'',audioId:d.type==='listening'&&d.audioId?d.audioId:'',audioUrl:d.type==='listening'&&d.audioId?d.audioUrl||'':'',audioType:d.type==='listening'&&d.audioId?d.audioType||'':''};
   const row={data:out,visible:!!d.visible,class_ids:classIds,position:d.order??(S.mats.reduce((x,m)=>Math.max(x,m.order||0),0)+1)};
   const b=document.getElementById('esave');b.disabled=true;b.textContent=t('saving');
   const{error}=S.view.id?await S.sb.from('materials').update(row).eq('id',S.view.id):await S.sb.from('materials').insert(row);
@@ -1000,6 +1124,11 @@ function openAnswer(sid,mid){
     else h+=(m.questions||[]).map((q,i)=>(q.sec|0)===si?ansQ(q,i):'').join('')});
   else(m.questions||[]).forEach((q,i)=>{h+=ansQ(q,i)});
   if(m.type==='writing')h+=`<p class="mute small">${esc(t('words',{n:a.words||wc(a.text)}))}</p><div class="reading">${esc(a.text)}</div>`;
+  if(m.type==='html'){
+    h+=`<p class="mute small">${esc(a.max?(a.src==='quiz'?t('htmlSrcQuiz'):t('htmlSrcScreen')):t('htmlNoScore'))}</p>`;
+    if((a.items||[]).length)h+=`<h3 style="margin-top:18px">${esc(t('htmlItems'))}</h3>`+a.items.map((x,i)=>`<div class="q"><p>${x.q?`<b>${i+1}.</b> ${esc(x.q)}`:`<b>${i+1}.</b>`}</p><p>${esc(x.a||t('noAnswer'))}${x.c===true?' <span class="mark r">✓</span>':x.c===false?' <span class="mark w">✗</span>':''}</p></div>`).join('');
+    if(a.text)h+=`<h3 style="margin-top:18px">${esc(t('htmlScreen'))}</h3><div class="reading" style="font-size:15px;max-height:340px;overflow:auto">${esc(a.text)}</div>`;
+  }
   h+=`<form id="gf">${m.type==='writing'||(m.type==='exam'&&hasWriting(m))?`<label for="g_g">${esc(t('grade'))}</label><input id="g_g" type="number" min="0" max="10" step="0.5" inputmode="decimal" style="max-width:140px" value="${esc(a.grade??'')}">`:''}
    <label for="g_f">${esc(t('comment'))}</label><textarea id="g_f" rows="4">${esc(a.fb||'')}</textarea><p id="ge" class="err"></p>
    <div class="row"><button type="submit">${esc(t('saveGrade'))}</button>${gradable(m)?`<button type="button" class="ghost" id="aig">${esc(t('aiGrade'))}</button>`:''}<button type="button" class="danger" id="greset">${esc(t('reset'))}</button></div></form>`;

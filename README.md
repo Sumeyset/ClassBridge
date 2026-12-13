@@ -40,6 +40,17 @@ If something goes wrong, the message says what to fix; any code in [brackets] is
 If a very long exam fails, split the PDF in two and upload each half.
 On Gemini's free tier Google may use what you send to improve its services, so don't upload files with students' personal details.
 
+## HTML quizzes and activities (made with AI)
+
+On the **Materials** page, press **Upload HTML activities** and pick one or more `.html` files (up to 5 MB each). Each file becomes its own material, visible to your classes straight away (open it to change the title, classes or file).
+
+Students do the activity inside ClassBridge and press **Finish and send**. You see the result on the **Results** page:
+
+- **Exact score and answers**: when you ask the AI to make the quiz, add the sentence shown in the HTML activity editor (there is a **Copy** button). The quiz then sends its score and every answer when the student finishes.
+- **Without that sentence**: ClassBridge reads the score the quiz shows at the end (like "Score: 7/10"), the answers the student picked, and saves what the student saw on the last screen, so you can check it yourself.
+
+The file runs in a closed box: it cannot see the student's login or the rest of the site. Put everything (styles, scripts, pictures) inside the one HTML file. After this update, run `setup.sql` again so the scores are kept.
+
 ## Grading writing with AI
 
 Each class has a **writing rubric** (under **Class settings**, when you add or edit a class). It starts with the four criteria of the 9th-grade story task (Məzmun, Ardıcıllıq / Məntiqi rabitə, Qrammatika, Söz ehtiyatı) and its notes; change it to fit the class.

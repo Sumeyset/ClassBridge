@@ -212,6 +212,11 @@ begin
   if v_data is null then raise exception 'no_material'; end if;
   if length(p_rec::text) > 100000 then raise exception 'too_long'; end if;
   v_rec := p_rec - 'grade' - 'fb' - 'score' - 'max';
+  -- HTML activities mark themselves inside the student's browser: their score is kept as sent (a number from 0 to max).
+  if v_data->>'type' = 'html' and jsonb_typeof(p_rec->'score') = 'number' and jsonb_typeof(p_rec->'max') = 'number'
+     and (p_rec->>'max')::numeric between 1 and 1000 and (p_rec->>'score')::numeric between 0 and (p_rec->>'max')::numeric then
+    v_rec := v_rec || jsonb_build_object('score', round((p_rec->>'score')::numeric, 1), 'max', round((p_rec->>'max')::numeric));
+  end if;
   v_n := coalesce(jsonb_array_length(v_data->'questions'), 0);
   if v_n > 0 and v_data->>'type' in ('quiz','reading','listening','exam') then
     for v_q in select * from jsonb_array_elements(v_data->'questions') loop
