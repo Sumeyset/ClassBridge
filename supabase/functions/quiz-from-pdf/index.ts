@@ -22,7 +22,7 @@ const MAX_BYTES = 12 * 1024 * 1024; // the file itself, before base64
 const TYPES = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'];
 
 // The page checks this number: if the deployed function is older than the page, it says "update the function".
-const VERSION = 8;
+const VERSION = 9;
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
@@ -142,8 +142,9 @@ const SCHEMA_OUTLINE = {
   required: ['title', 'parts', 'keyPages'],
 };
 
-const promptPart = (part: { type: string; title: string; where: string; count: number; found: number }, pagesOnly: boolean) => `${pagesOnly
-  ? 'You are given the pages of one part of an English mock exam (and maybe its answer key, at the end).'
+const promptPart = (part: { type: string; title: string; where: string; count: number; found: number }, pagesOnly: boolean, pageText: string) => `${pagesOnly
+  ? `You are given the pages where one part of an English mock exam is (and maybe its answer key, at the end).
+They may also show the end of the part before or the start of the part after it: leave those out.`
   : 'You are given an English mock exam.'}
 Students will NOT see the pages: they only see what you copy out, as text. So copy every question in full:
 its whole wording and every option's text, word for word.
@@ -164,8 +165,15 @@ If a question or its options are pictures (e.g. "Which picture shows the man's r
 make each option a short description of its picture (e.g. "A: a room with a bed and a guitar").
 Matching tasks (e.g. match speakers 1-5 to statements A-F): one "mc" question per item, with the letters and texts as options.
 True/False tasks: one "mc" question per statement with options "True", "False" (and "Not Given" if used).
+For a reading part, "text" must hold the whole reading text, word for word: never leave it empty.
 Questions:
-${QUESTION_RULES}`;
+${QUESTION_RULES}${pageText ? `
+
+The text of these pages, taken from the PDF file itself (between the ===== lines). Use it to copy texts, questions
+and options exactly. Its line order can be mixed up, and it lacks anything that is only in pictures: check against the pages.
+=====
+${pageText}
+=====` : ''}`;
 
 const SCHEMA_PART = SCHEMA_EXAM.properties.sections.items;
 
@@ -352,7 +360,7 @@ Deno.serve(async (req) => {
     const { data: isTeacher } = await supabase.rpc('is_teacher');
     if (isTeacher !== true) return json({ error: 'not_teacher' }, 403);
 
-    const { file, mime, mode, part, images, boxes, task, rubric, text: essayIn, lang } = await req.json();
+    const { file, mime, mode, part, images, boxes, task, rubric, text: essayIn, lang, pageText } = await req.json();
     if (mode === 'ping') return json({ v: VERSION, key: !!key });
     // Instead of the whole file, the page may send just the pages of one part, as pictures.
     const pics = (Array.isArray(images) ? images : []).slice(0, 15)
@@ -383,7 +391,7 @@ Deno.serve(async (req) => {
         found: Number.isInteger(part?.found) && part.found > 0 ? Math.min(part.found, 80) : 0,
       };
       if (!partInfo.title) return json({ error: 'bad_file' }, 400);
-      prompt = promptPart(partInfo, pics.length > 0); schema = SCHEMA_PART;
+      prompt = promptPart(partInfo, pics.length > 0, pics.length ? clip(pageText, 60000) : ''); schema = SCHEMA_PART;
     }
     if (!pics.length && mode !== 'grade') {
       if (typeof file !== 'string' || !TYPES.includes(mime)) return json({ error: 'bad_file' }, 400);

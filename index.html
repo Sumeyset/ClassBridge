@@ -83,6 +83,7 @@ th{font-size:14px;font-weight:600;color:var(--mute)}
 .drawer{position:fixed;inset:0;background:rgb(0 0 0/.45);display:flex;justify-content:flex-end;z-index:9}
 .drawer>div{background:var(--bg);width:min(620px,100%);height:100%;overflow:auto;padding:24px}
 .sec{border:2px solid var(--line);border-radius:14px;padding:16px;margin:18px 0}
+.pic{position:relative;display:inline-block}.pic button{position:absolute;top:4px;right:4px;padding:2px 8px;min-height:0}
 .pages img{display:block;width:100%;height:auto;border:2px solid var(--line);border-radius:10px;margin:0 0 10px;background:#fff}
 @media(min-width:960px){.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}.split .pages{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}}
 .optrow{display:flex;flex-wrap:wrap;gap:8px}.optrow .opt{margin:0;min-width:84px}
@@ -150,7 +151,7 @@ examIntro:'{p} parts · {q} questions',examTimeNote:'You have {m} minutes. The t
 pdfReach:'Could not reach the PDF reader. Check that the quiz-from-pdf function is deployed in Supabase and that “Verify JWT” is turned off for it.',pdfAuth:'The PDF reader refused the request. In Supabase open Edge Functions → quiz-from-pdf → Details, turn off “Verify JWT” and save.',pdfKey:'Google refused the Gemini API key. Check GEMINI_API_KEY in Supabase → Edge Functions → Secrets.',pdfSlow:'The AI took too long. Split the PDF into smaller files and try again.',pdfLong:'The exam is too long to read in one go. Split the PDF into two files and upload each one.',pdfBlocked:'The AI stopped part-way. It sometimes refuses to copy long published texts. Try again, or split the PDF.',
 classes:'Classes',cls:'Class',allClasses:'All classes',className:'Class name',newClass:'New class',editClass:'Edit class',saveClass:'Save class',classHelp:'Each class has its own code. Students type the code of their class once, and only see the materials you give that class.',
 noClasses:'No classes yet. Add your first class under Class settings.',needClassName:'Please give the class a name.',codeUsed:'Another class already uses this code.',delClass:'Delete class',delClassQ:'Delete this class? Its students and all their answers are deleted. Your materials stay.',
-forClasses:'Classes that get this material',needClass:'Choose at least one class.',noClass:'No class',inClass:'Class: {c}',changeClass:'Join another class',nStudents:'{n} students',examOutline:'Finding all the parts of the exam…',examShort:'Some questions may be missing in: {p} (found / expected). Compare those parts with the PDF and add what is missing.',fnOld:'The AI function in Supabase is an older version than this page, so it cannot do this. In Supabase open Edge Functions → quiz-from-pdf → Code, replace all the code with the newest supabase/functions/quiz-from-pdf/index.ts from GitHub, and press Deploy.',examPages:'Turning page {i} of {n} into a picture…',examSaving:'Saving the pages…',pagesFail:'The pages could not be saved as pictures, so students will not see them. Run setup.sql again in Supabase, then try again.',
+forClasses:'Classes that get this material',needClass:'Choose at least one class.',noClass:'No class',inClass:'Class: {c}',changeClass:'Join another class',nStudents:'{n} students',examOutline:'Finding all the parts of the exam…',picsLbl:'Pictures for this task',picsHint:'For example the pictures a story must be about. Students see them above the writing box, and the AI grader looks at them too.',picAlt:'Picture {n}',picBad:'That file is not a picture.',examNoText:'No reading text was found for: {p}. Paste the text in from the PDF.',examShort:'Some questions may be missing in: {p} (found / expected). Compare those parts with the PDF and add what is missing.',fnOld:'The AI function in Supabase is an older version than this page, so it cannot do this. In Supabase open Edge Functions → quiz-from-pdf → Code, replace all the code with the newest supabase/functions/quiz-from-pdf/index.ts from GitHub, and press Deploy.',examPages:'Turning page {i} of {n} into a picture…',examSaving:'Saving the pages…',pagesFail:'The pages could not be saved as pictures, so students will not see them. Run setup.sql again in Supabase, then try again.',
 partPages:'Pages shown in this part (e.g. 3-5, 7)',pageAlt:'Exam page {n}',addBoxes:'Add answer boxes',boxFrom:'From question',boxTo:'to',boxKind:'Answers',bWord:'A word or words',
 aiAnswers:'Find the answers with AI',aiAnswersHint:'AI looks at this part’s pages (and the answer key pages, if the PDF has them) and fills in the correct answers. Answers it worked out itself are marked in red.',aiAnsDone:'Answers filled in for {n} questions.',aiAnsNone:'The AI found no questions on these pages.',needPages:'First choose the pages of this part above.',
 keyPagesLbl:'Answer key pages in the PDF (never shown to students), e.g. 12',
@@ -188,7 +189,7 @@ examIntro:'{p} hissə · {q} sual',examTimeNote:'{m} dəqiqəniz var. Vaxt Başl
 pdfReach:'PDF oxuyucuya qoşulmaq alınmadı. Supabase-də quiz-from-pdf funksiyasının yerləşdirildiyini və onun üçün “Verify JWT” seçiminin söndürüldüyünü yoxlayın.',pdfAuth:'PDF oxuyucu sorğunu rədd etdi. Supabase-də Edge Functions → quiz-from-pdf → Details bölməsini açın, “Verify JWT” seçimini söndürün və yadda saxlayın.',pdfKey:'Google Gemini API açarını qəbul etmədi. Supabase → Edge Functions → Secrets bölməsində GEMINI_API_KEY-i yoxlayın.',pdfSlow:'Süni intellekt çox gecikdi. PDF-i kiçik fayllara bölüb yenidən cəhd edin.',pdfLong:'İmtahan bir dəfəyə oxumaq üçün çox uzundur. PDF-i iki fayla bölün və hər birini ayrıca yükləyin.',pdfBlocked:'Süni intellekt yarıda dayandı. O, bəzən uzun nəşr olunmuş mətnləri köçürməkdən imtina edir. Yenidən cəhd edin və ya PDF-i bölün.',
 classes:'Siniflər',cls:'Sinif',allClasses:'Bütün siniflər',className:'Sinfin adı',newClass:'Yeni sinif',editClass:'Sinfi dəyiş',saveClass:'Sinfi yadda saxla',classHelp:'Hər sinfin öz kodu var. Şagirdlər öz sinfinin kodunu bir dəfə yazır və yalnız həmin sinfə verdiyiniz materialları görür.',
 noClasses:'Hələ sinif yoxdur. İlk sinfinizi Sinif ayarlarında əlavə edin.',needClassName:'Zəhmət olmasa sinfə ad verin.',codeUsed:'Bu kodu artıq başqa sinif istifadə edir.',delClass:'Sinfi sil',delClassQ:'Bu sinif silinsin? Onun şagirdləri və bütün cavabları silinəcək. Materiallarınız qalır.',
-forClasses:'Bu materialı alan siniflər',needClass:'Ən azı bir sinif seçin.',noClass:'Sinif yoxdur',inClass:'Sinif: {c}',changeClass:'Başqa sinfə qoşul',nStudents:'{n} şagird',examOutline:'İmtahanın bütün hissələri axtarılır…',examShort:'Bu hissələrdə bəzi suallar çatışmaya bilər: {p} (tapılan / gözlənilən). Həmin hissələri PDF ilə müqayisə edib çatışmayanları əlavə edin.',fnOld:'Supabase-dəki süni intellekt funksiyası bu səhifədən köhnə versiyadır, ona görə bunu edə bilmir. Supabase-də Edge Functions → quiz-from-pdf → Code bölməsini açın, bütün kodu GitHub-dakı ən yeni supabase/functions/quiz-from-pdf/index.ts ilə əvəz edin və Deploy düyməsini basın.',examPages:'{n} səhifədən {i}-i şəklə çevrilir…',examSaving:'Səhifələr yadda saxlanılır…',pagesFail:'Səhifələri şəkil kimi saxlamaq alınmadı, ona görə şagirdlər onları görməyəcək. Supabase-də setup.sql-i yenidən işə salın və yenidən cəhd edin.',
+forClasses:'Bu materialı alan siniflər',needClass:'Ən azı bir sinif seçin.',noClass:'Sinif yoxdur',inClass:'Sinif: {c}',changeClass:'Başqa sinfə qoşul',nStudents:'{n} şagird',examOutline:'İmtahanın bütün hissələri axtarılır…',picsLbl:'Bu tapşırığın şəkilləri',picsHint:'Məsələn, hekayənin bəhs etməli olduğu şəkillər. Şagirdlər onları yazı xanasının üstündə görür, süni intellekt də qiymətləndirəndə onlara baxır.',picAlt:'Şəkil {n}',picBad:'Bu fayl şəkil deyil.',examNoText:'Bu hissələr üçün oxu mətni tapılmadı: {p}. Mətni PDF-dən köçürüb yapışdırın.',examShort:'Bu hissələrdə bəzi suallar çatışmaya bilər: {p} (tapılan / gözlənilən). Həmin hissələri PDF ilə müqayisə edib çatışmayanları əlavə edin.',fnOld:'Supabase-dəki süni intellekt funksiyası bu səhifədən köhnə versiyadır, ona görə bunu edə bilmir. Supabase-də Edge Functions → quiz-from-pdf → Code bölməsini açın, bütün kodu GitHub-dakı ən yeni supabase/functions/quiz-from-pdf/index.ts ilə əvəz edin və Deploy düyməsini basın.',examPages:'{n} səhifədən {i}-i şəklə çevrilir…',examSaving:'Səhifələr yadda saxlanılır…',pagesFail:'Səhifələri şəkil kimi saxlamaq alınmadı, ona görə şagirdlər onları görməyəcək. Supabase-də setup.sql-i yenidən işə salın və yenidən cəhd edin.',
 partPages:'Bu hissədə göstərilən səhifələr (məs. 3-5, 7)',pageAlt:'İmtahan səhifəsi {n}',addBoxes:'Cavab xanaları əlavə et',boxFrom:'Sualdan',boxTo:'-dək',boxKind:'Cavablar',bWord:'Söz və ya sözlər',
 aiAnswers:'Cavabları süni intellektlə tap',aiAnswersHint:'Süni intellekt bu hissənin səhifələrinə (və PDF-də varsa, cavab açarı səhifələrinə) baxır və düzgün cavabları doldurur. Özü tapdığı cavablar qırmızı ilə işarələnir.',aiAnsDone:'{n} sual üçün cavablar dolduruldu.',aiAnsNone:'Süni intellekt bu səhifələrdə sual tapmadı.',needPages:'Əvvəlcə yuxarıda bu hissənin səhifələrini seçin.',
 keyPagesLbl:'PDF-də cavab açarının səhifələri (şagirdlərə heç vaxt göstərilmir), məs. 12',
@@ -511,7 +512,7 @@ function collectEdit(){
   for(const k of['title','instr','text','prompt','minWords','url','audioLink','timeLimit']){const x=v('e_'+k);if(x!==undefined)d[k]=x}
   const kp=v('e_keyPages');if(kp!==undefined)d.keyPages=parsePages(kp).filter(n=>n<=(d.pagesAll||[]).length);
   (d.sections||[]).forEach((x,si)=>{for(const k of['kind','title','instr','text','prompt','minWords','audioLink']){const y=v(`s_${k}_${si}`);if(y!==undefined)x[k]=y}
-    const pg=v(`s_pages_${si}`);if(pg!==undefined)x.pages=parsePages(pg).map(n=>(d.pagesAll||[])[n-1]).filter(Boolean)});
+    const pg=v(`s_pages_${si}`);if(pg!==undefined)x.pages=[...parsePages(pg).map(n=>(d.pagesAll||[])[n-1]).filter(Boolean),...(x.pages||[]).filter(u=>!(d.pagesAll||[]).includes(u))]});
   const vis=document.getElementById('e_visible');if(vis)d.visible=vis.checked;
   const cb=app.querySelectorAll('[data-cls]');if(cb.length)d.classIds=[...cb].filter(x=>x.checked).map(x=>x.dataset.cls);
   (d.questions||[]).forEach((q,i)=>{q.q=v('q_'+i)??q.q;const k=document.querySelector(`[name="k_${i}"]:checked`);if(k)q.kind=k.value;
@@ -551,7 +552,11 @@ function examEditHtml(d){
       f+=`<label for="s_pages_${si}">${esc(t('partPages'))}</label><input id="s_pages_${si}" value="${esc(pagesText(nums))}" placeholder="1-${d.pagesAll.length}" style="max-width:260px" data-pg="${si}">
       <div class="thumbs">${nums.map(n=>`<img src="${esc(d.pagesAll[n-1])}" alt="${esc(t('pageAlt',{n}))}" title="${n}">`).join('')}</div>`}
     if(x.kind==='reading')f+=fld('text',si,t('text'),'textarea','rows="10"');
-    if(x.kind==='writing')f+=fld('prompt',si,t('prompt'),'textarea','rows="5"')+fld('minWords',si,t('minWords'),'input','type="number" min="0" inputmode="numeric" style="max-width:200px"');
+    if(x.kind==='writing'){f+=fld('prompt',si,t('prompt'),'textarea','rows="5"')+fld('minWords',si,t('minWords'),'input','type="number" min="0" inputmode="numeric" style="max-width:200px"');
+      const mine=(x.pages||[]).map((u,j)=>[u,j]).filter(([u])=>!(d.pagesAll||[]).includes(u));
+      f+=`<label for="s_pic_${si}">${esc(t('picsLbl'))}</label><p class="small mute" style="margin:0 0 8px">${esc(t('picsHint'))}</p>
+      ${mine.length?`<div class="thumbs">${mine.map(([u,j])=>`<span class="pic"><img src="${esc(u)}" alt="${esc(t('picAlt',{n:j+1}))}"><button class="danger" type="button" data-rmpic="${si}:${j}" aria-label="${esc(t('removeFile'))}">✕</button></span>`).join('')}</div>`:''}
+      <input type="file" id="s_pic_${si}" data-picfile="${si}" accept="image/png,image/jpeg,image/webp" multiple><p id="s_pmsg_${si}" class="small mute" role="status"></p>`}
     if(x.kind==='listening'){if(!x.audioId&&!x.audioLink)f+=`<p class="note">${esc(t('examAudio'))}</p>`;
       f+=`<label for="s_file_${si}">${esc(t('audio'))}</label>${x.audioId?`<div class="row"><span class="chip">${esc(t('uploaded'))}</span><button class="danger" type="button" data-rmaudio="${si}">${esc(t('removeFile'))}</button></div>${mediaHtml(x)}`:`<input type="file" id="s_file_${si}" data-sfile="${si}" accept="audio/*,video/mp4,video/webm,.mp3,.wav,.mp4">`}<p id="s_msg_${si}" class="small mute" role="status"></p>`+fld('audioLink',si,t('audioLink'),'input','type="url" placeholder="https://"')}
     if(x.kind!=='writing')f+=`<h3 style="margin-top:18px">${esc(t('questions'))}</h3>`+(d.questions||[]).map((q,i)=>(q.sec|0)===si?qEdit(q,i):'').join('')+`<div class="row" style="margin-top:10px"><button class="ghost" type="button" data-addq="${si}">+ ${esc(t('addQ'))}</button></div>
@@ -591,6 +596,19 @@ async function aiAnswersFor(si,btn){
     S.aiMsg={[si]:t('aiAnsDone',{n:got.length})+(g?' '+t('pdfGuessed',{g}):'')};renderEdit();
   }catch(e){console.error(e);say('pdfFail',null,1)}
   finally{if(document.body.contains(btn))btn.disabled=false}
+}
+// Pictures for a writing task: made smaller in the browser, then saved in the "pages" bucket.
+const isOwnPic=u=>String(u).startsWith(SUPABASE_URL.replace(/\/$/,'')+'/storage/v1/object/public/pages/');
+const shrink=file=>new Promise((ok,no)=>{const img=new Image(),u=URL.createObjectURL(file);
+  img.onload=()=>{const k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+    const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error('image')),'image/jpeg',0.85)};
+  img.onerror=()=>{URL.revokeObjectURL(u);no(new Error(t('picBad')))};img.src=u});
+async function uploadPics(si,files){
+  const msg=document.getElementById('s_pmsg_'+si);if(!files.length)return;msg.className='small mute';msg.textContent=t('uploading');
+  try{const urls=[];for(const file of files.slice(0,10)){const b=await shrink(file),path=`${S.uid||'t'}/pic-${Date.now().toString(36)}${Math.random().toString(36).slice(2,7)}.jpg`;
+      const{error}=await S.sb.storage.from('pages').upload(path,b,{contentType:'image/jpeg'});if(error)throw error;urls.push(S.sb.storage.from('pages').getPublicUrl(path).data.publicUrl)}
+    collectEdit();const x=S.view.d.sections[si];x.pages=[...(x.pages||[]),...urls];renderEdit()}
+  catch(e){msg.className='small err';msg.textContent=t('uploadFail')+' '+(e&&e.message||'')}
 }
 async function uploadAudio(file,msg,done){
   if(!file)return;msg.className='small mute';msg.textContent=t('uploading');
@@ -641,6 +659,8 @@ function renderEdit(){
     const add=[];for(let n=from;n<=to;n++)if(!have.has(n))add.push(BOXES[kind]?{q:'Question '+n,kind:'mc',opts:[...BOXES[kind]],ans:0,acc:'',sec:si}:{q:'Question '+n,kind:'short',opts:['',''],ans:0,acc:'',sec:si});
     qs.splice(at,0,...add);renderEdit()});
   app.querySelectorAll('[data-rmaudio]').forEach(b=>b.onclick=()=>{collectEdit();const x=d.sections[+b.dataset.rmaudio];delete x.audioId;delete x.audioUrl;delete x.audioType;renderEdit()});
+  app.querySelectorAll('[data-picfile]').forEach(el=>el.onchange=()=>uploadPics(+el.dataset.picfile,[...el.files]));
+  app.querySelectorAll('[data-rmpic]').forEach(el=>el.onclick=()=>{collectEdit();const[si,j]=el.dataset.rmpic.split(':').map(Number);d.sections[si].pages.splice(j,1);renderEdit()});
   app.querySelectorAll('[data-sfile]').forEach(el=>el.onchange=()=>{const si=+el.dataset.sfile;uploadAudio(el.files[0],document.getElementById('s_msg_'+si),r=>Object.assign(d.sections[si],r))});
   app.querySelectorAll('[data-kind]').forEach(b=>b.onchange=()=>{collectEdit();const q=d.questions[+b.dataset.kind];q.kind=b.value;if(q.kind==='mc'&&(!q.opts||q.opts.length<2))q.opts=['',''];renderEdit()});
   app.querySelectorAll('[data-rmq]').forEach(b=>b.onclick=()=>{collectEdit();d.questions.splice(+b.dataset.rmq,1);renderEdit()});
@@ -671,7 +691,7 @@ async function aiCall(b64,mime,mode,extra){
 }
 function aiShow(msg,r){if(!msg||r.data)return;msg.className='small err';msg.textContent=t(r.key)+(r.info||'')}
 // Is the deployed function as new as this page? Checked once (no AI used). Shows the reason in msg if not.
-const FN_V=8;
+const FN_V=9;
 async function aiCheck(msg){
   if(S.fnOk)return true;
   const r=await aiCall(null,null,'ping',{});
@@ -712,8 +732,10 @@ const PDFJS='https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/';
 let pdfjsLib=null;
 function loadPdfjs(){return pdfjsLib||(pdfjsLib=import(PDFJS+'pdf.min.mjs').then(m=>{m.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.mjs';return m}))}
 async function pdfToPictures(file,onPage){
-  const lib=await loadPdfjs(),task=lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}),doc=await task.promise,out=[],n=Math.min(doc.numPages,60);
+  const lib=await loadPdfjs(),task=lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}),doc=await task.promise,out=[],n=Math.min(doc.numPages,60);out.texts=[];
   for(let i=1;i<=n;i++){onPage(i,n);const page=await doc.getPage(i),w=page.getViewport({scale:1}).width,vp=page.getViewport({scale:Math.min(2.2,1500/w)});
+    // the PDF's own text of this page (empty for a scanned page): the AI copies long texts from it exactly
+    try{const tc=await page.getTextContent();out.texts.push(tc.items.map(it=>(it.str||'')+(it.hasEOL?'\n':' ')).join('').replace(/[ \t]+/g,' ').replace(/\n\s*\n\s*\n+/g,'\n\n').trim())}catch(e){out.texts.push('')}
     const c=document.createElement('canvas');c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
     await page.render({canvasContext:ctx,canvas:c,viewport:vp}).promise;out.push(await new Promise(ok=>c.toBlob(ok,'image/jpeg',0.8)));page.cleanup();c.width=c.height=0}
   try{await task.destroy()}catch(e){}return out;
@@ -731,35 +753,44 @@ async function examRead(file,msg,btn,inp){
     const parts=(o.data.parts||[]).slice(0,20),key=(o.data.keyPages||[]).filter(n=>n>=1&&n<=pics.length);
     if(!parts.length){f.say('examNone',null,1);return null}
     const b64s={},picB64=async n=>b64s[n]||(b64s[n]=await blobB64(pics[n-1]));
-    const out=new Array(parts.length),short=[];let next=0,stop=false;
+    const out=new Array(parts.length),short=[],noText=[];let next=0,stop=false;
     const one=async i=>{
       const p=parts[i],own=(p.pages||[]).filter(n=>n>=1&&n<=pics.length),want=p.type==='writing'?0:(+p.count||0);
       const empty={type:p.type,title:p.title,instr:'',text:'',prompt:'',minWords:0,questions:[]};
-      const extra={part:{type:p.type,title:p.title,where:p.where,count:want}};let b64=f.b64;
-      // Only this part's pages (+ the answer key): the AI reads them closely instead of skimming the whole file.
-      if(own.length){extra.images=await Promise.all([...own,...key.filter(n=>!own.includes(n))].slice(0,15).map(async n=>({mime:'image/jpeg',data:await picB64(n)})));b64=null}
+      const info={type:p.type,title:p.title,where:p.where,count:want};
+      // Try 1: this part's pages, plus the page before and after (the AI's page numbers can be a page off), the answer key,
+      // and the PDF's own text of those pages. Try 2, if something is missing: the whole PDF.
+      const tries=[];
+      if(own.length){const wide=[...new Set([Math.min(...own)-1,...own,Math.max(...own)+1])].filter(n=>n>=1&&n<=pics.length&&(own.includes(n)||!key.includes(n))).sort((a,b)=>a-b).slice(0,12);
+        const pageText=wide.map(n=>(pics.texts||[])[n-1]?`--- page ${n} ---\n${pics.texts[n-1]}`:'').filter(Boolean).join('\n\n').slice(0,60000);
+        tries.push({b64:null,extra:{images:await Promise.all([...wide,...key.filter(n=>!wide.includes(n))].slice(0,15).map(async n=>({mime:'image/jpeg',data:await picB64(n)}))),pageText}})}
+      tries.push({b64:f.b64,extra:{}});
+      const score=d=>{const n=(d.questions||[]).length,ty=d.type||p.type;
+        if(ty==='writing')return d.prompt?1:0;
+        return (ty==='reading'&&!String(d.text||'').trim()?0:1000)+n};
+      const good=d=>{const ty=d.type||p.type;if(ty==='writing')return !!d.prompt;
+        const n=(d.questions||[]).length;return (want?n>=want:n>0)&&(ty!=='reading'||!!String(d.text||'').trim())};
       let best=null;
-      for(let tries=0;tries<3&&!stop;tries++){
-        const r=await aiCallRetry(b64,f.mime,'part',extra,null);
-        if(r.data){
-          const got=r.data.type==='writing'?(r.data.prompt?1:0):(r.data.questions||[]).length;
-          if(!best||got>best.got)best={got,d:r.data};
-          // Fewer questions than the part has: ask once more, saying how many are missing.
-          if(p.type==='writing'||(want?got>=want:got>0)||tries>=1)break;
-          extra.part={...extra.part,found:got};continue;
+      for(let k=0;k<tries.length&&!stop;k++){
+        const tr=tries[k],extra={...tr.extra,part:{...info,found:best?(best.questions||[]).length:0}};
+        for(let e=0;e<2&&!stop;e++){
+          const r=await aiCallRetry(tr.b64,f.mime,'part',extra,null);
+          if(r.data){if(!best||score(r.data)>score(best))best=r.data;break}
+          if(r.fatal){stop=true;aiShow(msg,r);return}
+          if(e===0)await new Promise(ok=>setTimeout(ok,r.key==='pdfBusy'?20000:3000));
         }
-        if(r.fatal){stop=true;aiShow(msg,r);return}
-        if(tries>=1)break;
-        await new Promise(ok=>setTimeout(ok,r.key==='pdfBusy'?20000:3000));
+        if(best&&good(best))break;
       }
-      if(!best||(!best.got&&p.type!=='writing')){out[i]={...empty,failed:true};return}
-      out[i]={...best.d,title:best.d.title||p.title,type:best.d.type||p.type};
-      if(want&&best.got<want)short.push(`${p.title} (${best.got}/${want})`);
+      if(!best||!score(best)){out[i]={...empty,failed:true};return}
+      out[i]={...best,title:best.title||p.title,type:best.type||p.type};
+      const n=(best.questions||[]).length;
+      if(out[i].type==='reading'&&!String(best.text||'').trim())noText.push(p.title);
+      if(want&&n<want)short.push(`${p.title} (${n}/${want})`);
     };
     const worker=async()=>{while(!stop&&next<parts.length){const i=next++;if(!stop)f.say('examPartMsg',{i:i+1,n:parts.length,p:parts[i].title});await one(i)}};
     await Promise.all([worker(),worker()]);
     if(stop)return null;
-    return{data:{title:o.data.title||'',sections:out},say:f.say,missed:out.filter(x=>x.failed).map(x=>x.title),short};
+    return{data:{title:o.data.title||'',sections:out},say:f.say,missed:out.filter(x=>x.failed).map(x=>x.title),short,noText};
   }finally{f.done()}
 }
 async function quizFromPdf(file){
@@ -783,7 +814,7 @@ function examFromAi(data){
     if(kind!=='writing')for(const q of p.questions||[])questions.push(q.kind==='mc'?{q:q.q,kind:'mc',opts:q.opts,ans:q.ans,acc:'',guess:!!q.guess,sec:si}:{q:q.q,kind:'short',opts:['',''],ans:0,acc:q.acc||'',guess:!!q.guess,sec:si})});
   return{sections,questions};
 }
-const examWarn=r=>(r.missed.length?' '+t('examMissed',{p:r.missed.join(', ')}):'')+(r.short.length?' '+t('examShort',{p:r.short.join(', ')}):'');
+const examWarn=r=>(r.missed.length?' '+t('examMissed',{p:r.missed.join(', ')}):'')+(r.short.length?' '+t('examShort',{p:r.short.join(', ')}):'')+(r.noText.length?' '+t('examNoText',{p:r.noText.join(', ')}):'');
 const aiDoneMsg=(key,qs,v)=>{const g=qs.filter(q=>q.guess).length;return t(key,v)+(g?' '+t('pdfGuessed',{g}):'')};
 async function examFromPdf(file){
   const r=await examRead(file,document.getElementById('exammsg'),document.getElementById('exambtn'),document.getElementById('examfile'));
@@ -822,7 +853,7 @@ async function saveEdit(){
   const ex=d.type==='exam',secs=ex?(d.sections||[]).map((x,si)=>({kind:SECS.includes(x.kind)?x.kind:'grammar',title:String(x.title||'').trim()||t('part',{n:si+1}),instr:String(x.instr||'').trim(),
     text:x.kind==='reading'?String(x.text||''):'',prompt:x.kind==='writing'?String(x.prompt||'').trim():'',minWords:x.kind==='writing'&&+x.minWords>0?+x.minWords:0,
     audioLink:x.kind==='listening'?String(x.audioLink||'').trim():'',audioId:x.kind==='listening'&&x.audioId?x.audioId:'',audioUrl:x.kind==='listening'&&x.audioId?x.audioUrl||'':'',audioType:x.kind==='listening'&&x.audioId?x.audioType||'':'',
-    pages:(x.pages||[]).filter(u=>/^https:\/\//i.test(u)&&(d.pagesAll||[]).includes(u)).slice(0,30)})):[];
+    pages:(x.pages||[]).filter(u=>/^https:\/\//i.test(u)&&((d.pagesAll||[]).includes(u)||isOwnPic(u))).slice(0,30)})):[];
   if(ex&&secs.some(x=>x.kind==='writing'&&!x.prompt&&!x.pages.length))return er.textContent=t('needPrompt');
   if(ex&&secs.some(x=>x.audioLink&&!/^https:\/\//i.test(x.audioLink)))return er.textContent=t('needUrl');
   // exam questions: only those of parts that still exist and are not writing, kept in part order
