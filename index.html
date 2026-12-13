@@ -143,7 +143,7 @@ howTitle:'How students join',how1:'Send students the link to this website and th
 exportTitle:'Copy results',exportBtn:'Copy results as a table',copied:'Copied. Paste into Excel or Google Sheets.',copyFail:'Copying is not allowed here.',
 studentsLabel:'students',tasksLabel:'tasks',toGrade:'writing tasks to grade',
 fromPdf:'Make from PDF',fromPdfHint:'Pick a PDF or a photo of your questions. AI fills in the quiz below, then you check it and save.',choosePdf:'Choose PDF or photo',pdfReading:'Reading your file… this can take up to a minute.',pdfDone:'Added {n} questions. Check them, then press Save.',pdfGuessed:'Answers guessed by the AI: {g} (marked in red). Please check them.',pdfNone:'No questions were found in that file.',pdfBig:'That file is too big. The limit is 12 MB. Try splitting it into smaller PDFs.',pdfType:'Please choose a PDF, PNG, JPG or WebP file.',pdfBusy:'The AI is busy right now. Please try again in a minute.',pdfSetup:'The PDF reader is not set up yet. See “Quiz from PDF” in the setup guide.',pdfFail:'Could not read that file. Try again, or try a clearer copy.',aiGuess:'AI guessed the answer: check it',
-examBtn:'Upload mock exam',examHint:'AI reads the whole exam (reading, listening, grammar, writing) and turns it into one online exam. It arrives as a hidden draft for you to check.',examReading:'Reading the exam… a long exam can take up to two minutes.',examDone:'The online exam is ready as a hidden draft. Check every part, add the recordings for listening parts, tick “Visible to students” and save.',examNone:'No exam parts were found in that file.',examAudio:'Add the recording here.',
+examBtn:'Upload mock exam',examHint:'Every page of the exam becomes a picture that students see, with answer boxes next to it. AI only finds the parts and the correct answers. It arrives as a hidden draft for you to check.',examReading:'Reading the exam… a long exam can take up to two minutes.',examDone:'The online exam is ready as a hidden draft. Each part shows its pages from the PDF. Check the answers in every part, add the recordings for listening parts, tick “Visible to students” and save.',examNone:'No exam parts were found in that file.',examAudio:'Add the recording here.',
 exam:'Exam',part:'Part {n}',partType:'Part type',grammar:'Grammar / vocabulary',addPart:'Add part',rmPart:'Delete part',partTitle:'Part title',timeLimit:'Time limit in minutes (0 = no limit)',
 rePdf:'Read the exam PDF with AI',rePdfHint:'Pick the exam PDF or a photo. AI reads it and fills in the parts below. You check it, then save.',replaceQ:'Replace all parts of this exam with what the AI reads from the file?',yesReplace:'Yes, replace',needPrompt:'Every writing part needs a writing task.',
 examIntro:'{p} parts · {q} questions',examTimeNote:'You have {m} minutes. The timer starts when you press Start and keeps running if you close the page.',startExam:'Start the exam',timeLeft:'Time left',timeUp:'Time is up. Your answers were sent.',emptyLeft:'{n} answers are still empty. Submit anyway?',yesSubmit:'Yes, submit',
@@ -151,7 +151,11 @@ pdfReach:'Could not reach the PDF reader. Check that the quiz-from-pdf function 
 classes:'Classes',cls:'Class',allClasses:'All classes',className:'Class name',newClass:'New class',editClass:'Edit class',saveClass:'Save class',classHelp:'Each class has its own code. Students type the code of their class once, and only see the materials you give that class.',
 noClasses:'No classes yet. Add your first class under Class settings.',needClassName:'Please give the class a name.',codeUsed:'Another class already uses this code.',delClass:'Delete class',delClassQ:'Delete this class? Its students and all their answers are deleted. Your materials stay.',
 forClasses:'Classes that get this material',needClass:'Choose at least one class.',noClass:'No class',inClass:'Class: {c}',changeClass:'Join another class',nStudents:'{n} students',examOutline:'Finding all the parts of the exam…',examPages:'Turning page {i} of {n} into a picture…',examSaving:'Saving the pages…',pagesFail:'The pages could not be saved as pictures, so students will not see them. Run setup.sql again in Supabase, then try again.',
-partPages:'Pages shown in this part (e.g. 3-5, 7)',pageAlt:'Exam page {n}',addBoxes:'Add answer boxes',boxFrom:'From question',boxTo:'to',boxKind:'Answers',bWord:'A word or words',qNum:'Question {n}',pdfWait:'Google’s AI is busy right now. Trying again in {s} seconds…',examPartMsg:'Reading part {i} of {n}: {p}…',examMissed:'The AI could not read these parts: {p}. They are there but empty: fill them in, or press “Read the exam PDF with AI” to try again.',
+partPages:'Pages shown in this part (e.g. 3-5, 7)',pageAlt:'Exam page {n}',addBoxes:'Add answer boxes',boxFrom:'From question',boxTo:'to',boxKind:'Answers',bWord:'A word or words',
+aiAnswers:'Find the answers with AI',aiAnswersHint:'AI looks at this part’s pages (and the answer key pages, if the PDF has them) and fills in the correct answers. Answers it worked out itself are marked in red.',aiAnsDone:'Answers filled in for {n} questions.',aiAnsNone:'The AI found no questions on these pages.',needPages:'First choose the pages of this part above.',
+keyPagesLbl:'Answer key pages in the PDF (never shown to students), e.g. 12',
+rubric:'Writing rubric',rubricHelp:'How writing is graded in this class. When you press “Grade with AI”, the AI follows it and suggests a grade out of 10.',aiGrade:'Grade with AI',aiGrading:'The AI is grading… this can take up to a minute.',aiGraded:'The AI suggested a grade and comment. Check them, change anything you like, then press Save.',
+aiGradeAll:'Grade all with AI',aiGradeAllQ:'Let the AI grade all {n} ungraded answers? The grades are saved; you can check and change them afterwards.',aiGradingN:'Grading {i} of {n}…',aiGradeDone:'Graded {n} answers. Check them in the table.',aiErrors:'Mistakes',annulled:'Annulled',pdfWait:'Google’s AI is busy right now. Trying again in {s} seconds…',examPartMsg:'Reading part {i} of {n}: {p}…',examMissed:'The AI could not read these parts: {p}. They are there but empty: fill them in, or press “Read the exam PDF with AI” to try again.',
 newTeacherAcc:'Create teacher account',haveAcc:'I already have an account',signUp:'Create account',pwShort:'Use at least 8 characters for the password.',confirmEmail:'Account made. Open the email you were sent, confirm it, then sign in here.',signupOff:'New accounts are switched off. Ask the main teacher to turn on sign-ups in Supabase, or to make your account for you.',
 teachers:'Teachers',teachersHelp:'Each teacher sees only their own classes, materials and results. Add a teacher’s email here. Then they open this site, click Teacher sign-in → Create teacher account, and use that email.',tName:'Name',addTeacher:'Add teacher',tWaiting:'Has not signed in yet',tActive:'Active',tAdmin:'Main teacher',tRemove:'Remove',tRemoveQ:'Remove this teacher? They can no longer sign in as a teacher. Their classes and materials stay in the database.',emailUsed:'This email is already on the list.',needEmail:'Please write a valid email.',you:'you'},
 az:{app:'ClassBridge',loading:'Yüklənir…',notConfigured:'Sayt hələ verilənlər bazasına qoşulmayıb. Quraşdırma bələdçisinə baxın (4-cü addım).',teacherLink:'Müəllim girişi',tLogin:'Müəllim girişi',email:'E-poçt',password:'Şifrə',signIn:'Daxil ol',signOut:'Çıxış',badLogin:'E-poçt və ya şifrə düzgün deyil.',notTeacher:'Bu e-poçt müəllim siyahısında yoxdur. Əsas müəllimdən sizi Sinif ayarları → Müəllimlər bölməsində əlavə etməsini xahiş edin.',refresh:'Yenilə',removeStudent:'Bu şagirdi sil',removeStudentQ:'Bu şagird və onun bütün cavabları silinsin?',yesRemove:'Bəli, sil',already:'Bu tapşırığı artıq göndərmisiniz.',lostStudent:'Sinifdəki yerinizi tapa bilmədik. Adınızı və sinif kodunu yenidən yazın.',noaccess:'Səhifə yadda saxlanmış məlumatlara qoşula bilmədi. İnterneti yoxlayın və səhifəni yenidən açın.',slow:'Hələ qoşulur… məlumatların gəlməsi bir az çəkə bilər.',
@@ -177,7 +181,7 @@ howTitle:'Şagirdlər necə qoşulur',how1:'Şagirdlərə bu saytın keçidini v
 exportTitle:'Nəticələri kopyala',exportBtn:'Nəticələri cədvəl kimi kopyala',copied:'Kopyalandı. Excel və ya Google Sheets-ə yapışdırın.',copyFail:'Burada kopyalamağa icazə verilmir.',
 studentsLabel:'şagird',tasksLabel:'tapşırıq',toGrade:'qiymətləndiriləcək yazı',
 fromPdf:'PDF-dən yarat',fromPdfHint:'Suallarınızın PDF-ini və ya şəklini seçin. Süni intellekt aşağıdakı testi doldurur, siz yoxlayıb yadda saxlayırsınız.',choosePdf:'PDF və ya şəkil seçin',pdfReading:'Fayl oxunur… bu bir dəqiqəyə qədər çəkə bilər.',pdfDone:'{n} sual əlavə olundu. Yoxlayın, sonra Yadda saxla düyməsini basın.',pdfGuessed:'{g} cavabı süni intellekt təxmin edib (qırmızı ilə işarələnib). Zəhmət olmasa yoxlayın.',pdfNone:'Bu faylda sual tapılmadı.',pdfBig:'Fayl çox böyükdür. Limit 12 MB-dır. Onu kiçik PDF-lərə bölməyə çalışın.',pdfType:'PDF, PNG, JPG və ya WebP faylı seçin.',pdfBusy:'Süni intellekt hazırda məşğuldur. Bir dəqiqədən sonra yenidən cəhd edin.',pdfSetup:'PDF oxuyucu hələ quraşdırılmayıb. Quraşdırma bələdçisində “Quiz from PDF” bölməsinə baxın.',pdfFail:'Faylı oxumaq alınmadı. Yenidən cəhd edin və ya daha aydın nüsxə seçin.',aiGuess:'Cavabı süni intellekt təxmin edib: yoxlayın',
-examBtn:'Sınaq imtahanı yüklə',examHint:'Süni intellekt bütöv imtahanı (oxu, dinləmə, qrammatika, yazı) oxuyur və onu bir onlayn imtahana çevirir. O, yoxlamanız üçün gizli qaralama kimi gəlir.',examReading:'İmtahan oxunur… uzun imtahan iki dəqiqəyə qədər çəkə bilər.',examDone:'Onlayn imtahan gizli qaralama kimi hazırdır. Hər hissəni yoxlayın, dinləmə hissələrinə səs yazılarını əlavə edin, “Şagirdlərə görünsün” qutusunu işarələyib yadda saxlayın.',examNone:'Bu faylda imtahan hissəsi tapılmadı.',examAudio:'Səs yazısını bura əlavə edin.',
+examBtn:'Sınaq imtahanı yüklə',examHint:'İmtahanın hər səhifəsi şagirdlərin gördüyü şəklə çevrilir, yanında cavab xanaları olur. Süni intellekt yalnız hissələri və düzgün cavabları tapır. O, yoxlamanız üçün gizli qaralama kimi gəlir.',examReading:'İmtahan oxunur… uzun imtahan iki dəqiqəyə qədər çəkə bilər.',examDone:'Onlayn imtahan gizli qaralama kimi hazırdır. Hər hissə PDF-dəki öz səhifələrini göstərir. Hər hissədə cavabları yoxlayın, dinləmə hissələrinə səs yazılarını əlavə edin, “Şagirdlərə görünsün” qutusunu işarələyib yadda saxlayın.',examNone:'Bu faylda imtahan hissəsi tapılmadı.',examAudio:'Səs yazısını bura əlavə edin.',
 exam:'İmtahan',part:'Hissə {n}',partType:'Hissənin növü',grammar:'Qrammatika / lüğət',addPart:'Hissə əlavə et',rmPart:'Hissəni sil',partTitle:'Hissənin adı',timeLimit:'Vaxt limiti, dəqiqə (0 = limitsiz)',
 rePdf:'İmtahan PDF-ini süni intellektlə oxu',rePdfHint:'İmtahanın PDF-ini və ya şəklini seçin. Süni intellekt onu oxuyur və aşağıdakı hissələri doldurur. Siz yoxlayıb yadda saxlayırsınız.',replaceQ:'Bu imtahanın bütün hissələri süni intellektin fayldan oxuduqları ilə əvəz olunsun?',yesReplace:'Bəli, əvəz et',needPrompt:'Hər yazı hissəsində yazı tapşırığı olmalıdır.',
 examIntro:'{p} hissə · {q} sual',examTimeNote:'{m} dəqiqəniz var. Vaxt Başla düyməsini basanda başlayır və səhifəni bağlasanız da dayanmır.',startExam:'İmtahana başla',timeLeft:'Qalan vaxt',timeUp:'Vaxt bitdi. Cavablarınız göndərildi.',emptyLeft:'{n} cavab hələ boşdur. Yenə də göndərilsin?',yesSubmit:'Bəli, göndər',
@@ -185,7 +189,11 @@ pdfReach:'PDF oxuyucuya qoşulmaq alınmadı. Supabase-də quiz-from-pdf funksiy
 classes:'Siniflər',cls:'Sinif',allClasses:'Bütün siniflər',className:'Sinfin adı',newClass:'Yeni sinif',editClass:'Sinfi dəyiş',saveClass:'Sinfi yadda saxla',classHelp:'Hər sinfin öz kodu var. Şagirdlər öz sinfinin kodunu bir dəfə yazır və yalnız həmin sinfə verdiyiniz materialları görür.',
 noClasses:'Hələ sinif yoxdur. İlk sinfinizi Sinif ayarlarında əlavə edin.',needClassName:'Zəhmət olmasa sinfə ad verin.',codeUsed:'Bu kodu artıq başqa sinif istifadə edir.',delClass:'Sinfi sil',delClassQ:'Bu sinif silinsin? Onun şagirdləri və bütün cavabları silinəcək. Materiallarınız qalır.',
 forClasses:'Bu materialı alan siniflər',needClass:'Ən azı bir sinif seçin.',noClass:'Sinif yoxdur',inClass:'Sinif: {c}',changeClass:'Başqa sinfə qoşul',nStudents:'{n} şagird',examOutline:'İmtahanın bütün hissələri axtarılır…',examPages:'{n} səhifədən {i}-i şəklə çevrilir…',examSaving:'Səhifələr yadda saxlanılır…',pagesFail:'Səhifələri şəkil kimi saxlamaq alınmadı, ona görə şagirdlər onları görməyəcək. Supabase-də setup.sql-i yenidən işə salın və yenidən cəhd edin.',
-partPages:'Bu hissədə göstərilən səhifələr (məs. 3-5, 7)',pageAlt:'İmtahan səhifəsi {n}',addBoxes:'Cavab xanaları əlavə et',boxFrom:'Sualdan',boxTo:'-dək',boxKind:'Cavablar',bWord:'Söz və ya sözlər',qNum:'Sual {n}',pdfWait:'Google-un süni intellekti hazırda məşğuldur. {s} saniyədən sonra yenidən cəhd edilir…',examPartMsg:'{n} hissədən {i}-i oxunur: {p}…',examMissed:'Süni intellekt bu hissələri oxuya bilmədi: {p}. Onlar boş saxlanılıb: özünüz doldurun və ya yenidən cəhd etmək üçün “İmtahan PDF-ini süni intellektlə oxu” düyməsini basın.',
+partPages:'Bu hissədə göstərilən səhifələr (məs. 3-5, 7)',pageAlt:'İmtahan səhifəsi {n}',addBoxes:'Cavab xanaları əlavə et',boxFrom:'Sualdan',boxTo:'-dək',boxKind:'Cavablar',bWord:'Söz və ya sözlər',
+aiAnswers:'Cavabları süni intellektlə tap',aiAnswersHint:'Süni intellekt bu hissənin səhifələrinə (və PDF-də varsa, cavab açarı səhifələrinə) baxır və düzgün cavabları doldurur. Özü tapdığı cavablar qırmızı ilə işarələnir.',aiAnsDone:'{n} sual üçün cavablar dolduruldu.',aiAnsNone:'Süni intellekt bu səhifələrdə sual tapmadı.',needPages:'Əvvəlcə yuxarıda bu hissənin səhifələrini seçin.',
+keyPagesLbl:'PDF-də cavab açarının səhifələri (şagirdlərə heç vaxt göstərilmir), məs. 12',
+rubric:'Yazı işinin meyarları',rubricHelp:'Bu sinifdə yazı işi necə qiymətləndirilir. “Süni intellektlə qiymətləndir” düyməsini basanda süni intellekt bu meyarlara əməl edir və 10 üzərindən qiymət təklif edir.',aiGrade:'Süni intellektlə qiymətləndir',aiGrading:'Süni intellekt qiymətləndirir… bu bir dəqiqəyə qədər çəkə bilər.',aiGraded:'Süni intellekt qiymət və şərh təklif etdi. Yoxlayın, istədiyinizi dəyişin, sonra Yadda saxla düyməsini basın.',
+aiGradeAll:'Hamısını süni intellektlə qiymətləndir',aiGradeAllQ:'Qiymətləndirilməmiş {n} cavabın hamısı süni intellektlə qiymətləndirilsin? Qiymətlər yadda saxlanılır; sonra yoxlayıb dəyişə bilərsiniz.',aiGradingN:'{n} işdən {i}-i qiymətləndirilir…',aiGradeDone:'{n} iş qiymətləndirildi. Onları cədvəldə yoxlayın.',aiErrors:'Səhvlər',annulled:'Ləğv olunub',pdfWait:'Google-un süni intellekti hazırda məşğuldur. {s} saniyədən sonra yenidən cəhd edilir…',examPartMsg:'{n} hissədən {i}-i oxunur: {p}…',examMissed:'Süni intellekt bu hissələri oxuya bilmədi: {p}. Onlar boş saxlanılıb: özünüz doldurun və ya yenidən cəhd etmək üçün “İmtahan PDF-ini süni intellektlə oxu” düyməsini basın.',
 newTeacherAcc:'Müəllim hesabı yarat',haveAcc:'Artıq hesabım var',signUp:'Hesab yarat',pwShort:'Şifrə ən azı 8 simvol olmalıdır.',confirmEmail:'Hesab yaradıldı. Sizə göndərilən e-poçtu açın, təsdiqləyin, sonra burada daxil olun.',signupOff:'Yeni hesablar bağlıdır. Əsas müəllimdən Supabase-də qeydiyyatı açmağı və ya hesabınızı yaratmağı xahiş edin.',
 teachers:'Müəllimlər',teachersHelp:'Hər müəllim yalnız öz siniflərini, materiallarını və nəticələrini görür. Müəllimin e-poçtunu bura əlavə edin. Sonra o, bu saytı açır, Müəllim girişi → Müəllim hesabı yarat düyməsini basır və həmin e-poçtdan istifadə edir.',tName:'Ad',addTeacher:'Müəllim əlavə et',tWaiting:'Hələ daxil olmayıb',tActive:'Aktiv',tAdmin:'Əsas müəllim',tRemove:'Sil',tRemoveQ:'Bu müəllim silinsin? O, daha müəllim kimi daxil ola bilməyəcək. Onun sinifləri və materialları verilənlər bazasında qalır.',emailUsed:'Bu e-poçt artıq siyahıdadır.',needEmail:'Düzgün e-poçt yazın.',you:'siz'}
 };
@@ -501,6 +509,7 @@ const newSec=(kind='grammar')=>({kind,title:'',instr:'',text:'',prompt:'',minWor
 function collectEdit(){
   if(!S.view||S.view.kind!=='edit')return;const d=S.view.d;const v=id=>{const el=document.getElementById(id);return el?el.value:undefined};
   for(const k of['title','instr','text','prompt','minWords','url','audioLink','timeLimit']){const x=v('e_'+k);if(x!==undefined)d[k]=x}
+  const kp=v('e_keyPages');if(kp!==undefined)d.keyPages=parsePages(kp).filter(n=>n<=(d.pagesAll||[]).length);
   (d.sections||[]).forEach((x,si)=>{for(const k of['kind','title','instr','text','prompt','minWords','audioLink']){const y=v(`s_${k}_${si}`);if(y!==undefined)x[k]=y}
     const pg=v(`s_pages_${si}`);if(pg!==undefined)x.pages=parsePages(pg).map(n=>(d.pagesAll||[])[n-1]).filter(Boolean)});
   const vis=document.getElementById('e_visible');if(vis)d.visible=vis.checked;
@@ -517,6 +526,14 @@ function qEdit(q,i){return`<div class="qedit"><div class="row" style="justify-co
 // "3-5, 7" -> [3,4,5,7] and back
 function parsePages(str){const out=[];for(const bit of String(str||'').split(/[,;\s]+/)){const m=bit.match(/^(\d+)(?:-(\d+))?$/);if(!m)continue;const a=+m[1],b=Math.min(+(m[2]||m[1]),a+60);for(let n=a;n<=b;n++)if(!out.includes(n))out.push(n)}return out}
 function pagesText(nums){const r=[];for(const n of[...nums].sort((a,b)=>a-b)){const last=r[r.length-1];if(last&&n===last[1]+1)last[1]=n;else r.push([n,n])}return r.map(([a,b])=>a===b?a:a+'-'+b).join(', ')}
+const DEFAULT_RUBRIC=`Hekayə tipli yazı işi 4 meyar üzrə qiymətləndirilir (cəmi 10 bal):
+1. Məzmun / Tapşırığın yerinə yetirilməsi: hekayə verilmiş ardıcıl şəkillərə (və ya dialoqa) uyğundur; hər şəklə aid ən azı bir cümlə var; söz sayı tələb olunan limitə uyğundur; personajlar, yer və vəziyyət təqdim olunub, personajlara ad verilib; giriş "One day... / There was a... / It was a sunny day..." kimi sözlərlə başlayır, sonluq "Finally... / In the end... / Luckily... / At last..." kimi sözlərlə bitir.
+2. Ardıcıllıq / Məntiqi rabitə: şəkillər arasında məntiqi əlaqə var; şəkillərdəki hərəkətlər ardıcıl verilib; bağlayıcılar işlədilib (firstly, then, next, after a few hours, finally, but, however, also, for example...).
+3. Qrammatika: sadə və mürəkkəb cümlələr düzgündür; ən azı bir düzgün mürəkkəb cümlə var (məs. "After a few hours, the storm stopped, and we went outside." / "Hearing the news, she started crying.").
+4. Söz ehtiyatı: 9-cu sinif üçün ən azı A1/A2 səviyyə (11-ci sinif üçün B1); eyni sözlər təkrar olunmur, sinonimlər işlədilir.
+Qeydlər: leksik və qrammatik səhvlər 2-dən çox olduqda bala təsir edir; eyni qaydaya aid səhvlər 1 səhv sayılır (məs. 3 artikl səhvi = 1 səhv); söz sayı artıq olduqda bal kəsilmir; yazıda şagirdin öz adı, soyadı və ya hər hansı işarə olarsa nəticə ləğv olunur (0 bal).`;
+const boxNo=q=>{const m=String(q.q||'').match(/^(?:Question|Sual) (\d+)$/);return m?+m[1]:0};
+async function urlB64(u){const r=await fetch(u);if(!r.ok)throw new Error('page '+r.status);const b=await r.blob();return{mime:['image/png','image/webp'].includes(b.type)?b.type:'image/jpeg',data:await blobB64(b)}}
 const BOXES={abc:['A','B','C'],abcd:['A','B','C','D'],abcde:['A','B','C','D','E'],tf:['True','False'],tfn:['True','False','Not given'],word:null};
 function examEditHtml(d){
   const sel=(id,val,opts)=>`<select id="${id}">${opts.map(([v,l])=>`<option value="${v}" ${v===val?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
@@ -525,6 +542,7 @@ function examEditHtml(d){
   <div class="note" style="margin-top:22px"><b>${esc(t('rePdf'))}</b><p class="small" style="margin:4px 0 10px">${esc(t('rePdfHint'))}</p>
    <label class="btn ghost" for="e_pdf" id="pdfbtn">${esc(t('choosePdf'))}</label><input type="file" id="e_pdf" accept="application/pdf,image/png,image/jpeg,image/webp" hidden>
    <p id="pdfmsg" class="small" role="status" aria-live="polite">${esc(S.pdfMsg||'')}</p></div>`;S.pdfMsg='';
+  if((d.pagesAll||[]).length)f+=`<label for="e_keyPages">${esc(t('keyPagesLbl'))}</label><input id="e_keyPages" value="${esc(pagesText(d.keyPages||[]))}" style="max-width:260px">`;
   d.sections.forEach((x,si)=>{
     f+=`<section class="sec"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(t('part',{n:si+1}))}</h2><button class="danger" type="button" data-rmsec="${si}">${esc(t('rmPart'))}</button></div>
     <label for="s_kind_${si}">${esc(t('partType'))}</label>${sel(`s_kind_${si}`,x.kind,SECS.map(k=>[k,t(k)]))}
@@ -541,10 +559,37 @@ function examEditHtml(d){
        <label for="bf_${si}" style="margin:0">${esc(t('boxFrom'))}</label><input id="bf_${si}" type="number" min="1" inputmode="numeric" style="width:90px">
        <label for="bt_${si}" style="margin:0">${esc(t('boxTo'))}</label><input id="bt_${si}" type="number" min="1" inputmode="numeric" style="width:90px">
        <label for="bk_${si}" style="margin:0">${esc(t('boxKind'))}</label><select id="bk_${si}" style="width:auto">${Object.keys(BOXES).map(k=>`<option value="${k}">${esc(k==='word'?t('bWord'):BOXES[k].join(' / '))}</option>`).join('')}</select>
-       <button class="ghost" type="button" data-boxes="${si}">+ ${esc(t('addBoxes'))}</button></div></div>`;
+       <button class="ghost" type="button" data-boxes="${si}">+ ${esc(t('addBoxes'))}</button></div></div>
+      ${(d.pagesAll||[]).length?`<div class="note"><b>${esc(t('aiAnswers'))}</b><p class="small" style="margin:4px 0 10px">${esc(t('aiAnswersHint'))}</p><button class="ghost" type="button" data-aians="${si}">${esc(t('aiAnswers'))}</button><p id="s_ai_${si}" class="small" role="status" aria-live="polite">${esc((S.aiMsg||{})[si]||'')}</p></div>`:''}`;
     f+=`</section>`;
   });
   return f+`<button class="ghost" type="button" id="addsec">+ ${esc(t('addPart'))}</button>`;
+}
+// AI fills in the correct answers of one exam part, from the part's pages (+ answer key pages).
+async function aiAnswersFor(si,btn){
+  collectEdit();const d=S.view.d,x=d.sections[si],msg=document.getElementById('s_ai_'+si);
+  const say=(k,v,err)=>{msg.className='small'+(err?' err':'');msg.textContent=t(k,v)};
+  const own=(x.pages||[]).filter(u=>/^https:\/\//.test(u));if(!own.length)return say('needPages',null,1);
+  const key=(d.keyPages||[]).map(n=>(d.pagesAll||[])[n-1]).filter(u=>u&&!own.includes(u));
+  const mine=(d.questions||[]).map((q,i)=>[q,i]).filter(([q])=>(q.sec|0)===si&&boxNo(q));
+  const boxes=mine.map(([q])=>boxNo(q)+(q.kind==='mc'?' ('+(q.opts||[]).join('/')+')':' (written answer)')).join(', ');
+  btn.disabled=true;say('pdfReading');
+  try{
+    const images=await Promise.all([...own,...key].slice(0,15).map(urlB64));
+    const r=await aiCallRetry(null,null,'answers',{part:{type:x.kind==='grammar'?'quiz':x.kind,title:x.title||t('part',{n:si+1})},images,boxes},msg,()=>say('pdfReading'));
+    if(!r.data){aiShow(msg,r);return}
+    const got=r.data.questions||[];if(!got.length)return say('aiAnsNone',null,1);
+    if(S.view?.kind!=='edit'||S.view.d!==d)return;collectEdit();
+    const qs=d.questions=d.questions||[];
+    for(const g of got){const box={q:'Question '+g.n,kind:g.kind,opts:g.kind==='mc'?g.opts:['',''],ans:g.ans|0,acc:g.acc||'',guess:!!g.guess,sec:si};
+      const at=qs.findIndex(q=>(q.sec|0)===si&&boxNo(q)===g.n);
+      if(at>=0)qs[at]=box;else{let i=qs.findIndex(q=>(q.sec|0)>si||((q.sec|0)===si&&boxNo(q)>g.n));if(i<0)i=qs.length;qs.splice(i,0,box)}}
+    for(let i=qs.length-1;i>=0;i--)if((qs[i].sec|0)===si&&!String(qs[i].q||'').trim())qs.splice(i,1);
+    if(x.kind==='writing'&&r.data.minWords&&!+x.minWords)x.minWords=r.data.minWords;
+    const g=got.filter(q=>q.guess).length;
+    S.aiMsg={[si]:t('aiAnsDone',{n:got.length})+(g?' '+t('pdfGuessed',{g}):'')};renderEdit();
+  }catch(e){console.error(e);say('pdfFail',null,1)}
+  finally{if(document.body.contains(btn))btn.disabled=false}
 }
 async function uploadAudio(file,msg,done){
   if(!file)return;msg.className='small mute';msg.textContent=t('uploading');
@@ -583,13 +628,16 @@ function renderEdit(){
   app.querySelectorAll('[data-addq]').forEach(b=>b.onclick=()=>{collectEdit();const si=+b.dataset.addq,qs=d.questions=d.questions||[];let at=qs.findIndex(q=>(q.sec|0)>si);if(at<0)at=qs.length;
     qs.splice(at,0,{q:'',kind:'mc',opts:['',''],ans:0,acc:'',sec:si});renderEdit()});
   app.querySelectorAll('[data-pg]').forEach(el=>el.onchange=re);
+  app.querySelectorAll('[data-aians]').forEach(b=>b.onclick=()=>aiAnswersFor(+b.dataset.aians,b));
+  S.aiMsg={};
   app.querySelectorAll('[data-boxes]').forEach(b=>b.onclick=()=>{const si=+b.dataset.boxes,from=+document.getElementById('bf_'+si).value,to=+document.getElementById('bt_'+si).value,kind=document.getElementById('bk_'+si).value;
     if(!(from>=1&&to>=from&&to-from<100))return document.getElementById('bf_'+si).focus();
     collectEdit();const qs=d.questions=d.questions||[];
     // drop empty questions of this part, then add the boxes at the end of the part
     for(let i=qs.length-1;i>=0;i--)if((qs[i].sec|0)===si&&!String(qs[i].q||'').trim())qs.splice(i,1);
     let at=qs.findIndex(q=>(q.sec|0)>si);if(at<0)at=qs.length;
-    const add=[];for(let n=from;n<=to;n++)add.push(BOXES[kind]?{q:t('qNum',{n}),kind:'mc',opts:[...BOXES[kind]],ans:0,acc:'',sec:si}:{q:t('qNum',{n}),kind:'short',opts:['',''],ans:0,acc:'',sec:si});
+    const have=new Set(qs.filter(q=>(q.sec|0)===si).map(boxNo));
+    const add=[];for(let n=from;n<=to;n++)if(!have.has(n))add.push(BOXES[kind]?{q:'Question '+n,kind:'mc',opts:[...BOXES[kind]],ans:0,acc:'',sec:si}:{q:'Question '+n,kind:'short',opts:['',''],ans:0,acc:'',sec:si});
     qs.splice(at,0,...add);renderEdit()});
   app.querySelectorAll('[data-rmaudio]').forEach(b=>b.onclick=()=>{collectEdit();const x=d.sections[+b.dataset.rmaudio];delete x.audioId;delete x.audioUrl;delete x.audioType;renderEdit()});
   app.querySelectorAll('[data-sfile]').forEach(el=>el.onchange=()=>{const si=+el.dataset.sfile;uploadAudio(el.files[0],document.getElementById('s_msg_'+si),r=>Object.assign(d.sections[si],r))});
@@ -678,21 +726,25 @@ async function examRead(file,msg,btn,inp){
     const out=new Array(parts.length);let next=0,stop=false;
     const one=async i=>{
       const p=parts[i],own=(p.pages||[]).filter(n=>n>=1&&n<=pics.length),pageUrls=urls.length?own.map(n=>urls[n-1]):[];
-      // just this part's pages (and the answer key) when we have them; otherwise the whole file
-      let extra={part:p},b64=f.b64;
-      if(own.length&&f.mime==='application/pdf'){extra.images=await Promise.all([...own,...key.filter(n=>!own.includes(n))].slice(0,15).map(async n=>({mime:'image/jpeg',data:await picB64(n)})));b64=null}
+      const empty={type:p.type,title:p.title,instr:'',text:'',prompt:'',minWords:0,questions:[],pageUrls};
+      // With pages: students read the real pages, the AI only finds the answers. Without: the older way, AI copies the part.
+      const withPages=own.length&&f.mime==='application/pdf';
+      if(withPages&&p.type==='writing'){out[i]=empty;return}
+      let extra={part:p},b64=f.b64,mode='part';
+      if(withPages){mode='answers';extra.images=await Promise.all([...own,...key.filter(n=>!own.includes(n))].slice(0,15).map(async n=>({mime:'image/jpeg',data:await picB64(n)})));b64=null}
       for(let tries=0;tries<2&&!stop;tries++){
-        const r=await aiCallRetry(b64,f.mime,'part',extra,null);
-        if(r.data){out[i]={...r.data,title:r.data.title||p.title,type:r.data.type||p.type,pageUrls};return}
+        const r=await aiCallRetry(b64,f.mime,mode,extra,null);
+        if(r.data){out[i]=mode==='answers'?{...empty,questions:(r.data.questions||[]).map(g=>({q:'Question '+g.n,kind:g.kind,opts:g.opts,ans:g.ans,acc:g.acc,guess:g.guess}))}
+          :{...r.data,title:r.data.title||p.title,type:r.data.type||p.type,pageUrls};return}
         if(r.fatal){stop=true;aiShow(msg,r);return}
         if(tries===0)await new Promise(ok=>setTimeout(ok,r.key==='pdfBusy'?20000:3000));
       }
-      out[i]={type:p.type,title:p.title,instr:'',text:'',prompt:'',minWords:0,questions:[],failed:true,pageUrls};
+      out[i]={...empty,failed:true};
     };
     const worker=async()=>{while(!stop&&next<parts.length){const i=next++;if(!stop)f.say('examPartMsg',{i:i+1,n:parts.length,p:parts[i].title});await one(i)}};
     await Promise.all([worker(),worker()]);
     if(stop)return null;
-    return{data:{title:o.data.title||'',sections:out},say:f.say,pagesAll:urls,pagesFailed,missed:out.filter(x=>x.failed).map(x=>x.title)};
+    return{data:{title:o.data.title||'',sections:out},say:f.say,pagesAll:urls,keyPages:urls.length?key:[],pagesFailed,missed:out.filter(x=>x.failed).map(x=>x.title)};
   }finally{f.done()}
 }
 async function quizFromPdf(file){
@@ -722,7 +774,7 @@ async function examFromPdf(file){
   if(!r)return;const{data,say}=r;
   const ex=examFromAi(data);if(!ex.sections.length)return say('examNone',null,1);
   const pos=S.mats.reduce((x,m)=>Math.max(x,m.order||0),0)+1;
-  const out={type:'exam',title:data.title||t('exam'),instr:'',visible:false,timeLimit:0,sections:ex.sections,pagesAll:r.pagesAll,
+  const out={type:'exam',title:data.title||t('exam'),instr:'',visible:false,timeLimit:0,sections:ex.sections,pagesAll:r.pagesAll,keyPages:r.keyPages,
     questions:ex.questions.map(q=>q.kind==='mc'?{q:q.q,kind:'mc',opts:q.opts,ans:q.ans,sec:q.sec}:{q:q.q,kind:'short',acc:q.acc,sec:q.sec})};
   const{data:row,error}=await S.sb.from('materials').insert({visible:false,position:pos,data:out,class_ids:defaultClasses()}).select('id').single();
   if(error)return say('saveFail',null,1);
@@ -737,7 +789,7 @@ async function examIntoEdit(file){
     const r=await examRead(file,document.getElementById('pdfmsg'),document.getElementById('pdfbtn'),document.getElementById('e_pdf'));
     if(!r)return;const{data,say}=r;const ex=examFromAi(data);if(!ex.sections.length)return say('examNone',null,1);
     if(!S.view||S.view.kind!=='edit')return;collectEdit();const d=S.view.d;
-    d.sections=ex.sections;d.questions=ex.questions;d.pagesAll=r.pagesAll;if(!String(d.title||'').trim()&&data.title)d.title=data.title;
+    d.sections=ex.sections;d.questions=ex.questions;d.pagesAll=r.pagesAll;d.keyPages=r.keyPages;if(!String(d.title||'').trim()&&data.title)d.title=data.title;
     S.pdfMsg=aiDoneMsg('pdfDone',ex.questions,{n:ex.questions.length})+(r.missed.length?' '+t('examMissed',{p:r.missed.join(', ')}):'')+(r.pagesFailed?' '+t('pagesFail'):'');renderEdit();
   };
   collectEdit();const d=S.view.d;
@@ -755,7 +807,7 @@ async function saveEdit(){
     text:x.kind==='reading'?String(x.text||''):'',prompt:x.kind==='writing'?String(x.prompt||'').trim():'',minWords:x.kind==='writing'&&+x.minWords>0?+x.minWords:0,
     audioLink:x.kind==='listening'?String(x.audioLink||'').trim():'',audioId:x.kind==='listening'&&x.audioId?x.audioId:'',audioUrl:x.kind==='listening'&&x.audioId?x.audioUrl||'':'',audioType:x.kind==='listening'&&x.audioId?x.audioType||'':'',
     pages:(x.pages||[]).filter(u=>/^https:\/\//i.test(u)&&(d.pagesAll||[]).includes(u)).slice(0,30)})):[];
-  if(ex&&secs.some(x=>x.kind==='writing'&&!x.prompt))return er.textContent=t('needPrompt');
+  if(ex&&secs.some(x=>x.kind==='writing'&&!x.prompt&&!x.pages.length))return er.textContent=t('needPrompt');
   if(ex&&secs.some(x=>x.audioLink&&!/^https:\/\//i.test(x.audioLink)))return er.textContent=t('needUrl');
   // exam questions: only those of parts that still exist and are not writing, kept in part order
   const srcQ=ex?(d.questions||[]).filter(q=>secs[q.sec|0]&&secs[q.sec|0].kind!=='writing').map((q,i)=>[q,i]).sort((a,b)=>(a[0].sec|0)-(b[0].sec|0)||a[1]-b[1]).map(x=>x[0]):(d.questions||[]);
@@ -764,7 +816,7 @@ async function saveEdit(){
   qs.forEach(q=>{if(q.kind==='mc'){const keep=q.opts.map((o,j)=>[o,j]).filter(x=>x[0]);const na=keep.findIndex(x=>x[1]===q.ans);q.opts=keep.map(x=>x[0]);q.ans=na<0?0:na}});
   const out={type:d.type,title:d.title.trim(),instr:String(d.instr||'').trim(),visible:!!d.visible,questions:qs,
     text:d.type==='reading'?String(d.text||''):'',prompt:d.type==='writing'?String(d.prompt||''):'',minWords:d.type==='writing'&&+d.minWords>0?+d.minWords:0,
-    url:d.type==='link'?String(d.url).trim():'',...(ex?{sections:secs,pagesAll:(d.pagesAll||[]).filter(u=>/^https:\/\//i.test(u)),timeLimit:Math.max(0,Math.min(600,Math.round(+d.timeLimit||0)))}:{}),audioLink:d.type==='listening'?String(d.audioLink||'').trim():'',audioId:d.type==='listening'&&d.audioId?d.audioId:'',audioUrl:d.type==='listening'&&d.audioId?d.audioUrl||'':'',audioType:d.type==='listening'&&d.audioId?d.audioType||'':''};
+    url:d.type==='link'?String(d.url).trim():'',...(ex?{sections:secs,pagesAll:(d.pagesAll||[]).filter(u=>/^https:\/\//i.test(u)),keyPages:(d.keyPages||[]).filter(n=>Number.isInteger(n)&&n>0),timeLimit:Math.max(0,Math.min(600,Math.round(+d.timeLimit||0)))}:{}),audioLink:d.type==='listening'?String(d.audioLink||'').trim():'',audioId:d.type==='listening'&&d.audioId?d.audioId:'',audioUrl:d.type==='listening'&&d.audioId?d.audioUrl||'':'',audioType:d.type==='listening'&&d.audioId?d.audioType||'':''};
   const row={data:out,visible:!!d.visible,class_ids:classIds,position:d.order??(S.mats.reduce((x,m)=>Math.max(x,m.order||0),0)+1)};
   const b=document.getElementById('esave');b.disabled=true;b.textContent=t('saving');
   const{error}=S.view.id?await S.sb.from('materials').update(row).eq('id',S.view.id):await S.sb.from('materials').insert(row);
@@ -808,6 +860,27 @@ function renderResults(){
 function drawer(html){layer.innerHTML=`<div class="drawer" id="dr"><div role="dialog" aria-modal="true">${html}</div></div>`;const dr=document.getElementById('dr');dr.addEventListener('click',e=>{if(e.target===dr||e.target.closest('[data-close]'))layer.innerHTML=''});
   const c=dr.querySelector('[data-close]');if(c)c.focus()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&layer.innerHTML)layer.innerHTML=''});
+/* AI grading of writing: the class's rubric + the task (and its pictures) + the student's text. */
+const gradable=m=>m.type==='writing'||(m.type==='exam'&&hasWriting(m));
+async function aiGradeOne(s,m,a){
+  let task='',text='',urls=[];
+  if(m.type==='writing'){task=[m.instr,m.prompt].filter(Boolean).join('\n');text=a.text||''}
+  else{const ws=(m.sections||[]).map((x,si)=>[x,si]).filter(([x])=>x.kind==='writing'),many=ws.length>1;
+    task=ws.map(([x])=>[many?x.title:'',x.instr,x.prompt].filter(Boolean).join('\n')).join('\n\n');
+    text=ws.map(([x,si])=>(many?x.title+':\n':'')+((a.texts||{})[si]||'')).join('\n\n');
+    urls=ws.flatMap(([x])=>x.pages||[]).filter(u=>/^https:\/\//.test(u)).slice(0,6)}
+  if(!String(text).trim())return{grade:0,fb:t('noAnswer')};
+  const rubric=(S.classes.find(c=>c.id===s.cls)||{}).rubric||DEFAULT_RUBRIC;
+  let images=[];try{images=await Promise.all(urls.map(urlB64))}catch(e){images=[]}
+  const r=await aiCallRetry(null,null,'grade',{task,text,rubric,lang:S.lang,images},null);
+  if(!r.data)return{error:r};
+  const g=r.data,lines=[];
+  if(g.annulled)lines.push(t('annulled'));
+  for(const c of g.criteria||[])lines.push(`${c.name}: ${c.score}/${c.max}${c.comment?' – '+c.comment:''}`);
+  if((g.errors||[]).length)lines.push('',t('aiErrors')+':',...g.errors.map(e=>`• ${e.wrong} → ${e.right}`));
+  if(g.feedback)lines.push('',g.feedback);
+  return{grade:g.total,fb:lines.join('\n').trim()};
+}
 function openAnswer(sid,mid){
   const s=S.subs.find(x=>x.id===sid),m=S.mats.find(x=>x.id===mid);if(!s||!m)return;const a=s.answers?.[mid];if(!a)return;
   let h=`<div class="row" style="justify-content:space-between"><span>${chip(m.type)}</span><button class="ghost" data-close>${esc(t('close'))}</button></div><h2 style="margin-top:14px">${esc(s.name)}</h2><p class="mute">${esc(m.title)} · ${esc(new Date(a.at).toLocaleString(S.lang==='az'?'az-AZ':'en-GB'))}</p>`;
@@ -821,8 +894,12 @@ function openAnswer(sid,mid){
   if(m.type==='writing')h+=`<p class="mute small">${esc(t('words',{n:a.words||wc(a.text)}))}</p><div class="reading">${esc(a.text)}</div>`;
   h+=`<form id="gf">${m.type==='writing'||(m.type==='exam'&&hasWriting(m))?`<label for="g_g">${esc(t('grade'))}</label><input id="g_g" type="number" min="0" max="10" step="0.5" inputmode="decimal" style="max-width:140px" value="${esc(a.grade??'')}">`:''}
    <label for="g_f">${esc(t('comment'))}</label><textarea id="g_f" rows="4">${esc(a.fb||'')}</textarea><p id="ge" class="err"></p>
-   <div class="row"><button type="submit">${esc(t('saveGrade'))}</button><button type="button" class="danger" id="greset">${esc(t('reset'))}</button></div></form>`;
+   <div class="row"><button type="submit">${esc(t('saveGrade'))}</button>${gradable(m)?`<button type="button" class="ghost" id="aig">${esc(t('aiGrade'))}</button>`:''}<button type="button" class="danger" id="greset">${esc(t('reset'))}</button></div></form>`;
   drawer(h);
+  const ag=document.getElementById('aig');if(ag)ag.onclick=async()=>{const ge=document.getElementById('ge');ag.disabled=true;ge.className='small';ge.textContent=t('aiGrading');
+    const r=await aiGradeOne(s,m,a);if(!document.body.contains(ag))return;ag.disabled=false;
+    if(r.error){ge.className='err';ge.textContent=t(r.error.key)+(r.error.info||'');return}
+    document.getElementById('g_g').value=r.grade;document.getElementById('g_f').value=r.fb;ge.className='small';ge.textContent=t('aiGraded')};
   document.getElementById('gf').addEventListener('submit',async e=>{e.preventDefault();const up={fb:document.getElementById('g_f').value.trim()};
     const gi=document.getElementById('g_g');if(gi){const v=gi.value.trim();if(v!==''){const n=Math.max(0,Math.min(10,+v));if(isNaN(n))return;up.grade=n}else up.grade=''}
     const{error}=await S.sb.from('submissions').update({grade:up.grade===''||up.grade==null?null:up.grade,feedback:up.fb}).eq('student_id',sid).eq('material_id',mid);
@@ -834,9 +911,18 @@ function openTask(mid){
   let h=`<div class="row" style="justify-content:space-between"><span>${chip(m.type)}</span><button class="ghost" data-close>${esc(t('close'))}</button></div><h2 style="margin-top:14px">${esc(m.title)}</h2>
   <p class="mute">${esc(t('ofStudents',{a:subs.length,b:cSubs().length}))}</p>`;
   if((m.questions||[]).length&&subs.length){h+=`<h3 style="margin-top:20px">${esc(t('perQ'))}</h3>`+m.questions.map((q,i)=>{const n=subs.filter(s=>isRight(q,s.answers[mid].answers?.[i])).length,p=Math.round(n/subs.length*100);
-    return`<div class="barrow"><span>${i+1}. ${esc(q.q)}</span><div class="progress"><i style="width:${p}%;background:${p<50?'var(--pen)':'var(--ink)'}"></i></div><b>${p}%</b></div>`}).join('')}
+    return`<div class="barrow"><span>${qNo(q,i)}${esc(q.q)}</span><div class="progress"><i style="width:${p}%;background:${p<50?'var(--pen)':'var(--ink)'}"></i></div><b>${p}%</b></div>`}).join('')}
   h+=`<table class="stack" style="margin-top:20px"><thead><tr><th>${esc(t('student'))}</th><th>${esc(t('results'))}</th><th></th></tr></thead><tbody>${[...cSubs()].sort((a,b)=>String(a.name).localeCompare(String(b.name))).map(s=>{const c=cellOf(m,s.answers?.[mid]);return`<tr><td>${esc(s.name)}</td><td>${esc(c.txt)}</td><td>${c.cls!=='none'?`<button class="ghost" data-open-a="${esc(s.id)}">${esc(t('edit'))}</button>`:''}</td></tr>`}).join('')}</tbody></table>`;
+  const todo=gradable(m)?subs.filter(s=>{const a=s.answers[mid];return a.grade==null||a.grade===''}):[];
+  if(todo.length)h+=`<div class="note" style="margin-top:18px"><button id="aiall">${esc(t('aiGradeAll'))} (${todo.length})</button><p id="aiallmsg" class="small" role="status" aria-live="polite"></p></div>`;
   drawer(h);layer.querySelectorAll('[data-open-a]').forEach(b=>b.onclick=()=>openAnswer(b.dataset.openA,mid));
+  const all=document.getElementById('aiall');if(all)all.onclick=()=>confirmBox(t('aiGradeAllQ',{n:todo.length}),t('aiGradeAll'),async()=>{
+    openTask(mid);const msg=document.getElementById('aiallmsg'),btn=document.getElementById('aiall');btn.disabled=true;let done=0;
+    for(let i=0;i<todo.length;i++){msg.className='small';msg.textContent=t('aiGradingN',{i:i+1,n:todo.length});
+      const s=todo[i],r=await aiGradeOne(s,m,s.answers[mid]);
+      if(r.error){msg.className='err';msg.textContent=t(r.error.key)+(r.error.info||'');if(r.error.fatal)break;continue}
+      const{error}=await S.sb.from('submissions').update({grade:r.grade,feedback:r.fb}).eq('student_id',s.id).eq('material_id',mid);if(!error)done++}
+    await loadTeacher();render();openTask(mid);toast(t('aiGradeDone',{n:done}))});
 }
 
 /* ---------- teacher: settings ---------- */
@@ -849,6 +935,7 @@ function renderSettings(){
    <form id="cf"><h3 style="margin-top:20px">${esc(ed?t('editClass'):t('newClass'))}</h3>
     <label for="cn">${esc(t('className'))}</label><input id="cn" autocomplete="off" value="${esc(ed?ed.name:'')}" placeholder="B1 Monday">
     <label for="cc">${esc(t('code'))}</label><input id="cc" autocomplete="off" autocapitalize="characters" value="${esc(ed?ed.code:'')}">
+    <label for="cr">${esc(t('rubric'))}</label><p class="mute small" style="margin:0 0 6px">${esc(t('rubricHelp'))}</p><textarea id="cr" rows="8">${esc(ed?ed.rubric||DEFAULT_RUBRIC:DEFAULT_RUBRIC)}</textarea>
     <p id="ce" class="err"></p><div class="row"><button type="submit">${esc(t('saveClass'))}</button>${ed?`<button type="button" class="ghost" id="ccancel">${esc(t('cancel'))}</button>`:''}</div></form></div>
   <div class="card"><h2 style="margin-top:0">${esc(t('howTitle'))}</h2><ol style="padding-inline-start:20px;margin:0">${['how1','how2','how3'].map(k=>`<li style="margin-bottom:10px">${esc(t(k))}</li>`).join('')}</ol></div>
   ${S.admin?`<div class="card"><h2 style="margin-top:0">${esc(t('teachers'))}</h2><p class="mute">${esc(t('teachersHelp'))}</p>
@@ -872,7 +959,8 @@ function renderSettings(){
   document.getElementById('cf').addEventListener('submit',async e=>{e.preventDefault();const name=document.getElementById('cn').value.trim().slice(0,80),c=normCode(document.getElementById('cc').value),er=document.getElementById('ce');
     if(!name)return er.textContent=t('needClassName');
     if(c.length<4)return er.textContent=t('codeShort');
-    const{error}=ed?await S.sb.from('classes').update({name,code:c}).eq('id',ed.id):await S.sb.from('classes').insert({name,code:c});
+    const rubric=document.getElementById('cr').value.trim().slice(0,6000)||null;
+    const{error}=ed?await S.sb.from('classes').update({name,code:c,rubric}).eq('id',ed.id):await S.sb.from('classes').insert({name,code:c,rubric});
     if(error){er.textContent=error.code==='23505'?t('codeUsed'):t('saveFail');return}
     S.editCls=null;await loadTeacher();render();toast(t('saved'))});
 }

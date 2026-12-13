@@ -47,6 +47,8 @@ create table if not exists public.classes(
 alter table public.students  add column if not exists class_id uuid references public.classes(id) on delete cascade;
 alter table public.materials add column if not exists class_ids uuid[] not null default '{}';
 create index if not exists students_class on public.students(class_id);
+-- How writing is graded in this class (used when the AI suggests a grade).
+alter table public.classes add column if not exists rubric text;
 
 -- From the one-class version: the old class code becomes the first class, with its students and materials.
 do $$ declare v_code text; v_id uuid; begin
@@ -238,8 +240,8 @@ language sql stable security definer set search_path = public as $$
   select coalesce(jsonb_agg(jsonb_build_object('id', m.id, 'position', m.position, 'visible', true,
     'data', case when exists (select 1 from public.submissions x join public.students s on s.id = x.student_id
                               where s.token = p_token and x.material_id = m.id)
-            then m.data - 'pagesAll'
-            else (m.data - 'pagesAll') || jsonb_build_object('questions', coalesce((
+            then m.data - 'pagesAll' - 'keyPages'
+            else (m.data - 'pagesAll' - 'keyPages') || jsonb_build_object('questions', coalesce((
                    select jsonb_agg(q - 'ans' - 'acc' order by o) from jsonb_array_elements(m.data->'questions') with ordinality as e(q, o)), '[]'::jsonb))
             end) order by m.position), '[]'::jsonb)
   from public.materials m

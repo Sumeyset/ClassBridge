@@ -19,7 +19,8 @@ A class website for English lessons. The teacher makes classes, adds quizzes, re
 Two buttons use AI to read a PDF or a photo (up to 12 MB):
 
 - **Make from PDF**, inside a new quiz: fills in the questions from a worksheet.
-- **Upload mock exam**, on the Materials page: turns a whole exam into **one online exam** with all its parts (reading with its text, listening, grammar, writing). It arrives as a hidden draft and opens for you to check. Inside the exam you can press **Read the exam PDF with AI** to read the file again. Each page of the PDF becomes a picture (in your browser, free, no AI), and students see the real exam pages of each part next to the answer boxes, so pictures and layout are never lost. Pages that belong to no part, like the answer key, are not shown to students. Under each part you can change which pages it shows, and **Add answer boxes** makes, for example, questions 9 to 12 with A–D in one click. The AI first lists every part of the exam, then reads each part from just its own pages, so long exams don't lose parts. A part it could not read is kept empty and named in the message, for you to fill in or read again.
+- **Upload mock exam**, on the Materials page: makes **one online exam**. Every page of the PDF becomes a picture (in your browser, free, no AI), and each part (reading, listening, grammar, writing) shows its own pages, with numbered answer boxes next to them. The AI does not copy the exam: it only finds the parts, their pages and the answer key, and fills in the correct answer for each box. The exam arrives as a hidden draft and opens for you to check.
+- Inside an exam, each part has **Find the answers with AI** (it looks at that part's pages and the answer key pages) and **Add answer boxes** (for example questions 9 to 16 with A–D, in one click). You can also change which pages a part shows and which pages are the answer key. Answer key pages are never shown to students.
 
 You always check before students see anything. Answers the AI had to guess (because the file had no answer key) are marked in red. A listening part needs its recording added by you.
 
@@ -37,6 +38,14 @@ Only the signed-in teacher can use the function, so students cannot use up your 
 If something goes wrong, the message says what to fix; any code in [brackets] is the technical reason. Details are also in **Edge Functions → quiz-from-pdf → Logs**.
 If a very long exam fails, split the PDF in two and upload each half.
 On Gemini's free tier Google may use what you send to improve its services, so don't upload files with students' personal details.
+
+## Grading writing with AI
+
+Each class has a **writing rubric** (under **Class settings**, when you add or edit a class). It starts with the four criteria of the 9th-grade story task (Məzmun, Ardıcıllıq / Məntiqi rabitə, Qrammatika, Söz ehtiyatı) and its notes; change it to fit the class.
+
+In **Results**, open a student's writing and press **Grade with AI**: the AI follows the class's rubric (and looks at the task's pictures, for exams) and fills in a grade out of 10 and a comment with a score per criterion, the mistakes with corrections, and a few words for the student. Check it, change anything, then press **Save**. Click a task's name in Results to **Grade all with AI**: every ungraded answer is graded and saved, and you can change any grade afterwards.
+
+The AI's grade is a suggestion: always look it over. Students' texts are sent to Google's Gemini; on the free tier Google may use them to improve its services, but students' names are not sent.
 
 ## Several teachers
 
