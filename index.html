@@ -804,10 +804,12 @@ async function uploadHtmlFile(file,msg){
   return{htmlUrl:S.sb.storage.from('pages').getPublicUrl(path).data.publicUrl,htmlName:file.name,title:title.slice(0,120)};
 }
 // Materials page: several files at once, one activity each, for the selected class.
+// New materials go to the top of the list (the lowest position comes first).
+const topPos=()=>S.mats.reduce((x,m)=>Math.min(x,m.order??0),1)-1;
 async function htmlBulk(files){
-  const msg=document.getElementById('htmlmsg');let n=0,pos=S.mats.reduce((x,m)=>Math.max(x,m.order||0),0);
+  const msg=document.getElementById('htmlmsg');let n=0,pos=topPos()+1;
   for(const file of files){try{const h=await uploadHtmlFile(file,msg);
-      const{error}=await S.sb.from('materials').insert({visible:true,position:++pos,data:{type:'html',title:h.title,instr:'',htmlUrl:h.htmlUrl,htmlName:h.htmlName},class_ids:defaultClasses()});if(error)throw error;n++}
+      const{error}=await S.sb.from('materials').insert({visible:true,position:--pos,data:{type:'html',title:h.title,instr:'',htmlUrl:h.htmlUrl,htmlName:h.htmlName},class_ids:defaultClasses()});if(error)throw error;n++}
     catch(e){if(msg){msg.className='small err';msg.textContent=(e&&e.message)||t('saveFail')}}}
   if(n){await loadTeacher();render();toast(t('htmlAdded',{n}))}
 }
@@ -830,9 +832,9 @@ async function uploadAnyFile(file,msg){
 // Materials page: one material per file (HTML files become HTML activities).
 async function fileBulk(files){
   const html=files.filter(f=>isHtmlName(f.name)),rest=files.filter(f=>!isHtmlName(f.name));
-  const msg=document.getElementById('filemsg');let n=0,pos=S.mats.reduce((x,m)=>Math.max(x,m.order||0),0);
+  const msg=document.getElementById('filemsg');let n=0,pos=topPos()+1;
   for(const file of rest){try{const f=await uploadAnyFile(file,msg);
-      const{error}=await S.sb.from('materials').insert({visible:true,position:++pos,data:{type:'file',title:file.name.replace(/\.[a-z0-9]{1,6}$/i,'').replace(/[_]+/g,' ').trim().slice(0,120)||file.name,instr:'',files:[f]},class_ids:defaultClasses()});if(error)throw error;n++}
+      const{error}=await S.sb.from('materials').insert({visible:true,position:--pos,data:{type:'file',title:file.name.replace(/\.[a-z0-9]{1,6}$/i,'').replace(/[_]+/g,' ').trim().slice(0,120)||file.name,instr:'',files:[f]},class_ids:defaultClasses()});if(error)throw error;n++}
     catch(e){if(msg){msg.className='small err';msg.textContent=(e&&e.message)||t('saveFail')}}}
   if(html.length){if(n)await loadTeacher();return htmlBulk(html)}
   if(n){await loadTeacher();render();toast(t('filesAdded',{n}))}
@@ -1098,7 +1100,7 @@ async function examFromPdf(file){
   const r=await examRead(file,document.getElementById('exammsg'),document.getElementById('exambtn'),document.getElementById('examfile'));
   if(!r)return;const{data,say}=r;
   const ex=examFromAi(data);if(!ex.sections.length)return say('examNone',null,1);
-  const pos=S.mats.reduce((x,m)=>Math.max(x,m.order||0),0)+1;
+  const pos=topPos();
   const out={type:'exam',title:data.title||t('exam'),instr:'',visible:false,timeLimit:0,sections:ex.sections,
     questions:ex.questions.map(({guess,...q})=>q.kind==='mc'?{...q,acc:undefined}:{...q,opts:undefined,ans:undefined})};
   const{data:row,error}=await S.sb.from('materials').insert({visible:false,position:pos,data:out,class_ids:defaultClasses()}).select('id').single();
@@ -1146,7 +1148,7 @@ async function saveEdit(){
   const out={type:d.type,title:d.title.trim(),instr:String(d.instr||'').trim(),visible:!!d.visible,questions:qs,
     text:d.type==='reading'?String(d.text||''):'',prompt:d.type==='writing'?String(d.prompt||''):'',minWords:d.type==='writing'&&+d.minWords>0?+d.minWords:0,
     url:d.type==='link'?String(d.url).trim():'',...(d.type==='html'?{htmlUrl:d.htmlUrl,htmlName:String(d.htmlName||'').slice(0,200)}:{}),...(d.type==='file'?{files:(d.files||[]).filter(x=>/^https:\/\//i.test(x.url||'')).slice(0,20).map(x=>({url:x.url,name:String(x.name||'file').slice(0,200),size:+x.size||0,mime:String(x.mime||'').slice(0,100)}))}:{}),...(ex?{sections:secs,pagesAll:(d.pagesAll||[]).filter(u=>/^https:\/\//i.test(u)),keyPages:(d.keyPages||[]).filter(n=>Number.isInteger(n)&&n>0),timeLimit:Math.max(0,Math.min(600,Math.round(+d.timeLimit||0)))}:{}),audioLink:d.type==='listening'?String(d.audioLink||'').trim():'',audioId:d.type==='listening'&&d.audioId?d.audioId:'',audioUrl:d.type==='listening'&&d.audioId?d.audioUrl||'':'',audioType:d.type==='listening'&&d.audioId?d.audioType||'':''};
-  const row={data:out,visible:!!d.visible,class_ids:classIds,position:d.order??(S.mats.reduce((x,m)=>Math.max(x,m.order||0),0)+1)};
+  const row={data:out,visible:!!d.visible,class_ids:classIds,position:d.order??topPos()};
   const b=document.getElementById('esave');b.disabled=true;b.textContent=t('saving');
   const{error}=S.view.id?await S.sb.from('materials').update(row).eq('id',S.view.id):await S.sb.from('materials').insert(row);
   if(error){b.disabled=false;b.textContent=t('save');er.textContent=t('saveFail');return}
