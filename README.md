@@ -40,6 +40,10 @@ If something goes wrong, the message says what to fix; any code in [brackets] is
 If a very long exam fails, split the PDF in two and upload each half.
 On Gemini's free tier Google may use what you send to improve its services, so don't upload files with students' personal details.
 
+## Files (PDF, Word, PowerPoint, pictures, audio, video)
+
+On the **Materials** page, press **Upload files** and pick one or more files (up to 50 MB each). Each file becomes a material for your class, visible straight away; open it to rename it, add more files to it, or remove files. Students see PDFs as pages (on phones too), Word/PowerPoint/Excel in a viewer, pictures, audio and video right on the page, with **Open** and **Download** buttons, and press **Mark as done** when finished. HTML files picked here become HTML activities.
+
 ## HTML quizzes and activities (made with AI)
 
 On the **Materials** page, press **Upload HTML activities** and pick one or more `.html` files (up to 5 MB each). Each file becomes its own material, visible to your classes straight away (open it to change the title, classes or file).
