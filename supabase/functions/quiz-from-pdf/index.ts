@@ -22,7 +22,7 @@ const MAX_BYTES = 12 * 1024 * 1024; // the file itself, before base64
 const TYPES = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'];
 
 // The page checks this number: if the deployed function is older than the page, it says "update the function".
-const VERSION = 13;
+const VERSION = 14;
 
 // Models tried in order. Google retires old ones for new keys (gemini-2.5-* answer "no longer available"),
 // and on the free tier each has its own small daily limit, so there are several.
@@ -529,13 +529,10 @@ The exam is given as one picture per page, in order. In "pages" and "keyPages", 
     const models = [...new Set([
       ...(Deno.env.get('GEMINI_MODEL') ?? '').split(',').map((m) => m.trim()), ...MODELS,
     ].filter(Boolean))] as string[];
-    // How long models think: the outline (finding the parts) is simple; reading questions and answers needs more.
-    // Gemini 3 thinking on its default ("high") took over two minutes for an outline, close to Supabase's time limit.
-    const thinkingLevel = mode === 'outline' ? 'low' : mode === 'grade' ? 'high' : 'medium';
-    const makeBody = (think: boolean) => JSON.stringify({
+    // Models think on their default level: telling them to think less gave worse exams.
+    const body = JSON.stringify({
       contents: [{ parts: [...media, { text: prompt }] }],
       generationConfig: {
-        ...(think ? { thinkingConfig: { thinkingLevel } } : {}),
         responseMimeType: 'application/json',
         responseSchema: schema,
         // no temperature: Gemini 3 models start repeating themselves when it is set below the default
@@ -543,15 +540,14 @@ The exam is given as one picture per page, in order. In "pages" and "keyPages", 
         maxOutputTokens: mode === 'outline' ? 12000 : mode === 'part' ? 16000 : mode === 'exam' ? 32000 : 12000,
       },
     });
-    const bodyThink = makeBody(true), bodyPlain = makeBody(false);
-    const noThink = new Set<string>(); // models that refused the thinking setting
     // Supabase stops a function after about 150 seconds: answer clearly before that.
     const started = Date.now();
     const stop = new AbortController();
     const timer = setTimeout(() => stop.abort(), 140_000);
     let out: any = null, busy = false, used = '', quota = false, others = false;
-    // one model may hang: each try gets its own limit, so a stuck model costs at most PER_MODEL and the next one is tried
-    const PER_MODEL = mode === 'outline' ? 70_000 : 95_000;
+    // The best model is given almost all the time it needs (a big exam part can take two minutes); only a model that
+    // answers nothing at all for that long is left for the next one. Lighter models are faster, so later ones need less.
+    const PER_MODEL = 125_000;
     try {
       for (let round = 0; round < 3 && !out; round++) {
         if (round) {
@@ -567,17 +563,12 @@ The exam is given as one picture per page, in order. In "pages" and "keyPages", 
           const ask = () => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-            body: noThink.has(model) ? bodyPlain : bodyThink,
+            body,
             signal: AbortSignal.any([stop.signal, one.signal]),
           });
           let res: Response;
           try {
             res = await ask();
-            if (res.status === 400 && !noThink.has(model)) {
-              const e400 = await res.text();
-              if (!/thinking/i.test(e400)) { console.error('Gemini', model, 400, e400.slice(0, 300)); return json({ error: 'ai_failed', detail: `Gemini 400: ${e400.slice(0, 200)}` }, 502); }
-              noThink.add(model); res = await ask(); // this model has no thinking setting: ask again without it
-            }
           } catch (e) {
             clearTimeout(cut);
             if (stop.signal.aborted) throw e;

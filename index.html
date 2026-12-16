@@ -948,7 +948,7 @@ function htmlSaved(m){
   wrap.before(div);div.scrollIntoView({block:'start',behavior:'smooth'});
 }
 // Is the deployed function as new as this page? Checked once (no AI used). Shows the reason in msg if not.
-const FN_V=13;
+const FN_V=14;
 async function aiCheck(msg){
   if(S.fnOk)return true;
   const r=await aiCall(null,null,'ping',{});
