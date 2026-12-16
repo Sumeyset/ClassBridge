@@ -55,6 +55,10 @@ Students do the activity inside ClassBridge (the **Full screen** button gives it
 
 The file runs in a closed box: it cannot see the student's login or the rest of the site. Put everything (styles, scripts, pictures) inside the one HTML file. After this update, run `setup.sql` again so the scores are kept.
 
+## Where to find students' writing
+
+Open the **Writing** tab (the red number shows how many are waiting). It lists every writing your students sent, from writing tasks and from the writing part of exams: first the ones **waiting for a grade** (oldest first), then the graded ones. Press **Read and grade** to read the text, give a grade out of 10 and a comment, or press **Grade with AI** for a suggestion using your class rubric. The AI is told the exact word count, and the site adds up the AI's points itself, so the suggested grade always matches the points it gave.
+
 ## Grading writing with AI
 
 Each class has a **writing rubric** (under **Class settings**, when you add or edit a class). It starts with the four criteria of the 9th-grade story task (Məzmun, Ardıcıllıq / Məntiqi rabitə, Qrammatika, Söz ehtiyatı) and its notes; change it to fit the class.
