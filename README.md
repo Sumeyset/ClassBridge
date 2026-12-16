@@ -38,6 +38,8 @@ Setup, one time:
 Only the signed-in teacher can use the function, so students cannot use up your AI allowance.
 If something goes wrong, the message says what to fix; any code in [brackets] is the technical reason. Details are also in **Edge Functions → quiz-from-pdf → Logs**.
 If a very long exam fails, split the PDF in two and upload each half.
+
+**Best results: turn on billing for your Gemini key.** On the free plan the best model (Gemini 3 Flash) allows only about 20 requests a day, and one mock exam uses 6–10 of them. After two or three exams in a day the function has to use lighter models, which make more mistakes (the page then tells you to check extra carefully), and when every model's free limit is used up it says so and you have to wait until the next day. To remove these limits, open [Google AI Studio](https://aistudio.google.com) → **Get API key** → **Set up billing** for the project of your key (the key stays the same; nothing to change in Supabase). Each exam then costs only a small amount; you can set a monthly budget in Google Cloud Billing.
 On Gemini's free tier Google may use what you send to improve its services, so don't upload files with students' personal details.
 
 ## Files (PDF, Word, PowerPoint, pictures, audio, video)

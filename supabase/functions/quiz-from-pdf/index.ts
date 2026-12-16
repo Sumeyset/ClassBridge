@@ -22,13 +22,15 @@ const MAX_BYTES = 12 * 1024 * 1024; // the file itself, before base64
 const TYPES = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'];
 
 // The page checks this number: if the deployed function is older than the page, it says "update the function".
-const VERSION = 12;
+const VERSION = 13;
 
 // Models tried in order. Google retires old ones for new keys (gemini-2.5-* answer "no longer available"),
 // and on the free tier each has its own small daily limit, so there are several.
 const MODELS = [
-  'gemini-3-flash-preview', 'gemini-3.5-flash', 'gemini-3.6-flash', 'gemini-flash-latest',
-  'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-2.5-flash',
+  'gemini-3-flash-preview', 'gemini-3.5-flash', 'gemini-3.6-flash',
+  'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest',
+  // gemini-flash-latest can hang for minutes: last, and every model gets its own time limit below
+  'gemini-flash-latest', 'gemini-2.5-flash',
 ];
 
 // A model that gets stuck writes the same few characters over and over (e.g. "_ _ _ _"). Where that starts,
@@ -527,9 +529,13 @@ The exam is given as one picture per page, in order. In "pages" and "keyPages", 
     const models = [...new Set([
       ...(Deno.env.get('GEMINI_MODEL') ?? '').split(',').map((m) => m.trim()), ...MODELS,
     ].filter(Boolean))] as string[];
-    const body = JSON.stringify({
+    // How long models think: the outline (finding the parts) is simple; reading questions and answers needs more.
+    // Gemini 3 thinking on its default ("high") took over two minutes for an outline, close to Supabase's time limit.
+    const thinkingLevel = mode === 'outline' ? 'low' : mode === 'grade' ? 'high' : 'medium';
+    const makeBody = (think: boolean) => JSON.stringify({
       contents: [{ parts: [...media, { text: prompt }] }],
       generationConfig: {
+        ...(think ? { thinkingConfig: { thinkingLevel } } : {}),
         responseMimeType: 'application/json',
         responseSchema: schema,
         // no temperature: Gemini 3 models start repeating themselves when it is set below the default
@@ -537,11 +543,15 @@ The exam is given as one picture per page, in order. In "pages" and "keyPages", 
         maxOutputTokens: mode === 'outline' ? 12000 : mode === 'part' ? 16000 : mode === 'exam' ? 32000 : 12000,
       },
     });
+    const bodyThink = makeBody(true), bodyPlain = makeBody(false);
+    const noThink = new Set<string>(); // models that refused the thinking setting
     // Supabase stops a function after about 150 seconds: answer clearly before that.
     const started = Date.now();
     const stop = new AbortController();
     const timer = setTimeout(() => stop.abort(), 140_000);
-    let out: any = null, busy = false, used = '';
+    let out: any = null, busy = false, used = '', quota = false, others = false;
+    // one model may hang: each try gets its own limit, so a stuck model costs at most PER_MODEL and the next one is tried
+    const PER_MODEL = mode === 'outline' ? 70_000 : 95_000;
     try {
       for (let round = 0; round < 3 && !out; round++) {
         if (round) {
@@ -550,17 +560,40 @@ The exam is given as one picture per page, in order. In "pages" and "keyPages", 
         }
         busy = false;
         for (const model of models) {
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          const left = 140_000 - (Date.now() - started);
+          if (left < 12_000) break;
+          const one = new AbortController();
+          const cut = setTimeout(() => one.abort(), Math.min(PER_MODEL, left - 2000));
+          const ask = () => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-            body,
-            signal: stop.signal,
+            body: noThink.has(model) ? bodyPlain : bodyThink,
+            signal: AbortSignal.any([stop.signal, one.signal]),
           });
-          if (res.ok) { out = await res.json(); used = model; break; }
+          let res: Response;
+          try {
+            res = await ask();
+            if (res.status === 400 && !noThink.has(model)) {
+              const e400 = await res.text();
+              if (!/thinking/i.test(e400)) { console.error('Gemini', model, 400, e400.slice(0, 300)); return json({ error: 'ai_failed', detail: `Gemini 400: ${e400.slice(0, 200)}` }, 502); }
+              noThink.add(model); res = await ask(); // this model has no thinking setting: ask again without it
+            }
+          } catch (e) {
+            clearTimeout(cut);
+            if (stop.signal.aborted) throw e;
+            console.error('Gemini', model, 'no answer in time: next model');
+            busy = true; others = true; continue;
+          }
+          if (res.ok) {
+            try { out = await res.json(); used = model; } catch { busy = true; others = true; clearTimeout(cut); continue; }
+            clearTimeout(cut); break;
+          }
+          clearTimeout(cut);
           const err = (await res.text()).slice(0, 500);
           console.error('Gemini', model, res.status, err);
           if (res.status === 404) continue; // model not available
-          if ([429, 500, 503].includes(res.status)) { busy = true; continue; } // overloaded: try another model
+          if (res.status === 429 && /quota/i.test(err)) { quota = true; continue; } // this model's daily free limit is used up
+          if ([429, 500, 503].includes(res.status)) { busy = true; others = true; continue; } // overloaded: try another model
           if (res.status === 403 || /API key|API_KEY/i.test(err)) return json({ error: 'bad_key' }, 502);
           return json({ error: 'ai_failed', detail: `Gemini ${res.status}: ${err.slice(0, 200)}` }, 502);
         }
@@ -572,6 +605,7 @@ The exam is given as one picture per page, in order. In "pages" and "keyPages", 
     } finally {
       clearTimeout(timer);
     }
+    if (!out && quota && !others) return json({ error: 'quota' }, 429);
     if (!out && busy) return json({ error: 'busy' }, 503);
     if (!out) return json({ error: 'ai_failed', detail: `no Gemini model available (${models.join(', ')})` }, 502);
 
