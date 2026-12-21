@@ -90,6 +90,7 @@ th{font-size:14px;font-weight:600;color:var(--mute)}
 .officeview{display:block;width:100%;height:max(420px,75vh);border:1px solid var(--line);border-radius:10px;margin-top:12px}
 .badge{display:inline-block;min-width:22px;padding:1px 7px;border-radius:99px;background:var(--pen);color:#fff;font-size:13px;line-height:20px;text-align:center}
 .statbtn{background:none;border:0;padding:0;min-height:0;text-align:start;color:inherit;cursor:pointer;font:inherit}.statbtn:hover span{text-decoration:underline}
+.donebox{margin-top:28px;border-top:2px solid var(--line);padding-top:14px}.donebox summary{cursor:pointer;font-weight:700;font-size:20px;padding:6px 0}
 .hbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:0 0 10px}.hbar .hfin{display:none}
 .hframe.full{position:fixed;inset:0;z-index:8;background:var(--bg);padding:10px;display:flex;flex-direction:column}.hframe.full iframe{flex:1;height:auto;min-height:0}.hframe.full .hfin{display:inline-flex}.hframe.full #hmsg:empty{display:none}
 body:has(.hframe.full){overflow:hidden}
@@ -138,7 +139,7 @@ quiz:'Quiz',reading:'Reading',writing:'Writing',listening:'Listening',link:'Link
 newMat:'New material',noMats:'No materials yet. Add your first quiz, reading, writing task, listening or link.',editMat:'Edit material',
 type:'Type',title:'Title',instr:'Instructions for students',text:'Reading text',prompt:'Writing task',minWords:'Minimum words (optional)',
 audio:'Audio or video file (MP3, WAV, MP4)',audioLink:'…or a link to the recording (YouTube, Google Drive, etc.)',url:'Link address',uploading:'Uploading…',uploaded:'File ready',uploadFail:'This file could not be uploaded:',removeFile:'Remove file',
-questions:'Questions',addQ:'Add question',addQPart:'Add a question to this part',delQ:'Delete question',delQQ:'Delete question {n}?',qDeleted:'Question deleted.',question:'Question',mc:'Multiple choice',short:'Short answer',qText:'Question',opt:'Option',addOpt:'Add option',correct:'Correct answer',accepts:'Accepted answers (separate with | )',
+questions:'Questions',addQ:'Add question',toDo:'To do',allDone:'All done! New tasks from your teacher will appear here.',finished:'Finished',finishedHint:'tap to see your finished tasks and results',addQPart:'Add a question to this part',delQ:'Delete question',delQQ:'Delete question {n}?',qDeleted:'Question deleted.',question:'Question',mc:'Multiple choice',short:'Short answer',qText:'Question',opt:'Option',addOpt:'Add option',correct:'Correct answer',accepts:'Accepted answers (separate with | )',
 visible:'Visible to students',draft:'Draft',save:'Save',cancel:'Cancel',del:'Delete',edit:'Edit',back:'Back',up:'Move up',down:'Move down',confirmDel:'Delete this material? Students’ answers to it are deleted too.',yesDel:'Yes, delete',
 needTitle:'Please add a title.',needQ:'Every question needs text, multiple-choice questions need at least two options, and short-answer questions need the correct answer.',checkQ:'Check question {n}.',needUrl:'Links must start with https://',
 saved:'Saved',saving:'Saving…',saveFail:'Could not save. Please try again.',
@@ -176,7 +177,7 @@ quiz:'Test',reading:'Oxu',writing:'Yazı',listening:'Dinləmə',link:'Keçid',
 newMat:'Yeni material',noMats:'Hələ material yoxdur. İlk testinizi, oxu mətninizi, yazı tapşırığınızı, dinləmənizi və ya keçidinizi əlavə edin.',editMat:'Materialı redaktə et',
 type:'Növ',title:'Başlıq',instr:'Şagirdlər üçün təlimat',text:'Oxu mətni',prompt:'Yazı tapşırığı',minWords:'Minimum söz sayı (istəyə bağlı)',
 audio:'Audio və ya video fayl (MP3, WAV, MP4)',audioLink:'…və ya yazının keçidi (YouTube, Google Drive və s.)',url:'Keçidin ünvanı',uploading:'Yüklənir…',uploaded:'Fayl hazırdır',uploadFail:'Bu faylı yükləmək mümkün olmadı:',removeFile:'Faylı sil',
-questions:'Suallar',addQ:'Sual əlavə et',addQPart:'Bu hissəyə sual əlavə et',delQ:'Sualı sil',delQQ:'{n}-ci sual silinsin?',qDeleted:'Sual silindi.',question:'Sual',mc:'Çoxseçimli',short:'Qısa cavab',qText:'Sual',opt:'Variant',addOpt:'Variant əlavə et',correct:'Düzgün cavab',accepts:'Qəbul olunan cavablar ( | ilə ayırın)',
+questions:'Suallar',addQ:'Sual əlavə et',toDo:'Ediləcək',allDone:'Hamısı bitib! Müəllimin yeni tapşırıqları burada görünəcək.',finished:'Bitmiş',finishedHint:'bitirdiyiniz tapşırıqları və nəticələri görmək üçün toxunun',addQPart:'Bu hissəyə sual əlavə et',delQ:'Sualı sil',delQQ:'{n}-ci sual silinsin?',qDeleted:'Sual silindi.',question:'Sual',mc:'Çoxseçimli',short:'Qısa cavab',qText:'Sual',opt:'Variant',addOpt:'Variant əlavə et',correct:'Düzgün cavab',accepts:'Qəbul olunan cavablar ( | ilə ayırın)',
 visible:'Şagirdlərə görünür',draft:'Qaralama',save:'Yadda saxla',cancel:'Ləğv et',del:'Sil',edit:'Redaktə et',back:'Geri',up:'Yuxarı',down:'Aşağı',confirmDel:'Bu material silinsin? Şagirdlərin ona verdiyi cavablar da silinəcək.',yesDel:'Bəli, sil',
 needTitle:'Zəhmət olmasa başlıq yazın.',needQ:'Hər sualın mətni olmalıdır, çoxseçimli suallarda ən azı iki variant, qısa cavablı suallarda isə düzgün cavab olmalıdır.',checkQ:'{n} nömrəli suala baxın.',needUrl:'Keçid https:// ilə başlamalıdır',
 saved:'Yadda saxlanıldı',saving:'Yadda saxlanılır…',saveFail:'Yadda saxlamaq mümkün olmadı. Yenidən cəhd edin.',
@@ -362,11 +363,16 @@ function statusOf(m,a){
 }
 function renderHome(me){
   const mats=visibleMats(),ans=me.answers||{},n=mats.filter(m=>ans[m.id]).length;
+  // only what is still to do is shown; finished tasks wait in a closed "Finished" box
+  const todo=mats.filter(m=>!ans[m.id]),done=mats.filter(m=>ans[m.id]);
+  const card=m=>{const[c,l]=statusOf(m,ans[m.id]);return`<button class="card" data-open="${esc(m.id)}">${chip(m.type)}<h3 style="margin-top:10px">${esc(m.title)}</h3>${m.instr?`<p class="mute small">${esc(m.instr.slice(0,120))}${m.instr.length>120?'…':''}</p>`:''}<div class="status ${c}">${esc(l)}</div></button>`};
   const pct=mats.length?Math.round(n/mats.length*100):0;
   app.innerHTML=`${S.preview?`<p class="note">${esc(t('preview'))}</p>`:''}
   <div class="hero"><div><h1>${esc(t('hello',{n:me.name}))}</h1>${me.class?`<p style="font-weight:600;margin-bottom:4px">${esc(t('inClass',{c:me.class}))}</p>`:''}<p class="mute">${esc(t('tasksDone',{a:n,b:mats.length}))}</p><div class="progress" style="max-width:420px"><i style="width:${pct}%"></i></div></div>
   <div class="pic" aria-hidden="true">${heroArt()}</div></div>
-  ${mats.length?`<div class="grid">${mats.map(m=>{const[c,l]=statusOf(m,ans[m.id]);return`<button class="card" data-open="${esc(m.id)}">${chip(m.type)}<h3 style="margin-top:10px">${esc(m.title)}</h3>${m.instr?`<p class="mute small">${esc(m.instr.slice(0,120))}${m.instr.length>120?'…':''}</p>`:''}<div class="status ${c}">${esc(l)}</div></button>`}).join('')}</div>`:`<p class="note">${esc(t('noMats'))}</p>`}`;
+  ${mats.length?`<h2>${esc(t('toDo'))} <span class="mute">(${todo.length})</span></h2>${todo.length?`<div class="grid">${todo.map(card).join('')}</div>`:`<p class="note">🎉 ${esc(t('allDone'))}</p>`}
+   ${done.length?`<details class="donebox" id="donebox" ${S.doneOpen?'open':''}><summary>${esc(t('finished'))} (${done.length})<span class="mute small"> · ${esc(t('finishedHint'))}</span></summary><div class="grid" style="margin-top:14px">${done.map(card).join('')}</div></details>`:''}`:`<p class="note">${esc(t('noMats'))}</p>`}`;
+  const db=document.getElementById('donebox');if(db)db.addEventListener('toggle',()=>{S.doneOpen=db.open});
   app.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{S.view={kind:'do',id:b.dataset.open,draft:{}};render();scrollTo(0,0)}));
   if(!S.preview){app.insertAdjacentHTML('beforeend',`<p style="margin-top:28px"><button class="ghost" id="chcls">${esc(t('changeClass'))}</button></p>`);
     document.getElementById('chcls').onclick=()=>{S.token=null;S.me=null;try{localStorage.removeItem('ec-token')}catch(e){}render()}}
