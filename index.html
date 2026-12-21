@@ -138,7 +138,7 @@ quiz:'Quiz',reading:'Reading',writing:'Writing',listening:'Listening',link:'Link
 newMat:'New material',noMats:'No materials yet. Add your first quiz, reading, writing task, listening or link.',editMat:'Edit material',
 type:'Type',title:'Title',instr:'Instructions for students',text:'Reading text',prompt:'Writing task',minWords:'Minimum words (optional)',
 audio:'Audio or video file (MP3, WAV, MP4)',audioLink:'…or a link to the recording (YouTube, Google Drive, etc.)',url:'Link address',uploading:'Uploading…',uploaded:'File ready',uploadFail:'This file could not be uploaded:',removeFile:'Remove file',
-questions:'Questions',addQ:'Add question',mc:'Multiple choice',short:'Short answer',qText:'Question',opt:'Option',addOpt:'Add option',correct:'Correct answer',accepts:'Accepted answers (separate with | )',
+questions:'Questions',addQ:'Add question',addQPart:'Add a question to this part',delQ:'Delete question',delQQ:'Delete question {n}?',qDeleted:'Question deleted.',question:'Question',mc:'Multiple choice',short:'Short answer',qText:'Question',opt:'Option',addOpt:'Add option',correct:'Correct answer',accepts:'Accepted answers (separate with | )',
 visible:'Visible to students',draft:'Draft',save:'Save',cancel:'Cancel',del:'Delete',edit:'Edit',back:'Back',up:'Move up',down:'Move down',confirmDel:'Delete this material? Students’ answers to it are deleted too.',yesDel:'Yes, delete',
 needTitle:'Please add a title.',needQ:'Every question needs text, multiple-choice questions need at least two options, and short-answer questions need the correct answer.',checkQ:'Check question {n}.',needUrl:'Links must start with https://',
 saved:'Saved',saving:'Saving…',saveFail:'Could not save. Please try again.',
@@ -176,7 +176,7 @@ quiz:'Test',reading:'Oxu',writing:'Yazı',listening:'Dinləmə',link:'Keçid',
 newMat:'Yeni material',noMats:'Hələ material yoxdur. İlk testinizi, oxu mətninizi, yazı tapşırığınızı, dinləmənizi və ya keçidinizi əlavə edin.',editMat:'Materialı redaktə et',
 type:'Növ',title:'Başlıq',instr:'Şagirdlər üçün təlimat',text:'Oxu mətni',prompt:'Yazı tapşırığı',minWords:'Minimum söz sayı (istəyə bağlı)',
 audio:'Audio və ya video fayl (MP3, WAV, MP4)',audioLink:'…və ya yazının keçidi (YouTube, Google Drive və s.)',url:'Keçidin ünvanı',uploading:'Yüklənir…',uploaded:'Fayl hazırdır',uploadFail:'Bu faylı yükləmək mümkün olmadı:',removeFile:'Faylı sil',
-questions:'Suallar',addQ:'Sual əlavə et',mc:'Çoxseçimli',short:'Qısa cavab',qText:'Sual',opt:'Variant',addOpt:'Variant əlavə et',correct:'Düzgün cavab',accepts:'Qəbul olunan cavablar ( | ilə ayırın)',
+questions:'Suallar',addQ:'Sual əlavə et',addQPart:'Bu hissəyə sual əlavə et',delQ:'Sualı sil',delQQ:'{n}-ci sual silinsin?',qDeleted:'Sual silindi.',question:'Sual',mc:'Çoxseçimli',short:'Qısa cavab',qText:'Sual',opt:'Variant',addOpt:'Variant əlavə et',correct:'Düzgün cavab',accepts:'Qəbul olunan cavablar ( | ilə ayırın)',
 visible:'Şagirdlərə görünür',draft:'Qaralama',save:'Yadda saxla',cancel:'Ləğv et',del:'Sil',edit:'Redaktə et',back:'Geri',up:'Yuxarı',down:'Aşağı',confirmDel:'Bu material silinsin? Şagirdlərin ona verdiyi cavablar da silinəcək.',yesDel:'Bəli, sil',
 needTitle:'Zəhmət olmasa başlıq yazın.',needQ:'Hər sualın mətni olmalıdır, çoxseçimli suallarda ən azı iki variant, qısa cavablı suallarda isə düzgün cavab olmalıdır.',checkQ:'{n} nömrəli suala baxın.',needUrl:'Keçid https:// ilə başlamalıdır',
 saved:'Yadda saxlanıldı',saving:'Yadda saxlanılır…',saveFail:'Yadda saxlamaq mümkün olmadı. Yenidən cəhd edin.',
@@ -569,15 +569,17 @@ function collectEdit(){
   (d.questions||[]).forEach((q,i)=>{q.q=v('q_'+i)??q.q;q.no=v('n_'+i)??q.no;q.ctx=v('x_'+i)??q.ctx;const k=document.querySelector(`[name="k_${i}"]:checked`);if(k)q.kind=k.value;
     if(q.kind==='mc'){q.opts=(q.opts||[]).map((o,j)=>v(`o_${i}_${j}`)??o);const c=document.querySelector(`[name="c_${i}"]:checked`);if(c)q.ans=+c.value}else q.acc=v('a_'+i)??q.acc});
 }
-function qEdit(q,i){return`<div class="qedit"><div class="row" style="justify-content:space-between"><b>${i+1}.</b>${q.guess?`<span class="chip" style="border-color:var(--pen);color:var(--pen)">${esc(t('aiGuess'))}</span>`:''}
+function qEdit(q,i){return`<div class="qedit" id="qe_${i}"><div class="row" style="justify-content:space-between"><b>${esc(t('question'))} ${esc(q.no||i+1)}</b>${q.guess?`<span class="chip" style="border-color:var(--pen);color:var(--pen)">${esc(t('aiGuess'))}</span>`:''}
       <div class="row"><label class="opt" style="margin:0;padding:6px 10px"><input type="radio" name="k_${i}" value="mc" ${q.kind==='mc'?'checked':''} data-kind="${i}">${esc(t('mc'))}</label><label class="opt" style="margin:0;padding:6px 10px"><input type="radio" name="k_${i}" value="short" ${q.kind==='short'||!q.kind?'checked':''} data-kind="${i}">${esc(t('short'))}</label>${S.view?.d?.type==='exam'||isOpen(q)?`<label class="opt" style="margin:0;padding:6px 10px"><input type="radio" name="k_${i}" value="open" ${isOpen(q)?'checked':''} data-kind="${i}">${esc(t('openQ'))}</label>`:''}
-      <button class="icon" type="button" data-rmq="${i}" aria-label="${esc(t('del'))}">✕</button></div></div>
+      <button class="danger" type="button" data-rmq="${i}" style="padding:6px 12px;min-height:0">${esc(t('delQ'))}</button></div></div>
       ${S.view?.d?.type==='exam'?`<div class="row"><div><label for="n_${i}">${esc(t('qNoLbl'))}</label><input id="n_${i}" value="${esc(q.no||'')}" style="width:110px" placeholder="${i+1}"></div></div>
       <label for="x_${i}">${esc(t('qCtx'))}</label><textarea id="x_${i}" rows="${q.ctx?5:2}" style="min-height:60px">${esc(q.ctx||'')}</textarea>`:''}
       <label for="q_${i}">${esc(t('qText'))}</label><textarea id="q_${i}" rows="${Math.min(8,String(q.q||'').split('\n').length+1)}" style="min-height:54px">${esc(q.q)}</textarea>
       ${q.kind==='mc'?`<label>${esc(t('correct'))}</label>${(q.opts||[]).map((o,j)=>`<div class="optedit"><input type="radio" name="c_${i}" value="${j}" ${q.ans===j?'checked':''} aria-label="${esc(t('correct'))} ${j+1}"><input id="o_${i}_${j}" value="${esc(o)}" placeholder="${esc(t('opt'))} ${j+1}"><button class="icon" type="button" data-rmo="${i}_${j}" aria-label="${esc(t('del'))}" ${(q.opts||[]).length>2?'':'disabled'}>✕</button></div>`).join('')}<button class="ghost" type="button" data-addo="${i}" ${(q.opts||[]).length>=6?'disabled':''}>+ ${esc(t('addOpt'))}</button>`
       :isOpen(q)?`<label for="a_${i}">${esc(t('modelAns'))}</label><textarea id="a_${i}" rows="2" style="min-height:60px">${esc(q.acc||'')}</textarea>`
       :`<label for="a_${i}">${esc(t('accepts'))}</label><input id="a_${i}" value="${esc(q.acc||'')}" placeholder="went | had gone">`}</div>`}
+// after adding a question: show it and put the cursor in its text box
+function focusQ(i){const el=document.getElementById('qe_'+i);if(!el)return;el.scrollIntoView({block:'center',behavior:'smooth'});const tx=document.getElementById('q_'+i);if(tx)tx.focus({preventScroll:true})}
 // "3-5, 7" -> [3,4,5,7] and back
 function parsePages(str){const out=[];for(const bit of String(str||'').split(/[,;\s]+/)){const m=bit.match(/^(\d+)(?:-(\d+))?$/);if(!m)continue;const a=+m[1],b=Math.min(+(m[2]||m[1]),a+60);for(let n=a;n<=b;n++)if(!out.includes(n))out.push(n)}return out}
 function pagesText(nums){const r=[];for(const n of[...nums].sort((a,b)=>a-b)){const last=r[r.length-1];if(last&&n===last[1]+1)last[1]=n;else r.push([n,n])}return r.map(([a,b])=>a===b?a:a+'-'+b).join(', ')}
@@ -615,7 +617,7 @@ function examEditHtml(d){
       <input type="file" id="s_pic_${si}" data-picfile="${si}" accept="image/png,image/jpeg,image/webp" multiple><p id="s_pmsg_${si}" class="small mute" role="status"></p>`}
     if(x.kind==='listening'){if(!x.audioId&&!x.audioLink)f+=`<p class="note">${esc(t('examAudio'))}</p>`;
       f+=`<label for="s_file_${si}">${esc(t('audio'))}</label>${x.audioId?`<div class="row"><span class="chip">${esc(t('uploaded'))}</span><button class="danger" type="button" data-rmaudio="${si}">${esc(t('removeFile'))}</button></div>${mediaHtml(x)}`:`<input type="file" id="s_file_${si}" data-sfile="${si}" accept="audio/*,video/mp4,video/webm,.mp3,.wav,.mp4">`}<p id="s_msg_${si}" class="small mute" role="status"></p>`+fld('audioLink',si,t('audioLink'),'input','type="url" placeholder="https://"')}
-    if(x.kind!=='writing')f+=`<h3 style="margin-top:18px">${esc(t('questions'))}</h3>`+(d.questions||[]).map((q,i)=>(q.sec|0)===si?qEdit(q,i):'').join('')+`<div class="row" style="margin-top:10px"><button class="ghost" type="button" data-addq="${si}">+ ${esc(t('addQ'))}</button></div>
+    if(x.kind!=='writing')f+=`<h3 style="margin-top:18px">${esc(t('questions'))}</h3>`+(d.questions||[]).map((q,i)=>(q.sec|0)===si?qEdit(q,i):'').join('')+`<div class="row" style="margin-top:10px"><button type="button" data-addq="${si}">+ ${esc(t('addQPart'))}</button></div>
       <div class="note" style="margin-top:12px"><b>${esc(t('addBoxes'))}</b><div class="row" style="margin-top:8px">
        <label for="bf_${si}" style="margin:0">${esc(t('boxFrom'))}</label><input id="bf_${si}" type="number" min="1" inputmode="numeric" style="width:90px">
        <label for="bt_${si}" style="margin:0">${esc(t('boxTo'))}</label><input id="bt_${si}" type="number" min="1" inputmode="numeric" style="width:90px">
@@ -724,7 +726,8 @@ function renderEdit(){
     d.questions=(d.questions||[]).filter(q=>(q.sec|0)!==si).map(q=>((q.sec|0)>si&&(q.sec=(q.sec|0)-1),q));renderEdit()});
   const as=document.getElementById('addsec');if(as)as.onclick=()=>{collectEdit();d.sections.push(newSec());d.questions=d.questions||[];d.questions.push({q:'',kind:'mc',opts:['',''],ans:0,acc:'',sec:d.sections.length-1});renderEdit()};
   app.querySelectorAll('[data-addq]').forEach(b=>b.onclick=()=>{collectEdit();const si=+b.dataset.addq,qs=d.questions=d.questions||[];let at=qs.findIndex(q=>(q.sec|0)>si);if(at<0)at=qs.length;
-    qs.splice(at,0,{q:'',kind:'mc',opts:['',''],ans:0,acc:'',sec:si});renderEdit()});
+    const mine=qs.filter(q=>(q.sec|0)===si),nums=(mine.length?mine:qs.filter(q=>(q.sec|0)<si)).map(q=>parseInt(q.no,10)).filter(Number.isFinite),last=nums.length?Math.max(...nums):NaN;
+    qs.splice(at,0,{q:'',kind:'mc',opts:['',''],ans:0,acc:'',sec:si,...(Number.isFinite(last)?{no:String(last+1)}:{})});renderEdit();focusQ(at)});
   app.querySelectorAll('[data-pg]').forEach(el=>el.onchange=re);
   app.querySelectorAll('[data-aians]').forEach(b=>b.onclick=()=>aiAnswersFor(+b.dataset.aians,b));
   S.aiMsg={};
@@ -742,12 +745,15 @@ function renderEdit(){
   app.querySelectorAll('[data-rmpic]').forEach(el=>el.onclick=()=>{collectEdit();const[si,j]=el.dataset.rmpic.split(':').map(Number);d.sections[si].pages.splice(j,1);renderEdit()});
   app.querySelectorAll('[data-sfile]').forEach(el=>el.onchange=()=>{const si=+el.dataset.sfile;uploadAudio(el.files[0],document.getElementById('s_msg_'+si),r=>Object.assign(d.sections[si],r))});
   app.querySelectorAll('[data-kind]').forEach(b=>b.onchange=()=>{collectEdit();const q=d.questions[+b.dataset.kind];q.kind=b.value;if(q.kind==='mc'&&(!q.opts||q.opts.length<2))q.opts=['',''];renderEdit()});
-  app.querySelectorAll('[data-rmq]').forEach(b=>b.onclick=()=>{collectEdit();d.questions.splice(+b.dataset.rmq,1);renderEdit()});
+  app.querySelectorAll('[data-rmq]').forEach(b=>b.onclick=()=>{collectEdit();const i=+b.dataset.rmq,q=d.questions[i];if(!q)return;
+    const go=()=>{const y=scrollY;d.questions.splice(i,1);renderEdit();scrollTo(0,y);toast(t('qDeleted'))};
+    // an empty question goes at once; one with text asks first
+    String(q.q||'').trim()||(q.opts||[]).some(o=>String(o).trim())?confirmBox(t('delQQ',{n:q.no||i+1}),t('delQ'),go):go()});
   app.querySelectorAll('[data-addo]').forEach(b=>b.onclick=()=>{collectEdit();d.questions[+b.dataset.addo].opts.push('');renderEdit()});
   app.querySelectorAll('[data-rmo]').forEach(b=>b.onclick=()=>{collectEdit();const[i,j]=b.dataset.rmo.split('_').map(Number),q=d.questions[i];q.opts.splice(j,1);if(q.ans>=q.opts.length)q.ans=0;else if(q.ans>j)q.ans--;renderEdit()});
   const pf=document.getElementById('e_pdf');if(pf)pf.onchange=()=>ty==='exam'?examIntoEdit(pf.files[0]):quizFromPdf(pf.files[0]);
   app.querySelectorAll('[name^="c_"]').forEach(r=>r.addEventListener('change',()=>{const q=d.questions[+r.name.slice(2)];if(q&&q.guess){collectEdit();q.guess=false;renderEdit()}}));
-  const aq=document.getElementById('addq');if(aq)aq.onclick=()=>{collectEdit();(d.questions=d.questions||[]).push({q:'',kind:'mc',opts:['',''],ans:0,acc:''});renderEdit()};
+  const aq=document.getElementById('addq');if(aq)aq.onclick=()=>{collectEdit();(d.questions=d.questions||[]).push({q:'',kind:'mc',opts:['',''],ans:0,acc:''});renderEdit();focusQ(d.questions.length-1)};
   const rf=document.getElementById('rmfile');if(rf)rf.onclick=()=>{collectEdit();delete d.audioId;delete d.audioUrl;delete d.audioType;renderEdit()};
   const fi=document.getElementById('e_file');if(fi)fi.onchange=()=>uploadAudio(fi.files[0],document.getElementById('upmsg'),r=>Object.assign(d,r));
   document.getElementById('esave').onclick=saveEdit;
