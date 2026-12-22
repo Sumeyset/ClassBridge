@@ -77,6 +77,7 @@ Anyone can make a teacher account: open the site, click **Create teacher account
 2. **Confirm email**: if it is on, each new teacher must click a link in an email before signing in. That keeps out fake accounts, but Supabase's built-in email sends only a few emails per hour. If it is off, accounts work at once.
 
 All teachers share your Gemini key, so they also share its free daily AI limit (see above).
+Students sign out with the **Sign out** button at the top (useful on a shared computer). To come back they type the same full name and class code, and all their work is still there.
 Under **Class settings**, each class has a **Copy student link** button. Send that link to the class: it opens the join page with the class code already filled in.
 Class codes must be different across all teachers: the code tells the site which class a student belongs to.
 After this update, run `setup.sql` again in **SQL Editor**.
