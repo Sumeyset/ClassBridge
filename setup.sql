@@ -63,8 +63,8 @@ do $$ declare v_code text; v_id uuid; begin
 end $$;
 
 -- Teachers ------------------------------------------------------------
--- Several teachers can use the site. Each one sees only their own classes, materials, students and results.
--- The main teacher (is_admin) adds other teachers by email under Class settings.
+-- Anyone can create a teacher account. Each teacher sees only their own classes, materials, students and results.
+-- (is_admin is left from an older version and no longer gives any extra rights.)
 create table if not exists public.teachers(
   id uuid primary key default gen_random_uuid(),
   email text not null unique check (email = lower(email)),
@@ -101,20 +101,21 @@ language sql stable security definer set search_path = public as $$
   select auth.uid() is not null and exists (select 1 from public.teachers where user_id = auth.uid() and is_admin);
 $$;
 
--- On sign-in: the very first account becomes the main teacher; later accounts must be on the teacher list.
+-- On sign-in: every account is a teacher with its own empty space.
+-- (The very first account also gets the classes and materials from the one-teacher version.)
 create or replace function public.claim_teacher() returns boolean
 language plpgsql security definer set search_path = public as $$
-declare v_email text;
+declare v_email text; v_first boolean;
 begin
   if auth.uid() is null then return false; end if;
   if public.is_teacher() then return true; end if;
-  select lower(email) into v_email from auth.users where id = auth.uid();
-  if not exists (select 1 from public.teachers) then
-    insert into public.teachers(email, user_id, is_admin) values (coalesce(v_email, ''), auth.uid(), true);
+  select coalesce(lower(email), auth.uid()::text) into v_email from auth.users where id = auth.uid();
+  v_first := not exists (select 1 from public.teachers);
+  insert into public.teachers(email, user_id) values (v_email, auth.uid())
+    on conflict (email) do update set user_id = auth.uid(); -- same email = same person (e.g. an account made again)
+  if v_first then
     update public.classes   set owner = auth.uid() where owner is null;
     update public.materials set owner = auth.uid() where owner is null;
-  elsif v_email is not null then
-    update public.teachers set user_id = auth.uid() where email = v_email and user_id is null;
   end if;
   return public.is_teacher();
 end $$;
@@ -128,21 +129,16 @@ alter table public.students    enable row level security;
 alter table public.submissions enable row level security;
 
 drop policy if exists settings_teacher on public.settings;
-create policy settings_teacher on public.settings for all to authenticated
-  using (public.is_admin()) with check (public.is_admin());
+create policy settings_teacher on public.settings for select to authenticated
+  using (public.is_teacher());
 
 drop policy if exists teachers_read on public.teachers;
 create policy teachers_read on public.teachers for select to authenticated
-  using (public.is_admin() or user_id = auth.uid());
+  using (user_id = auth.uid());
+-- no main teacher any more: nobody adds, changes or removes other teachers
 drop policy if exists teachers_add on public.teachers;
-create policy teachers_add on public.teachers for insert to authenticated
-  with check (public.is_admin());
 drop policy if exists teachers_change on public.teachers;
-create policy teachers_change on public.teachers for update to authenticated
-  using (public.is_admin()) with check (public.is_admin());
 drop policy if exists teachers_remove on public.teachers;
-create policy teachers_remove on public.teachers for delete to authenticated
-  using (public.is_admin() and user_id is distinct from auth.uid());
 
 drop policy if exists classes_teacher on public.classes;
 create policy classes_teacher on public.classes for all to authenticated
@@ -282,10 +278,10 @@ create policy audio_teacher_insert on storage.objects for insert to authenticate
   with check (bucket_id = 'audio' and public.is_teacher());
 drop policy if exists audio_teacher_change on storage.objects;
 create policy audio_teacher_change on storage.objects for update to authenticated
-  using (bucket_id = 'audio' and public.is_teacher());
+  using (bucket_id = 'audio' and public.is_teacher() and owner_id = auth.uid()::text);
 drop policy if exists audio_teacher_delete on storage.objects;
 create policy audio_teacher_delete on storage.objects for delete to authenticated
-  using (bucket_id = 'audio' and public.is_teacher());
+  using (bucket_id = 'audio' and public.is_teacher() and owner_id = auth.uid()::text);
 
 -- Exam pages: each page of an uploaded exam PDF, as a picture. Students see only the pages of the exam's parts.
 insert into storage.buckets (id, name, public) values ('pages', 'pages', true)
@@ -296,7 +292,7 @@ create policy pages_teacher_insert on storage.objects for insert to authenticate
   with check (bucket_id = 'pages' and public.is_teacher());
 drop policy if exists pages_teacher_change on storage.objects;
 create policy pages_teacher_change on storage.objects for update to authenticated
-  using (bucket_id = 'pages' and public.is_teacher());
+  using (bucket_id = 'pages' and public.is_teacher() and owner_id = auth.uid()::text);
 drop policy if exists pages_teacher_delete on storage.objects;
 create policy pages_teacher_delete on storage.objects for delete to authenticated
-  using (bucket_id = 'pages' and public.is_teacher());
+  using (bucket_id = 'pages' and public.is_teacher() and owner_id = auth.uid()::text);

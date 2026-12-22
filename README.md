@@ -69,17 +69,16 @@ In **Results**, open a student's writing and press **Grade with AI**: the AI fol
 
 The AI's grade is a suggestion: always look it over. Students' texts are sent to Google's Gemini; on the free tier Google may use them to improve its services, but students' names are not sent.
 
-## Several teachers
+## Teachers
 
-Each teacher sees only their own classes, materials, students and results.
+Anyone can make a teacher account: open the site, click **Teacher sign-in → Create teacher account**, enter an email and a password of at least 8 characters, and sign in. Every teacher gets their own empty space with their own classes, materials, students and results; nobody else can see or change them. There is no main teacher.
 
-1. The main teacher (the first account that signed in) opens **Class settings → Teachers** and adds the other teacher's name and email.
-2. In Supabase, go to **Authentication → Sign In / Providers**: turn **on** "Allow new users to sign up", and turn **off** "Confirm email" (unless you have set up your own email sending).
-3. The new teacher opens the site, clicks **Teacher sign-in → Create teacher account**, and uses that email with a password of at least 8 characters.
+1. In Supabase, go to **Authentication → Sign In / Providers → Email** and make sure **Allow new users to sign up** is **on**.
+2. **Confirm email**: if it is on, each new teacher must click a link in an email before signing in. That keeps out fake accounts, but Supabase's built-in email sends only a few emails per hour. If it is off, accounts work at once.
 
-People whose email is not on the list can make an account but get no access. If you prefer to keep sign-ups off, make the new teacher's account yourself in **Authentication → Users → Add user** with the same email (tick "Auto confirm"), and give them the password.
-
+All teachers share your Gemini key, so they also share its free daily AI limit (see above).
 Class codes must be different across all teachers: the code tells the site which class a student belongs to.
+After this update, run `setup.sql` again in **SQL Editor**.
 
 ## How it works
 
