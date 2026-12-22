@@ -74,7 +74,7 @@ The AI's grade is a suggestion: always look it over. Students' texts are sent to
 Anyone can make a teacher account: open the site, click **Create teacher account** on the welcome page, enter an email and a password of at least 8 characters, and sign in. Every teacher gets their own empty space with their own classes, materials, students and results; nobody else can see or change them. There is no main teacher.
 
 1. In Supabase, go to **Authentication → Sign In / Providers → Email** and make sure **Allow new users to sign up** is **on**.
-2. **Confirm email**: if it is on, each new teacher must click a link in an email before signing in. That keeps out fake accounts, but Supabase's built-in email sends only a few emails per hour. If it is off, accounts work at once.
+2. Turn **Confirm email** **off** (then press **Save**). If it is on, Supabase must send an email for every new account, and its free built-in email sends only about 2 per hour, so sign-up fails with "email rate limit exceeded".
 
 All teachers share your Gemini key, so they also share its free daily AI limit (see above).
 Students sign out with the **Sign out** button at the top (useful on a shared computer). To come back they type the same full name and class code, and all their work is still there.
