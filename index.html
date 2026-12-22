@@ -14,11 +14,12 @@
 --line:light-dark(#e3e5ea,#2b2e36);--card:light-dark(#f6f7f9,#1c1e24);--ok:light-dark(#137a3c,#5fd08a);--soft:light-dark(#fff6d1,#2a2410)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
 .scroll{overflow-x:auto}
 header{background:var(--hi);color:var(--hiink)}
 .bar{max-width:1240px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:20px;margin-inline-end:auto}
+.brand{color:inherit;text-decoration:none;display:flex;gap:10px;align-items:center;font-weight:700;font-size:20px;margin-inline-end:auto}
 .brand svg{width:30px;height:30px}
 .lang{display:flex;border:2px solid var(--hiink);border-radius:999px;overflow:hidden}
 .lang button{background:none;border:0;color:var(--hiink);font:600 14px Lexend,sans-serif;padding:8px 14px;min-height:40px;cursor:pointer}
@@ -91,6 +92,13 @@ th{font-size:14px;font-weight:600;color:var(--mute)}
 .badge{display:inline-block;min-width:22px;padding:1px 7px;border-radius:99px;background:var(--pen);color:#fff;font-size:13px;line-height:20px;text-align:center}
 .statbtn{background:none;border:0;padding:0;min-height:0;text-align:start;color:inherit;cursor:pointer;font:inherit}.statbtn:hover span{text-decoration:underline}
 .donebox{margin-top:28px;border-top:2px solid var(--line);padding-top:14px}.donebox summary{cursor:pointer;font-weight:700;font-size:20px;padding:6px 0}
+.welcome .lead{font-size:20px;max-width:34ch;color:var(--mute)}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.card.big{padding:26px}.card.big h2{margin-top:0}
+.feats{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.feats li{display:flex;gap:10px;align-items:flex-start;font-size:15px}.feats svg{flex:none;margin-top:2px}
+.uploads{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.uploads .note{margin:0}
+@media(max-width:600px){.lang{order:1}.bar:has(>button:not([hidden]))::after{content:'';order:2;flex-basis:100%;height:0}.bar>button{order:3;flex:1;justify-content:center}.bar{padding:10px 14px;gap:8px}.bar>button{padding:6px 10px;min-height:36px;font-size:14px}.lang button{padding:6px 10px;min-height:34px}.brand{font-size:18px}}
 .hbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:0 0 10px}.hbar .hfin{display:none}
 .hframe.full{position:fixed;inset:0;z-index:8;background:var(--bg);padding:10px;display:flex;flex-direction:column}.hframe.full iframe{flex:1;height:auto;min-height:0}.hframe.full .hfin{display:inline-flex}.hframe.full #hmsg:empty{display:none}
 body:has(.hframe.full){overflow:hidden}
@@ -114,7 +122,7 @@ audio,video{width:100%;margin:10px 0;border-radius:10px}
 <body>
 <header>
   <div class="bar">
-    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="3" fill="#15171c"/><path d="M9 12h14M9 17h10M9 22h7" stroke="#ffd23f" stroke-width="2.6" stroke-linecap="round"/></svg><span id="appname">ClassBridge</span></div>
+    <a class="brand" href="#" id="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="3" fill="#15171c"/><path d="M9 12h14M9 17h10M9 22h7" stroke="#ffd23f" stroke-width="2.6" stroke-linecap="round"/></svg><span id="appname">ClassBridge</span></a>
     <button id="previewBtn" class="ghost" hidden style="border-color:#15171c;color:#15171c"></button><button id="outBtn" class="ghost" hidden style="border-color:#15171c;color:#15171c"></button>
     <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="az">AZ</button></div>
   </div>
@@ -122,7 +130,7 @@ audio,video{width:100%;margin:10px 0;border-radius:10px}
 </header>
 <main id="app"><p class="mute">Loading…</p></main>
 <div id="layer"></div>
-<footer style="max-width:1240px;margin:0 auto;padding:0 20px 30px"><a id="tlink" href="#teacher" class="mute small" style="color:var(--mute)"></a></footer>
+
 <script>
 /* ======== SETUP: paste your two Supabase values here ======== */
 const SUPABASE_URL = 'PASTE_PROJECT_URL_HERE';
@@ -139,7 +147,7 @@ quiz:'Quiz',reading:'Reading',writing:'Writing',listening:'Listening',link:'Link
 newMat:'New material',noMats:'No materials yet. Add your first quiz, reading, writing task, listening or link.',editMat:'Edit material',
 type:'Type',title:'Title',instr:'Instructions for students',text:'Reading text',prompt:'Writing task',minWords:'Minimum words (optional)',
 audio:'Audio or video file (MP3, WAV, MP4)',audioLink:'…or a link to the recording (YouTube, Google Drive, etc.)',url:'Link address',uploading:'Uploading…',uploaded:'File ready',uploadFail:'This file could not be uploaded:',removeFile:'Remove file',
-questions:'Questions',addQ:'Add question',toDo:'To do',allDone:'All done! New tasks from your teacher will appear here.',finished:'Finished',finishedHint:'tap to see your finished tasks and results',addQPart:'Add a question to this part',delQ:'Delete question',delQQ:'Delete question {n}?',qDeleted:'Question deleted.',question:'Question',mc:'Multiple choice',short:'Short answer',qText:'Question',opt:'Option',addOpt:'Add option',correct:'Correct answer',accepts:'Accepted answers (separate with | )',
+questions:'Questions',addQ:'Add question',wTitle:'English class, all in one place',wLead:'Lessons, homework, quizzes and mock exams, with results for every student.',wStudent:'I am a student',wStudentText:'Join your class with the code your teacher gave you.',wJoin:'Join my class',wTeacher:'I am a teacher',wTeacherText:'Create your classes, add quizzes, exams and tasks, and see every student\'s results.',featQuiz:'Quizzes that mark themselves',featExam:'Mock exams made from a PDF with AI',featWriting:'Writing graded with your rubric, with AI help',featResults:'Your own HTML activities and files, with results',copyLink:'Copy student link',createNew:'Create',uploadTitle:'Upload',yourMats:'Your materials',toDo:'To do',allDone:'All done! New tasks from your teacher will appear here.',finished:'Finished',finishedHint:'tap to see your finished tasks and results',addQPart:'Add a question to this part',delQ:'Delete question',delQQ:'Delete question {n}?',qDeleted:'Question deleted.',question:'Question',mc:'Multiple choice',short:'Short answer',qText:'Question',opt:'Option',addOpt:'Add option',correct:'Correct answer',accepts:'Accepted answers (separate with | )',
 visible:'Visible to students',draft:'Draft',save:'Save',cancel:'Cancel',del:'Delete',edit:'Edit',back:'Back',up:'Move up',down:'Move down',confirmDel:'Delete this material? Students’ answers to it are deleted too.',yesDel:'Yes, delete',
 needTitle:'Please add a title.',needQ:'Every question needs text, multiple-choice questions need at least two options, and short-answer questions need the correct answer.',checkQ:'Check question {n}.',needUrl:'Links must start with https://',
 saved:'Saved',saving:'Saving…',saveFail:'Could not save. Please try again.',
@@ -177,7 +185,7 @@ quiz:'Test',reading:'Oxu',writing:'Yazı',listening:'Dinləmə',link:'Keçid',
 newMat:'Yeni material',noMats:'Hələ material yoxdur. İlk testinizi, oxu mətninizi, yazı tapşırığınızı, dinləmənizi və ya keçidinizi əlavə edin.',editMat:'Materialı redaktə et',
 type:'Növ',title:'Başlıq',instr:'Şagirdlər üçün təlimat',text:'Oxu mətni',prompt:'Yazı tapşırığı',minWords:'Minimum söz sayı (istəyə bağlı)',
 audio:'Audio və ya video fayl (MP3, WAV, MP4)',audioLink:'…və ya yazının keçidi (YouTube, Google Drive və s.)',url:'Keçidin ünvanı',uploading:'Yüklənir…',uploaded:'Fayl hazırdır',uploadFail:'Bu faylı yükləmək mümkün olmadı:',removeFile:'Faylı sil',
-questions:'Suallar',addQ:'Sual əlavə et',toDo:'Ediləcək',allDone:'Hamısı bitib! Müəllimin yeni tapşırıqları burada görünəcək.',finished:'Bitmiş',finishedHint:'bitirdiyiniz tapşırıqları və nəticələri görmək üçün toxunun',addQPart:'Bu hissəyə sual əlavə et',delQ:'Sualı sil',delQQ:'{n}-ci sual silinsin?',qDeleted:'Sual silindi.',question:'Sual',mc:'Çoxseçimli',short:'Qısa cavab',qText:'Sual',opt:'Variant',addOpt:'Variant əlavə et',correct:'Düzgün cavab',accepts:'Qəbul olunan cavablar ( | ilə ayırın)',
+questions:'Suallar',addQ:'Sual əlavə et',wTitle:'İngilis dili dərsi, hamısı bir yerdə',wLead:'Dərslər, ev tapşırıqları, testlər və sınaq imtahanları, hər şagirdin nəticəsi ilə.',wStudent:'Mən şagirdəm',wStudentText:'Müəlliminizin verdiyi kodla sinfinizə qoşulun.',wJoin:'Sinfimə qoşul',wTeacher:'Mən müəlliməm',wTeacherText:'Siniflərinizi yaradın, test, imtahan və tapşırıqlar əlavə edin və hər şagirdin nəticəsini görün.',featQuiz:'Özü yoxlanan testlər',featExam:'PDF-dən süni intellektlə hazırlanan sınaq imtahanları',featWriting:'Sizin meyarlarla, süni intellekt köməyi ilə yoxlanan yazılar',featResults:'Öz HTML tapşırıqlarınız və fayllarınız, nəticələri ilə',copyLink:'Şagird linkini köçür',createNew:'Yarat',uploadTitle:'Yüklə',yourMats:'Materiallarınız',toDo:'Ediləcək',allDone:'Hamısı bitib! Müəllimin yeni tapşırıqları burada görünəcək.',finished:'Bitmiş',finishedHint:'bitirdiyiniz tapşırıqları və nəticələri görmək üçün toxunun',addQPart:'Bu hissəyə sual əlavə et',delQ:'Sualı sil',delQQ:'{n}-ci sual silinsin?',qDeleted:'Sual silindi.',question:'Sual',mc:'Çoxseçimli',short:'Qısa cavab',qText:'Sual',opt:'Variant',addOpt:'Variant əlavə et',correct:'Düzgün cavab',accepts:'Qəbul olunan cavablar ( | ilə ayırın)',
 visible:'Şagirdlərə görünür',draft:'Qaralama',save:'Yadda saxla',cancel:'Ləğv et',del:'Sil',edit:'Redaktə et',back:'Geri',up:'Yuxarı',down:'Aşağı',confirmDel:'Bu material silinsin? Şagirdlərin ona verdiyi cavablar da silinəcək.',yesDel:'Bəli, sil',
 needTitle:'Zəhmət olmasa başlıq yazın.',needQ:'Hər sualın mətni olmalıdır, çoxseçimli suallarda ən azı iki variant, qısa cavablı suallarda isə düzgün cavab olmalıdır.',checkQ:'{n} nömrəli suala baxın.',needUrl:'Keçid https:// ilə başlamalıdır',
 saved:'Yadda saxlanıldı',saving:'Yadda saxlanılır…',saveFail:'Yadda saxlamaq mümkün olmadı. Yenidən cəhd edin.',
@@ -269,7 +277,7 @@ function chrome(){
   document.documentElement.lang=S.lang==='az'?'az':'en';
   document.getElementById('appname').textContent=t('app');document.title=t('app');
   for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.dataset.lang===S.lang);
-  const ob=document.getElementById('outBtn');ob.hidden=!S.owner;ob.textContent=t('signOut');const tl=document.getElementById('tlink');tl.textContent=t('teacherLink');tl.hidden=S.owner;
+  const ob=document.getElementById('outBtn');ob.hidden=!S.owner;ob.textContent=t('signOut');
   const pb=document.getElementById('previewBtn');pb.hidden=!S.owner;pb.textContent=S.preview?t('teacherView'):t('studentView');
   const tabs=document.getElementById('tabs');tabs.hidden=!S.owner||S.preview;
   if(S.owner&&!S.preview){const n=writingList().todo.length;tabs.innerHTML=['materials','writingTab','results','settings'].map(k=>`<button data-tab="${k}" aria-current="${S.tab===k}">${esc(t(k))}${k==='writingTab'&&n?` <span class="badge" aria-label="${esc(t('toGradeN',{n}))}">${n}</span>`:''}</button>`).join('')}
@@ -279,7 +287,11 @@ document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.cl
   if(S.view&&S.view.kind==='edit'){collectEdit();}
   if(S.view&&S.view.kind==='do'){collectDo();}
   render()});
-document.getElementById('outBtn').addEventListener('click',async()=>{try{await S.sb.auth.signOut()}catch(e){}location.hash='';location.reload()});
+// Sign out on this device only: works offline too (a server sign-out that fails would leave the teacher signed in).
+document.getElementById('outBtn').addEventListener('click',async()=>{const b=document.getElementById('outBtn');b.disabled=true;
+  try{await S.sb.auth.signOut({scope:'local'})}catch(e){}
+  try{for(const k of Object.keys(localStorage))if(/^sb-.*-auth-token/.test(k))localStorage.removeItem(k)}catch(e){}
+  history.replaceState(null,'',location.pathname+location.search);location.reload()});
 window.addEventListener('hashchange',()=>render());
 document.getElementById('previewBtn').addEventListener('click',()=>{S.preview=!S.preview;S.view=null;S.pv={};render()});
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;S.tab=b.dataset.tab;S.view=null;render()});
@@ -289,7 +301,7 @@ function render(){
   clearInterval(S.tick);app.oninput=app.onchange=null;
   chrome();
   if(!S.ready){app.innerHTML=`<p class="note">${esc(S.dbMsg||t('loading'))}</p>`;return}
-  if(!S.owner&&location.hash==='#teacher')return renderLogin();
+  if(!S.owner&&(location.hash==='#teacher'||location.hash==='#signup')){S.signup=location.hash==='#signup';return renderLogin()}
   if(S.owner&&!S.preview){
     if(S.view&&S.view.kind==='edit')return renderEdit();
     if(S.tab==='results')return renderResults();
@@ -300,17 +312,31 @@ function render(){
   if(S.preview)app.dataset.preview=1;
   if(!S.preview&&!S.meReady){app.innerHTML=`<p class="mute">${esc(t('loading'))}</p>`;return}
   const me=S.preview?{name:'Preview',answers:S.pv}:S.me;
-  if(!me||!me.name){const r=renderJoin();if(S.lost){const er=document.getElementById('je');if(er)er.textContent=t('lostStudent')}return r}
+  if(!me||!me.name){
+    if(!S.preview&&!S.lost&&!location.hash.startsWith('#join'))return renderWelcome();
+    const r=renderJoin();if(S.lost){const er=document.getElementById('je');if(er)er.textContent=t('lostStudent')}return r}
   if(S.view&&S.view.kind==='do')return renderDo(me);
   renderHome(me);
 }
 const refresh=()=>{ if(S.view&&(S.view.kind==='edit'||S.view.kind==='do'))return; render(); };
 
+/* ---------- welcome (not signed in, not in a class) ---------- */
+function renderWelcome(){
+  const feat=[['quiz','featQuiz'],['exam','featExam'],['writing','featWriting'],['html','featResults']];
+  app.innerHTML=`<div class="hero welcome"><div><h1>${esc(t('wTitle'))}</h1><p class="lead">${esc(t('wLead'))}</p></div><div class="pic" aria-hidden="true">${heroArt()}</div></div>
+  <div class="grid two">
+   <div class="card big"><h2>🎓 ${esc(t('wStudent'))}</h2><p class="mute">${esc(t('wStudentText'))}</p><a class="btn" href="#join">${esc(t('wJoin'))}</a></div>
+   <div class="card big"><h2>🧑‍🏫 ${esc(t('wTeacher'))}</h2><p class="mute">${esc(t('wTeacherText'))}</p><div class="row"><a class="btn" href="#teacher">${esc(t('signIn'))}</a><a class="btn ghost" href="#signup">${esc(t('newTeacherAcc'))}</a></div></div>
+  </div>
+  <ul class="feats">${feat.map(([ic,k])=>`<li>${ICON[ic].replace('<svg','<svg width="22" height="22" aria-hidden="true"')}<span>${esc(t(k))}</span></li>`).join('')}</ul>`;
+}
+
 /* ---------- student: join ---------- */
 function renderJoin(){
-  app.innerHTML=`<div class="join"><h1>${esc(t('welcomeTitle'))}</h1><p class="mute">${esc(t('welcomeText'))}</p>
+  const pre=decodeURIComponent((location.hash.match(/^#join=(.+)$/)||[])[1]||'');
+  app.innerHTML=`<p><a class="btn ghost" href="#">← ${esc(t('back'))}</a></p><div class="join"><h1>${esc(t('welcomeTitle'))}</h1><p class="mute">${esc(t('welcomeText'))}</p>
   <form id="jf"><label for="jn">${esc(t('yourName'))}</label><input id="jn" autocomplete="name" required>
-  <label for="jc">${esc(t('code'))}</label><input id="jc" autocomplete="off" autocapitalize="characters" required>
+  <label for="jc">${esc(t('code'))}</label><input id="jc" autocomplete="off" autocapitalize="characters" required value="${esc(normCode(pre))}">
   <p id="je" class="err" role="alert"></p><button type="submit">${esc(t('enter'))}</button></form></div>`;
   document.getElementById('jf').addEventListener('submit',async e=>{e.preventDefault();
     const n=document.getElementById('jn').value.trim(),c=normCode(document.getElementById('jc').value),er=document.getElementById('je');
@@ -319,7 +345,7 @@ function renderJoin(){
     const{data,error}=await S.sb.rpc('join_class',{p_name:n.slice(0,80),p_code:c});b.disabled=false;
     if(error){er.textContent=/no_code/.test(error.message)?t('noCodeYet'):/bad_code/.test(error.message)?t('badCode'):t('saveFail');return}
     S.token=data;try{localStorage.setItem('ec-token',data)}catch(_){}
-    S.lost=false;await loadStudentMats();await loadMe();render();
+    S.lost=false;history.replaceState(null,'',location.pathname+location.search);await loadStudentMats();await loadMe();render();
   });
 }
 async function loadMe(){
@@ -333,9 +359,9 @@ function renderLogin(){
   const up=!!S.signup;
   app.innerHTML=`<div class="join"><h1>${esc(up?t('newTeacherAcc'):t('tLogin'))}</h1><form id="lf"><label for="le">${esc(t('email'))}</label><input id="le" type="email" autocomplete="username" required>
   <label for="lp">${esc(t('password'))}</label><input id="lp" type="password" autocomplete="${up?'new-password':'current-password'}" required><p id="lerr" class="err" role="alert"></p>
-  <div class="row"><button type="submit">${esc(up?t('signUp'):t('signIn'))}</button><a class="btn ghost" href="#">${esc(t('back'))}</a></div>
+  <div class="row"><button type="submit">${esc(up?t('signUp'):t('signIn'))}</button><a class="btn ghost" href="#">← ${esc(t('back'))}</a></div>
   <p style="margin-top:18px"><button type="button" class="ghost" id="lmode">${esc(up?t('haveAcc'):t('newTeacherAcc'))}</button></p></form></div>`;
-  document.getElementById('lmode').onclick=()=>{S.signup=!up;renderLogin()};
+  document.getElementById('lmode').onclick=()=>{history.replaceState(null,'',up?'#teacher':'#signup');S.signup=!up;renderLogin()};
   document.getElementById('lf').addEventListener('submit',async e=>{e.preventDefault();const er=document.getElementById('lerr'),email=document.getElementById('le').value.trim().toLowerCase(),password=document.getElementById('lp').value;
     er.className='err';
     if(up){
@@ -375,7 +401,7 @@ function renderHome(me){
   const db=document.getElementById('donebox');if(db)db.addEventListener('toggle',()=>{S.doneOpen=db.open});
   app.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{S.view={kind:'do',id:b.dataset.open,draft:{}};render();scrollTo(0,0)}));
   if(!S.preview){app.insertAdjacentHTML('beforeend',`<p style="margin-top:28px"><button class="ghost" id="chcls">${esc(t('changeClass'))}</button></p>`);
-    document.getElementById('chcls').onclick=()=>{S.token=null;S.me=null;try{localStorage.removeItem('ec-token')}catch(e){}render()}}
+    document.getElementById('chcls').onclick=()=>{S.token=null;S.me=null;try{localStorage.removeItem('ec-token')}catch(e){}location.hash='#join'}}
 }
 function heroArt(){return`<svg viewBox="0 0 320 150"><rect x="10" y="18" width="130" height="112" rx="8" fill="#ffd23f"/><path d="M28 44h92M28 62h92M28 80h70M28 98h80" stroke="#15171c" stroke-width="5" stroke-linecap="round"/><rect x="160" y="18" width="150" height="112" rx="8" fill="#1f45d6"/><circle cx="190" cy="52" r="9" fill="#fff"/><path d="M208 52h84" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="190" cy="80" r="9" fill="#fff"/><path d="M185 80l4 4 7-8" stroke="#1f45d6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M208 80h70" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="190" cy="108" r="9" fill="#fff"/><path d="M208 108h56" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M120 120l40-60 10 7-40 60-14 6z" fill="#d42f22"/></svg>`}
 
@@ -532,16 +558,17 @@ function subCount(id){return cSubs().filter(s=>(s.answers||{})[id]).length}
 function renderMaterials(){
   const L=cMats(),subs=cSubs();
   const toGrade=subs.reduce((n,s)=>n+L.filter(m=>(m.type==='writing'||(m.type==='exam'&&hasWriting(m)))&&s.answers?.[m.id]&&(s.answers[m.id].grade==null||s.answers[m.id].grade==='')).length,0);
-  app.innerHTML=`${classBar()}<div class="hero"><div><h1>${esc(t('materials'))}</h1>
-   <div class="row" style="gap:28px;margin:14px 0 18px"><div><div class="stat">${L.length}</div><span class="mute small">${esc(t('tasksLabel'))}</span></div><div><div class="stat">${subs.length}</div><span class="mute small">${esc(t('studentsLabel'))}</span></div><button class="statbtn" data-tabgo="writingTab"><div class="stat" style="color:var(--pen)">${toGrade}</div><span class="mute small">${esc(t('toGrade'))} →</span></button></div>
-   <div class="row">${TYPES.map(ty=>`<button class="ghost" data-new="${ty}">${ICON[ty].replace('<svg','<svg width="20" height="20"')} ${esc(t(ty))}</button>`).join('')}</div>
-   <div class="note" style="margin-top:16px"><div class="row"><label class="btn" for="examfile" id="exambtn">${esc(t('examBtn'))}</label><input type="file" id="examfile" accept="application/pdf,image/png,image/jpeg,image/webp" hidden></div>
+  app.innerHTML=`${classBar()}<div><h1>${esc(t('materials'))}</h1>
+   <div class="row" style="gap:28px;margin:14px 0 18px"><div><div class="stat">${L.length}</div><span class="mute small">${esc(t('tasksLabel'))}</span></div><div><div class="stat">${subs.length}</div><span class="mute small">${esc(t('studentsLabel'))}</span></div><button class="statbtn" data-tabgo="writingTab"><div class="stat" style="${toGrade?'color:var(--pen)':''}">${toGrade}</div><span class="mute small">${esc(t('toGrade'))} →</span></button></div>
+   <h2>${esc(t('createNew'))}</h2><div class="row">${TYPES.map(ty=>`<button class="ghost" data-new="${ty}">${ICON[ty].replace('<svg','<svg width="20" height="20"')} ${esc(t(ty))}</button>`).join('')}</div>
+   <h2>${esc(t('uploadTitle'))}</h2><div class="uploads"><div class="note"><div class="row"><label class="btn" for="examfile" id="exambtn">${esc(t('examBtn'))}</label><input type="file" id="examfile" accept="application/pdf,image/png,image/jpeg,image/webp" hidden></div>
    <p class="small" style="margin:8px 0 0">${esc(t('examHint'))}</p><p id="exammsg" class="small" role="status" aria-live="polite"></p></div>
-   <div class="note" style="margin-top:12px"><div class="row"><label class="btn" for="htmlfile" id="htmlbtn">${ICON.html.replace('<svg','<svg width="20" height="20"')} ${esc(t('htmlBtn'))}</label><input type="file" id="htmlfile" accept=".html,.htm,text/html" multiple hidden></div>
+   <div class="note"><div class="row"><label class="btn" for="htmlfile" id="htmlbtn">${ICON.html.replace('<svg','<svg width="20" height="20"')} ${esc(t('htmlBtn'))}</label><input type="file" id="htmlfile" accept=".html,.htm,text/html" multiple hidden></div>
    <p class="small" style="margin:8px 0 0">${esc(t('htmlHint'))}</p><p id="htmlmsg" class="small" role="status" aria-live="polite"></p></div>
-   <div class="note" style="margin-top:12px"><div class="row"><label class="btn" for="anyfile" id="filebtn">${ICON.file.replace('<svg','<svg width="20" height="20"')} ${esc(t('fileBtn'))}</label><input type="file" id="anyfile" multiple hidden></div>
+   <div class="note"><div class="row"><label class="btn" for="anyfile" id="filebtn">${ICON.file.replace('<svg','<svg width="20" height="20"')} ${esc(t('fileBtn'))}</label><input type="file" id="anyfile" multiple hidden></div>
    <p class="small" style="margin:8px 0 0">${esc(t('fileHint'))}</p><p id="filemsg" class="small" role="status" aria-live="polite"></p></div></div>
-   <div class="pic" aria-hidden="true">${heroArt()}</div></div>
+   </div></div>
+  <h2>${esc(t('yourMats'))}</h2>
   ${L.length?`<div class="list">${L.map((m,i)=>{const cn=(m.classIds||[]).map(clsName).filter(Boolean);return`<div class="item"><div class="t">${chip(m.type)} ${m.visible?'':`<span class="chip">${esc(t('draft'))}</span>`}<h3 style="margin-top:8px">${esc(m.title)}</h3><span class="mute small">${esc(t('ofStudents',{a:subCount(m.id),b:subs.length}))}${S.classes.length>1||!cn.length?' · '+esc(cn.join(', ')||t('noClass')):''}</span></div>
    <button class="icon" data-mv="${i}" data-d="-1" aria-label="${esc(t('up'))}" ${i?'':'disabled'}>↑</button><button class="icon" data-mv="${i}" data-d="1" aria-label="${esc(t('down'))}" ${i<L.length-1?'':'disabled'}>↓</button>
    <button class="ghost" data-edit="${esc(m.id)}">${esc(t('edit'))}</button></div>`}).join('')}</div>`:`<p class="note">${esc(t('noMats'))}</p>`}`;
@@ -1355,11 +1382,14 @@ function renderWriting(){
   app.querySelectorAll('[data-wo]').forEach(b=>b.onclick=()=>{const[sid,mid]=b.dataset.wo.split('|');openAnswer(sid,mid)});
   app.querySelectorAll('[data-wt]').forEach(b=>b.onclick=()=>openTask(b.dataset.wt));
 }
+const joinLink=code=>location.origin+location.pathname+'#join='+encodeURIComponent(code);
+async function copyText(x,b,label){try{await navigator.clipboard.writeText(x);b.textContent=t('copied')}catch(e){prompt(label,x)}}
 function renderSettings(){
   const ed=S.classes.find(c=>c.id===S.editCls),count=id=>S.subs.filter(s=>s.cls===id).length;
   app.innerHTML=`<h1>${esc(t('settings'))}</h1><div class="grid" style="margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
   <div class="card"><h2 style="margin-top:0">${esc(t('classes'))}</h2><p class="mute">${esc(t('classHelp'))}</p>
-   ${S.classes.length?`<div class="list">${S.classes.map(c=>`<div class="item"><div class="t"><h3 style="margin:0">${esc(c.name)}</h3><span class="mute small">${esc(t('code'))}: </span><b style="font-size:20px;letter-spacing:.04em">${esc(c.code)}</b> <span class="mute small">· ${esc(t('nStudents',{n:count(c.id)}))}</span></div>
+   ${S.classes.length?`<div class="list">${S.classes.map(c=>`<div class="item"><div class="t"><h3 style="margin:0">${esc(c.name)}</h3><span class="mute small">${esc(t('code'))}: </span><b style="font-size:20px;letter-spacing:.04em">${esc(c.code)}</b> <span class="mute small">· ${esc(t('nStudents',{n:count(c.id)}))}</span>
+     <div class="row small" style="margin-top:6px"><span class="mute" style="overflow-wrap:anywhere">${esc(joinLink(c.code))}</span><button class="ghost" type="button" data-copylink="${esc(c.code)}" style="padding:4px 10px;min-height:0">${esc(t('copyLink'))}</button></div></div>
      <button class="ghost" data-ecls="${esc(c.id)}">${esc(t('edit'))}</button><button class="danger" data-dcls="${esc(c.id)}">${esc(t('delClass'))}</button>${stuList(c.id)}</div>`).join('')}</div>`:''}
    <form id="cf"><h3 style="margin-top:20px">${esc(ed?t('editClass'):t('newClass'))}</h3>
     <label for="cn">${esc(t('className'))}</label><input id="cn" autocomplete="off" value="${esc(ed?ed.name:'')}" placeholder="B1 Monday">
@@ -1368,6 +1398,7 @@ function renderSettings(){
     <p id="ce" class="err"></p><div class="row"><button type="submit">${esc(t('saveClass'))}</button>${ed?`<button type="button" class="ghost" id="ccancel">${esc(t('cancel'))}</button>`:''}</div></form></div>
   <div class="card"><h2 style="margin-top:0">${esc(t('howTitle'))}</h2><ol style="padding-inline-start:20px;margin:0">${['how1','how2','how3'].map(k=>`<li style="margin-bottom:10px">${esc(t(k))}</li>`).join('')}</ol></div>
   </div>`;
+  app.querySelectorAll('[data-copylink]').forEach(b=>b.onclick=()=>copyText(joinLink(b.dataset.copylink),b,t('copyLink')));
   app.querySelectorAll('[data-stus]').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)S.openCls=d.dataset.stus;else if(S.openCls===d.dataset.stus)S.openCls=null}));
   app.querySelectorAll('[data-rmstu]').forEach(b=>b.onclick=()=>removeStudent(b.dataset.rmstu));
   app.querySelectorAll('[data-ecls]').forEach(b=>b.onclick=()=>{S.editCls=b.dataset.ecls;render();document.getElementById('cn').focus()});
