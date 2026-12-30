@@ -94,3 +94,18 @@ After this update, run `setup.sql` again in **SQL Editor**.
 - Writing is graded by the teacher out of 10, with a comment.
 - A student who types the same name and code on another device gets their work back.
 - Free Supabase projects pause after a week with no use. Press **Restore** in Supabase to wake one up.
+
+## Keep the database awake
+
+Supabase pauses a free project after 7 days without activity (your data stays; you can press **Restore project** in Supabase to wake it). To stop it from pausing, let the server touch the database once a day:
+
+1. On the server, run `sudo crontab -e` (choose `nano` if it asks).
+2. Add this line at the bottom, then save (Ctrl+O, Enter) and close (Ctrl+X):
+
+   ```
+   17 9 * * * sh /var/www/classbridge/keepalive.sh >> /var/log/classbridge-keepalive.log 2>&1
+   ```
+
+3. Test it now: `sh /var/www/classbridge/keepalive.sh` should print `Supabase answered 200`.
+
+The script reads the Supabase address and public key from `index.html`, so there is nothing else to fill in.
